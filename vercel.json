@@ -24,7 +24,9 @@
     { "source": "/aisyv", "destination": "/aisyv.html" },
     { "source": "/lar", "destination": "/api/lar" },
     { "source": "/lar/:slug", "destination": "/api/lar?slug=:slug" },
-    { "source": "/sitemap.xml", "destination": "/api/lar?sitemap=1" }
+    { "source": "/sitemap.xml", "destination": "/api/lar?sitemap=1" },
+    { "source": "/yrken", "destination": "/api/yrken" },
+    { "source": "/yrken/:slug", "destination": "/api/yrken?slug=:slug" }
   ],
   "headers": [
     {

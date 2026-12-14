@@ -43,7 +43,13 @@ i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
    element döljer dem i den andra produkten (CSS i `produkt.js`). På mobilen
    blir fliken Träning → Intervju; Övningar och språkträning finns bara i
    kommunversionen. Brevet finns även på datorn (Matcha steg 3).
-5. Kvar i fas 1: bevakning av nya jobb (mejl). Sedan fas 2: betalning.
+5. **Yrken & lön** — *byggt 2026-12-14:* `/yrken` (sök bland 336 yrken) och
+   `/yrken/<slug>` (api/yrken.js): medianlön och spann från SCB, lediga jobb just
+   nu från JobTech (live, cachas 1 h), yrkestitlar, CV-tips, liknande yrken,
+   JSON-LD `Occupation`. Allt finns i sajtkartan. Underlaget
+   (`api/_yrken/data.js`) byggs om varje sommar när SCB släppt nytt år:
+   `NODE_USE_ENV_PROXY=1 node scripts/bygg-yrken.mjs 2026`.
+6. Kvar i fas 1: bevakning av nya jobb (mejl). Sedan fas 2: betalning.
 
 ## Arbetsregler
 
@@ -75,6 +81,7 @@ i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
 | Personalvy | `handlaggare.html` (+ `narvaro-admin.js`, `praktik-admin.js`) |
 | Påminnelser | `paminnelser.js` (kortet), `window.pamDagbok` i `index.html` och `desktop-app.js` |
 | Lär dig | `api/lar.js` (sidor, sajtkarta), `api/_lar/inlagg.js` (inläggen), `lar.js` (kortet på Hej) |
+| Yrken & lön | `api/yrken.js` (sidorna), `api/_yrken/data.js` (genererad), `scripts/bygg-yrken.mjs` (bygger den) |
 | Produktläge | `produkt.js` — adressen avgör privat/kommun och vilka moduler som laddas |
 | Korten på Hej | kommun: `mitt-program.js`, `mina-erbjudanden.js`, `mina-uppgifter.js`; privat: `plus.js` — ritas via `window.uppdateraHejKort()` |
 | Språkträning | `sprak.js` |

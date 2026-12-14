@@ -3,12 +3,14 @@
 //   /lar/<slug>       → ett inlägg; ?utkast=1 visar opublicerade (noindex)
 //   /sitemap.xml      → sajtkarta
 //   /api/lar?format=json → listan + Veckans tips, för kortet på Hej
+// Sajtkartan tar också med yrkessidorna (api/yrken.js).
 // Bara CVmatchen (privat). Pathfinder (PRODUKT=kommun) svarar 404.
 import { INLAGG, KATEGORIER } from './_lar/inlagg.js';
+import { YRKEN } from './_yrken/data.js';
 
-const BAS = 'https://www.cvmatchen.com';
+export const BAS = 'https://www.cvmatchen.com';
 
-function esc(s) {
+export function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 function inline(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'); }
@@ -40,7 +42,7 @@ function kort(i) {
   return { slug: i.slug, titel: i.titel, kategori: i.kategori, kategoriNamn: KATEGORIER[i.kategori] || '', ingress: i.ingress, datum: i.datum, url: `/lar/${i.slug}` };
 }
 
-function sida({ titel, beskrivning, url, innehall, noindex, extraHead = '' }) {
+export function sida({ titel, beskrivning, url, innehall, noindex, extraHead = '', ogTyp = 'article', extraFot = '' }) {
   return `<!DOCTYPE html>
 <html lang="sv">
 <head>
@@ -49,7 +51,7 @@ function sida({ titel, beskrivning, url, innehall, noindex, extraHead = '' }) {
 <title>${esc(titel)}</title>
 <meta name="description" content="${esc(beskrivning)}">
 ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${esc(BAS + url)}">`}
-<meta property="og:type" content="article">
+<meta property="og:type" content="${ogTyp}">
 <meta property="og:site_name" content="CVmatchen">
 <meta property="og:title" content="${esc(titel)}">
 <meta property="og:description" content="${esc(beskrivning)}">
@@ -64,7 +66,7 @@ ${extraHead}
   a{color:#7fdcb7}
   .topp{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:720px;margin:0 auto;padding:16px 20px}
   .logga{font-weight:900;font-size:20px;text-decoration:none;color:#fff}.logga b{color:#f0c040}
-  .topp nav a{font-size:15px;font-weight:700;text-decoration:none}
+  .topp nav a{font-size:15px;font-weight:700;text-decoration:none;margin-left:14px}
   main{max-width:720px;margin:0 auto;padding:8px 20px 48px}
   .kat{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.3px;color:#1b1340;background:#f0c040;border-radius:20px;padding:3px 10px;text-decoration:none}
   h1{font-size:clamp(28px,6vw,38px);line-height:1.2;margin:14px 0 10px}
@@ -87,14 +89,14 @@ ${extraHead}
 </style>
 </head>
 <body>
-<header class="topp"><a class="logga" href="/"><b>CV</b>matchen</a><nav><a href="/lar">Lär dig</a></nav></header>
+<header class="topp"><a class="logga" href="/"><b>CV</b>matchen</a><nav><a href="/yrken">Yrken &amp; lön</a> <a href="/lar">Lär dig</a></nav></header>
 ${innehall}
-<footer>CVmatchen hjälper dig att skriva ett CV och matcha det mot jobb i Platsbanken. Gratis att börja.</footer>
+<footer>CVmatchen hjälper dig att skriva ett CV och matcha det mot jobb i Platsbanken. Gratis att börja.${extraFot}</footer>
 </body>
 </html>`;
 }
 
-const CTA = `<div class="cta"><p>Testa ditt CV mot ett riktigt jobb – det tar två minuter.</p><a href="/">Matcha ditt CV gratis</a></div>`;
+export const CTA = `<div class="cta"><p>Testa ditt CV mot ett riktigt jobb – det tar två minuter.</p><a href="/">Matcha ditt CV gratis</a></div>`;
 
 function inlaggSida(i, utkast) {
   const url = `/lar/${i.slug}`;
@@ -156,7 +158,9 @@ function listSida() {
 }
 
 function sajtkarta() {
-  const urls = [{ loc: BAS + '/' }, { loc: BAS + '/lar' }].concat(publicerade().map(i => ({ loc: `${BAS}/lar/${i.slug}`, lastmod: i.datum })));
+  const urls = [{ loc: BAS + '/' }, { loc: BAS + '/lar' }, { loc: BAS + '/yrken' }]
+    .concat(publicerade().map(i => ({ loc: `${BAS}/lar/${i.slug}`, lastmod: i.datum })))
+    .concat(YRKEN.map(y => ({ loc: `${BAS}/yrken/${y.slug}` })));
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${esc(u.loc)}</loc>${u.lastmod ? `<lastmod>${esc(u.lastmod)}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`;
 }
 
