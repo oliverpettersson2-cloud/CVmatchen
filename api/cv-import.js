@@ -13,7 +13,7 @@ export const MAX_TEXT = 30000;          // tecken
 export const MAX_PDF = 4_000_000;       // base64-tecken (≈ 3 MB fil)
 export const MAX_BILD = 1_500_000;      // base64-tecken per bild
 export const MAX_BILDER = 3;
-const PER_TIMME = 8, PER_DYGN = 20;     // per IP och serverinstans
+export const PER_TIMME = 3, PER_DYGN = 5;     // per IP och serverinstans
 
 const MANADER = ['', 'Januari', 'Februari', 'Mars', 'April', 'Maj', 'Juni', 'Juli', 'Augusti', 'September', 'Oktober', 'November', 'December'];
 const SKOLFORMER = ['', 'Grundskola', 'Gymnasium', 'Folkhögskola', 'Komvux', 'Yrkeshögskola', 'KY-utbildning', 'Högskola', 'Universitet', 'Lärlingsutbildning', 'Arbetsmarknadsutbildning', 'Övrig utbildning'];
@@ -193,7 +193,7 @@ export default async function handler(req, res) {
   const body = typeof req.body === 'string' ? (() => { try { return JSON.parse(req.body); } catch (_) { return null; } })() : req.body;
   const { innehall, fel } = bygginnehall(body);
   if (fel) return res.status(400).json({ error: fel });
-  if (forMycket(ip)) return res.status(429).json({ error: 'Du har läst in många CV nu. Vänta en stund och försök igen.' });
+  if (forMycket(ip)) return res.status(429).json({ error: 'Du kan läsa in 3 CV i timmen och 5 per dygn. Försök igen lite senare.' });
 
   try {
     const cv = normalisera(await anropaAI(innehall));

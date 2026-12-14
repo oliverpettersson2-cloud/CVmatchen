@@ -59,7 +59,8 @@ i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
    (`cvm_import_vantar`) och läggs in efter inloggningen. Inloggad: "Lägg in i
    mitt CV" med Ångra. Finns även i "Nytt CV", på Hej när CV:t är tomt och via
    `/?ladda-upp=1` (länkas från Lär dig och yrkessidorna). Filen sparas inte;
-   personnummer tas bort före och efter AI:n. Tak: 8/timme och 20/dygn per IP.
+   personnummer tas bort före och efter AI:n. Tak: 3/timme och 5/dygn per IP
+   (räknas per serverinstans, så det är ungefärligt).
    Händelser i loggen: `cv_import_start`, `_klar`, `_fel`, `_till_inloggning`,
    `_inlagd`, `_angrad`. Ej testat mot riktig AI från sessionen (ingen nyckel här).
 7. Kvar i fas 1: bevakning av nya jobb (mejl). Sedan fas 2: betalning.
