@@ -7,9 +7,38 @@ CVmatchen. Det som redan är byggt för kommunerna ligger kvar och fungerar.
 
 ---
 
-## Produkten
+## Mål
 
-Samma app, samma databas, samma kod. Kontot avgör vad som syns.
+**10 000 kr i månaden** ("10 lax"). Med ~65 kr kvar per pass à 99 kr
+(efter moms, avgift och AI) krävs **~155 sålda pass i månaden**, med
+~105 kr kvar à 149 kr **~95**. Det är under en promille av de drygt
+300 000 inskrivna arbetslösa — utan att räkna dem som har jobb och vill byta.
+
+## Två produkter, en kodbas (beslut 2026-12-14)
+
+| | **CVmatchen (privat)** | **Pathfinder (kommun)** |
+|---|---|---|
+| Adress | cvmatchen.com | egen adress (läggs i `KOMMUN` i `produkt.js`) |
+| Databas | **ny** Supabase-databas (skapas före fas 2) | den nuvarande `knvqgczdvbzbtxtcpchy` — bara testdata |
+| Inloggning | öppen | med inbjudan |
+| Bara här | Plus, betalning, "Lär dig" | personalvy, närvaro, praktik, grupper, Att göra |
+| Personuppgiftsansvarig | CVmatchen (bolaget) | kommunen, CVmatchen är biträde |
+
+**Varför delat:** olika personuppgiftsansvar, olika inloggning, och inget
+köperbjudande får någonsin nå en kommundeltagare (jäv). **Varför samma kod:**
+CV-byggaren, matchningen och träningen är kärnan i båda — en ensam utvecklare
+ska inte laga allt två gånger. Delas koden ändå bara om HR säger att
+arbetsgivaren har rätt till kommundelen.
+
+**Hur:** `produkt.js` läser adressen och laddar bara den produktens moduler.
+Backend: `PRODUKT=kommun` i Pathfinders Vercel-projekt stänger privata actions.
+
+**Ordning:**
+1. ✅ Produktläge i koden, cvmatchen.com kör privat (2026-12-14)
+2. Före fas 2: ny databas för privat, öppen registrering, egna villkor
+3. När kommunspåret startar: eget Vercel-projekt för Pathfinder mot den gamla databasen
+
+## Produkten
 
 | Konto | Ser | Betalar |
 |---|---|---|
@@ -58,8 +87,8 @@ organisationer som köper pass åt sina medlemmar.
 ## Go-live — allt som krävs för att vara live och ta betalt
 
 **A. Drift**
-- [ ] Frigör ett Supabase-projekt eller uppgradera till Pro (Pro rekommenderas före betalning: ingen pausning, dagliga säkerhetskopior)
-- [ ] Återställ databasen, kör `migrations/plus_intresse.sql`, testa inloggning med mejlkod
+- [x] Databasen återställd, `migrations/plus_intresse.sql` körd, inloggning testad (2026-12-14)
+- [ ] Ny Supabase-databas för privat (Pro rekommenderas före betalning: ingen pausning, dagliga säkerhetskopior)
 - [ ] Byt API-nycklar och bekräfta att GitHub-repot är privat
 - [ ] Bestäm AI-region: Bedrock EU (flaggan finns) eller beskriv överföringen till USA i integritetspolicyn
 - [ ] Kontrollera region för Sentry och Resend

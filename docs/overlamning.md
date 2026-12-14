@@ -11,13 +11,16 @@ i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
   Kommunspåret (pilot Landskrona), Rusta och matcha, rehab och "nära arbete"
   är **pausade**. Allt som byggts för dem ligger kvar och fungerar — rör det inte
   utan att Oliver ber om det. Kommunlistan: `docs/att-gora-landskrona-2027.md`.
-- **Fas 0 är byggd:** intressemätning för CVmatchen Plus (`plus.js`, action
-  `plus_intresse`). Migrationen `migrations/plus_intresse.sql` är **inte körd** —
-  databasen är pausad.
-- **Databasen är pausad.** Supabase-projektet `knvqgczdvbzbtxtcpchy` (eu-west-1,
-  Irland) gick inte att återställa: kontot har redan två aktiva gratisprojekt i
-  organisationen PathfinderAI. Oliver frigör ett eller uppgraderar till Pro.
-  Därefter: återställ, kör `plus_intresse.sql`, testa inloggning.
+- **Mål: 10 000 kr i månaden** (~155 pass à 99 kr eller ~95 à 149 kr).
+- **Två produkter, en kodbas:** CVmatchen (privat, cvmatchen.com) och
+  Pathfinder (kommun). `produkt.js` laddar bara rätt produkts moduler. Se
+  "Två produkter" i `docs/plan-privatsparet.md`.
+- **Fas 0 är byggd och igång:** intressemätning för CVmatchen Plus (`plus.js`,
+  action `plus_intresse`). Migrationen är körd.
+- **Databasen är igång igen** (2026-12-14). `knvqgczdvbzbtxtcpchy` innehåller
+  bara testdata och blir Pathfinders databas. Privat får en ny databas före fas 2.
+- **Molnmiljön `cvmatchen`** finns för Claude-sessioner: installerar beroenden
+  och når Supabase, cvmatchen.com, JobTech och cdnjs.
 
 ## Nästa att bygga (i ordning)
 
@@ -58,13 +61,14 @@ i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
 | Deltagarapp mobil | `index.html` |
 | Deltagarapp dator | `desktop.html` + `desktop-app.js` |
 | Personalvy | `handlaggare.html` (+ `narvaro-admin.js`, `praktik-admin.js`) |
-| Korten på Hej | `mitt-program.js`, `mina-erbjudanden.js`, `mina-uppgifter.js`, `plus.js` — laddas via `window.uppdateraHejKort()` |
+| Produktläge | `produkt.js` — adressen avgör privat/kommun och vilka moduler som laddas |
+| Korten på Hej | kommun: `mitt-program.js`, `mina-erbjudanden.js`, `mina-uppgifter.js`; privat: `plus.js` — ritas via `window.uppdateraHejKort()` |
 | Språkträning | `sprak.js` |
-| Migrationer | `migrations/*.sql` (alla körda utom `plus_intresse.sql`) |
+| Migrationer | `migrations/*.sql` (alla körda) |
 | Drift | Vercel-projektet `pathfinder-cv` (team oliverpettersson2-clouds-projects), funktioner i arn1 (Stockholm) |
 
 ## Öppna frågor hos Oliver
 
-- Supabase: frigör ett projekt eller uppgradera
+- Adress för Pathfinder (kommunversionen)
 - Aktiebolag, moms, HR-besked, betalleverantör (se go-live-listan i planen)
 - Veckorapporten till kommunen (pausad): mottagare och innehåll

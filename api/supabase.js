@@ -2302,6 +2302,8 @@ export default async function handler(req, res) {
     // Öppen action: inloggning krävs inte, men finns den kopplas raden till
     // kontot. E-post sparas bara när personen själv anmäler intresse.
     if (action === 'plus_intresse') {
+      // Kommunversionen (Pathfinder, PRODUKT=kommun i Vercel) tar aldrig emot Plus
+      if (process.env.PRODUKT === 'kommun') return res.status(404).json({ error: 'Finns inte' });
       const b = req.body || {};
       const FUNK = ['hej', 'brev', 'bevakning'], STEG = ['visad', 'klick', 'anmalan'];
       const pris = Number(b.pris);
