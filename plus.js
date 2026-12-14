@@ -1,0 +1,205 @@
+/* ============================================================
+   CVmatchen Plus — intressemätning (privatspåret, fas 0)
+   ------------------------------------------------------------
+   Plus finns inte än. Den här modulen mäter om folk vill ha det:
+   - plusKort(id): kort på startsidan, "CVmatchen Plus – kommer snart"
+   - knappar med data-plus="brev" eller data-plus="bevakning" var som helst
+     i appen öppnar samma fönster
+   Varje webbläsare får slumpvis pris 99 eller 149 kr (3 månader).
+   Vi loggar: visad (en gång per session och ställe), klick, anmälan.
+
+   Visas inte för deltagare som går i ett kommunprogram (de får allt
+   via kommunen). E-post sparas bara om personen själv skriver in den.
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var FUNK = {
+    hej:       { rubrik: 'CVmatchen Plus', text: 'Allt du behöver för att söka smartare.' },
+    brev:      { rubrik: 'Personligt brev till annonsen', text: 'Ett personligt brev skrivet för just den här annonsen, utifrån ditt CV. Klart på en minut, och du kan ändra allt.' },
+    bevakning: { rubrik: 'Bevakning av nya jobb', text: 'Få ett mejl när nya jobb som passar ditt CV dyker upp i Platsbanken.' }
+  };
+  var FORMANER = [
+    ['✍️', 'Personligt brev till varje annons'],
+    ['🎯', 'CV och profiltext anpassade till annonsen'],
+    ['📬', 'Mejl när nya jobb som passar dig dyker upp'],
+    ['🎤', 'Intervjuträning inför jobbet du sökt']
+  ];
+  var DOLJ_DAGAR = 30;
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function las(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function skriv(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+  // Besöks-id och prisvariant följer webbläsaren
+  function besokId() {
+    var id = las('cvm_plus_besok');
+    if (!id || !/^[a-z0-9-]{8,40}$/i.test(id)) {
+      id = 'b-' + Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
+      skriv('cvm_plus_besok', id);
+    }
+    return id;
+  }
+  function pris() {
+    var p = las('cvm_plus_pris');
+    if (p !== '99' && p !== '149') { p = Math.random() < 0.5 ? '99' : '149'; skriv('cvm_plus_pris', p); }
+    return Number(p);
+  }
+  // Kommundeltagare (aktiva i program) ser inte Plus. mitt-program.js sätter flaggan.
+  function synlig() { return window.mpIProgram !== true; }
+
+  function logg(funktion, steg, epost) {
+    try {
+      var b = { action: 'plus_intresse', funktion: funktion, steg: steg, pris: pris(), besokId: besokId() };
+      if (epost) b.epost = epost;
+      if (window.authAccessToken) b.accessToken = window.authAccessToken;
+      return fetch('/api/supabase', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) })
+        .then(function (r) { return r.ok; }).catch(function () { return false; });
+    } catch (e) { return Promise.resolve(false); }
+  }
+  // "visad" loggas en gång per session och ställe
+  function loggaVisad(funktion) {
+    var k = 'cvm_plus_visad_' + funktion;
+    try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); } catch (e) {}
+    logg(funktion, 'visad');
+  }
+  function anmald() { return las('cvm_plus_anmald') === '1'; }
+
+  // ── Kortet på startsidan ────────────────────────────────────
+  function kort(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var dold = Number(las('cvm_plus_dold') || 0);
+    if (!window.authAccessToken || !synlig() || Date.now() < dold) { el.hidden = true; el.innerHTML = ''; return; }
+    el.hidden = false;
+    el.innerHTML = '<div class="plus-kort">' +
+      '<div class="plus-h"><span>✨ CVmatchen Plus</span><span class="plus-snart">Kommer snart</span></div>' +
+      '<ul class="plus-lista">' + FORMANER.map(function (f) {
+        return '<li><span aria-hidden="true">' + f[0] + '</span>' + esc(f[1]) + '</li>';
+      }).join('') + '</ul>' +
+      '<div class="plus-pris"><b>' + pris() + ' kr</b> för 3 månader · ingen prenumeration</div>' +
+      (anmald()
+        ? '<div class="plus-tack">✓ Tack! Vi mejlar dig när Plus öppnar.</div>'
+        : '<button type="button" class="plus-ja" data-plus="hej">Jag vill ha Plus</button>' +
+          '<button type="button" class="plus-nej" data-plus-dolj="1">Inte intresserad</button>') +
+      '</div>';
+    loggaVisad('hej');
+  }
+
+  // Knapparna i appen göms för kommundeltagare och loggas när de syns
+  var obs = ('IntersectionObserver' in window) ? new IntersectionObserver(function (poster) {
+    poster.forEach(function (p) {
+      if (p.isIntersecting) { obs.unobserve(p.target); loggaVisad(p.target.getAttribute('data-plus')); }
+    });
+  }, { threshold: 0.6 }) : null;
+  function uppdateraKnappar() {
+    [].forEach.call(document.querySelectorAll('[data-plus-plats]'), function (el) {
+      el.hidden = !synlig();
+      var b = el.querySelector('[data-plus]');
+      if (b && !el.hidden && obs && !b._plusObs) { b._plusObs = true; obs.observe(b); }
+    });
+  }
+
+  // ── Fönstret ────────────────────────────────────────────────
+  function oppna(funktion) {
+    var f = FUNK[funktion] || FUNK.hej;
+    logg(funktion, 'klick');
+    stang();
+    var o = document.createElement('div');
+    o.className = 'plus-ov'; o.id = 'plusOv';
+    var epost = window.authCurrentEmail || '';
+    o.innerHTML = '<div class="plus-m" role="dialog" aria-modal="true" aria-labelledby="plusRubrik">' +
+      '<div class="plus-snart">Kommer snart</div>' +
+      '<h3 id="plusRubrik">' + esc(f.rubrik) + '</h3>' +
+      '<p>' + esc(f.text) + '</p>' +
+      (funktion !== 'hej' ? '<p class="plus-del">Ingår i <b>CVmatchen Plus</b> tillsammans med:</p>' : '') +
+      '<ul class="plus-lista">' + FORMANER.map(function (x) {
+        return '<li><span aria-hidden="true">' + x[0] + '</span>' + esc(x[1]) + '</li>';
+      }).join('') + '</ul>' +
+      '<div class="plus-pris"><b>' + pris() + ' kr</b> för 3 månader. Du betalar en gång, inget förnyas.</div>' +
+      '<label class="plus-lbl" for="plusEpost">Vill du få ett mejl när Plus öppnar?</label>' +
+      '<input id="plusEpost" type="email" class="plus-in" autocomplete="email" placeholder="din@mejl.se" value="' + esc(epost) + '">' +
+      '<p class="plus-not">Vi mejlar dig en gång när Plus öppnar, inget annat. Du kan be oss radera adressen när du vill.</p>' +
+      '<div class="plus-msg" id="plusMsg" role="status"></div>' +
+      '<div class="plus-knappar"><button type="button" class="plus-ja" data-plus-anmal="' + esc(funktion) + '">Ja, jag vill ha det</button>' +
+      '<button type="button" class="plus-nej" data-plus-stang="1">Inte nu</button></div></div>';
+    o.addEventListener('click', function (e) { if (e.target === o) stang(); });
+    document.body.appendChild(o);
+    var b = o.querySelector('[data-plus-anmal]');
+    if (b) b.focus();
+  }
+  function stang() { var o = document.getElementById('plusOv'); if (o) o.remove(); }
+
+  function anmal(funktion, knapp) {
+    var in_ = document.getElementById('plusEpost');
+    var epost = in_ ? in_.value.trim() : '';
+    var m = document.getElementById('plusMsg');
+    if (epost && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(epost)) { if (m) m.textContent = 'Kontrollera e-postadressen, eller lämna fältet tomt.'; return; }
+    if (knapp) knapp.disabled = true;
+    logg(funktion, 'anmalan', epost || null).then(function (ok) {
+      if (!ok) { if (knapp) knapp.disabled = false; if (m) m.textContent = 'Något gick fel. Försök igen om en stund.'; return; }
+      skriv('cvm_plus_anmald', '1');
+      var box = document.querySelector('#plusOv .plus-m');
+      if (box) box.innerHTML = '<h3>Tack! 🙌</h3><p>' + (epost
+        ? 'Vi mejlar <b>' + esc(epost) + '</b> när CVmatchen Plus öppnar.'
+        : 'Vi har noterat ditt intresse.') + '</p>' +
+        '<div class="plus-knappar"><button type="button" class="plus-ja" data-plus-stang="1">Stäng</button></div>';
+      if (typeof window.uppdateraHejKort === 'function') window.uppdateraHejKort();
+    });
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-plus],[data-plus-anmal],[data-plus-stang],[data-plus-dolj]');
+    if (!t) return;
+    e.preventDefault(); e.stopPropagation();
+    if (t.hasAttribute('data-plus-anmal')) return anmal(t.getAttribute('data-plus-anmal'), t);
+    if (t.hasAttribute('data-plus-stang')) return stang();
+    if (t.hasAttribute('data-plus-dolj')) {
+      skriv('cvm_plus_dolj_orsak', '1');
+      skriv('cvm_plus_dold', String(Date.now() + DOLJ_DAGAR * 86400000));
+      var k = t.closest('[id]'); if (k) { k.hidden = true; k.innerHTML = ''; }
+      return;
+    }
+    oppna(t.getAttribute('data-plus'));
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') stang(); });
+
+  function stil() {
+    if (document.getElementById('plusStil')) return;
+    var s = document.createElement('style');
+    s.id = 'plusStil';
+    s.textContent = [
+      '.plus-kort{background:linear-gradient(135deg,rgba(240,192,64,.18),rgba(167,139,250,.08));border:1.5px solid rgba(240,192,64,.55);border-radius:16px;padding:14px 16px;margin:0 0 18px;color:#fff;text-align:left}',
+      '.plus-h{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:900;font-size:16px}',
+      '.plus-snart{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:#1b1340;background:#f0c040;border-radius:20px;padding:3px 9px}',
+      '.plus-lista{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}.plus-lista li{display:flex;gap:8px;font-size:14px;line-height:1.4}',
+      '.plus-pris{font-size:14px;color:rgba(255,255,255,.85);margin:6px 0 12px}.plus-pris b{color:#f0c040;font-size:17px}',
+      '.plus-ja,.plus-nej{width:100%;border-radius:12px;padding:13px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit}',
+      '.plus-ja{background:#f0c040;color:#1b1340;border:0}.plus-ja:disabled{opacity:.6}',
+      '.plus-nej{background:none;border:0;color:rgba(255,255,255,.6);font-size:13px;font-weight:600;padding:10px}',
+      '.plus-tack{background:rgba(62,180,137,.18);border-radius:10px;padding:10px 12px;font-size:14px}',
+      '.plus-knapp{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:12px 0 4px;padding:12px;border-radius:12px;border:1.5px dashed rgba(240,192,64,.6);background:rgba(240,192,64,.08);color:#f0c040;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit}',
+      '.plus-knapp small{font-size:10px;font-weight:800;color:#1b1340;background:#f0c040;border-radius:20px;padding:2px 7px}',
+      '.plus-ov{position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:flex-end;justify-content:center;z-index:1000000;padding:16px}',
+      '@media (min-width:640px){.plus-ov{align-items:center}}',
+      '.plus-m{background:#1e2545;color:#fff;border:1.5px solid rgba(240,192,64,.45);border-radius:20px;padding:22px 20px;max-width:400px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.5)}',
+      '.plus-m h3{font-size:19px;margin:8px 0 6px}.plus-m p{font-size:14px;line-height:1.5;color:rgba(255,255,255,.85);margin:0 0 8px}',
+      '.plus-del{margin-top:10px!important}',
+      '.plus-lbl{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}',
+      '.plus-in{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:15px}',
+      '.plus-not{font-size:12px!important;color:rgba(255,255,255,.6)!important;margin-top:6px!important}',
+      '.plus-msg{font-size:13px;color:#fca5a5;min-height:0;margin:4px 0}',
+      '.plus-knappar{display:grid;gap:4px;margin-top:10px}'
+    ].join('\n');
+    document.head.appendChild(s);
+  }
+
+  window.plusKort = function (id) { stil(); kort(id); uppdateraKnappar(); };
+  window.plusUppdateraKnappar = function () { stil(); uppdateraKnappar(); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { stil(); uppdateraKnappar(); });
+  else { stil(); uppdateraKnappar(); }
+})();

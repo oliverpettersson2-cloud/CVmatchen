@@ -1136,9 +1136,12 @@
     window.switchView('ovningar');
   };
   window.uppdateraHejKort = function() {
-    if (typeof window.mpHejKort === 'function') { try { window.mpHejKort('mpHejDesk'); } catch(e) {} }
+    let mp = Promise.resolve();
+    if (typeof window.mpHejKort === 'function') { try { mp = Promise.resolve(window.mpHejKort('mpHejDesk')).catch(() => {}); } catch(e) {} }
     if (typeof window.meKort === 'function') { try { window.meKort('meHejDesk'); } catch(e) {} }
     if (typeof window.muKort === 'function') { try { window.muKort('muHejDesk'); } catch(e) {} }
+    // Plus visas bara för den som inte går i ett kommunprogram — vänta på schemasvaret
+    mp.then(() => { if (typeof window.plusKort === 'function') { try { window.plusKort('plusHejDesk'); } catch(e) {} } });
   };
   // Korten på startsidan (schema, praktik, att göra) laddas när inloggningen
   // ändras, när appen kommer tillbaka i förgrunden och var 2:a minut — inte

@@ -87,7 +87,7 @@
 
   // ── Data ────────────────────────────────────────────────────
   function hamta(fran) {
-    if (!window.authAccessToken) return Promise.resolve(null);
+    if (!window.authAccessToken) { window.mpIProgram = false; return Promise.resolve(null); }
     // Cachen är knuten till inloggningen: delar två deltagare telefon får
     // den andra aldrig se den förstas schema.
     if (cache.data && cache.token === window.authAccessToken && cache.fran === (fran || 'nu') && Date.now() - cache.tid < 60000) {
@@ -98,7 +98,12 @@
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ action: 'my_program', accessToken: token, fran: fran || undefined })
     }).then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) { if (d) { cache = { data: d, fran: fran || 'nu', tid: Date.now(), token: token }; } return d; })
+      .then(function (d) {
+        if (d) { cache = { data: d, fran: fran || 'nu', tid: Date.now(), token: token }; }
+        // Läses av plus.js: kommundeltagare ser inte Plus
+        window.mpIProgram = !!(d && d.iProgram);
+        return d;
+      })
       .catch(function () { return null; });
   }
 

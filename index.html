@@ -33,6 +33,7 @@
   <script src="mitt-program.js" defer></script>
   <script src="mina-erbjudanden.js" defer></script>
   <script src="mina-uppgifter.js" defer></script>
+  <script src="plus.js" defer></script>
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="apple-touch-icon" href="/icon-192.png">
   <link rel="apple-touch-icon" sizes="512x512" href="/icon-512.png">
@@ -11514,6 +11515,8 @@ function toast(msg){var t=document.getElementById('ovnToast');t.textContent=msg;
         <div id="meHejKort" hidden></div>
         <!-- Att göra — uppgifter från handläggaren (mina-uppgifter.js) -->
         <div id="muHejKort" hidden></div>
+        <!-- CVmatchen Plus — intressemätning, bara för privatanvändare (plus.js) -->
+        <div id="plusHejKort" hidden></div>
 
         <!-- Hero -->
         <div style="text-align:center;padding:28px 0 24px;">
@@ -11753,6 +11756,7 @@ function toast(msg){var t=document.getElementById('ovnToast');t.textContent=msg;
       </div>
 
       <div id="matchaSearchResults" style="display:none;margin-top:14px;"></div>
+      <div data-plus-plats hidden style="padding:0;margin-top:10px;"><button type="button" class="plus-knapp" data-plus="bevakning">📬 Bevaka nya jobb som passar dig <small>PLUS</small></button></div>
       <div id="matchaVisaFler" style="display:none;margin-top:8px;">
         <button onclick="matchaVisaFlerAnnonser()" style="width:100%;padding:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);border-radius:10px;color:rgba(255, 255, 255, 0.72);font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;">Visa fler annonser</button>
       </div>
@@ -11774,6 +11778,7 @@ function toast(msg){var t=document.getElementById('ovnToast');t.textContent=msg;
 
       <!-- Valda annonser + generera-knappar (renderas dynamiskt) -->
       <div id="matchaAdsContainer"></div>
+      <div data-plus-plats hidden style="padding:0;"><button type="button" class="plus-knapp" data-plus="brev">✍️ Skriv personligt brev till annonsen <small>PLUS</small></button></div>
 
       <!-- Dold input för bakåtkompatibilitet -->
       <div id="matchaManualSection" style="display:none;">
@@ -12193,9 +12198,12 @@ function toast(msg){var t=document.getElementById('ovnToast');t.textContent=msg;
     mobSwitchTab('ovningar');
   };
   window.uppdateraHejKort = function() {
-    if (typeof window.mpHejKort === 'function') { try { window.mpHejKort('mpHejKort'); } catch(e) {} }
+    var mp = Promise.resolve();
+    if (typeof window.mpHejKort === 'function') { try { mp = Promise.resolve(window.mpHejKort('mpHejKort')).catch(function(){}); } catch(e) {} }
     if (typeof window.meKort === 'function') { try { window.meKort('meHejKort'); } catch(e) {} }
     if (typeof window.muKort === 'function') { try { window.muKort('muHejKort'); } catch(e) {} }
+    // Plus visas bara för den som inte går i ett kommunprogram — vänta på schemasvaret
+    mp.then(function(){ if (typeof window.plusKort === 'function') { try { window.plusKort('plusHejKort'); } catch(e) {} } });
   };
   // Korten på startsidan (schema, praktik, att göra) laddas när inloggningen
   // ändras, när appen kommer tillbaka i förgrunden och var 2:a minut — inte

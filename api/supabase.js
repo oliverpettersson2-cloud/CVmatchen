@@ -67,7 +67,7 @@ export default async function handler(req, res) {
     admin_update_program: 60, admin_save_narvaro: 120, admin_edit_schema: 60,
     admin_create_serie: 60, admin_avsluta_schema: 30, admin_installa_pass: 60,
     admin_save_vecka_tema: 60, admin_save_temacykel_start: 30,
-    admin_save_praktik: 60, admin_save_praktik_kandidat: 120, my_praktik_svar: 30, my_att_gora_klar: 60, admin_save_avstamning: 60,
+    admin_save_praktik: 60, admin_save_praktik_kandidat: 120, my_praktik_svar: 30, my_att_gora_klar: 60, admin_save_avstamning: 60, plus_intresse: 60,
     admin_save_grupp: 60, admin_set_grupp_deltagare: 60
   };
   if (_action && _RATE_LIMITS[_action] && !checkRateLimit(_ip, _action, _RATE_LIMITS[_action])) {
@@ -886,7 +886,7 @@ export default async function handler(req, res) {
       if (!admin) return;
       const targetUserId = req.body?.targetUserId;
       if (!targetUserId) return res.status(400).json({ error: 'targetUserId krävs' });
-      const TABLES = ['user_assignments','cvs','saved_cvs','matched_cvs','saved_edu','job_diary','ovning_progress','sprak_progress','program_logg','narvaro','praktik_kandidat','grupp_deltagare','avstamning','tasks','task_sessions','interview_messages','interview_sessions','saved_questions','admin_activity_log'];
+      const TABLES = ['user_assignments','cvs','saved_cvs','matched_cvs','saved_edu','job_diary','ovning_progress','sprak_progress','program_logg','narvaro','praktik_kandidat','grupp_deltagare','avstamning','plus_intresse','tasks','task_sessions','interview_messages','interview_sessions','saved_questions','admin_activity_log'];
       for (const t of TABLES) {
         await makeRequest(`${SUPABASE_URL}/rest/v1/${t}?user_id=eq.${targetUserId}`, { method: 'DELETE', headers: serviceHeaders() });
       }
@@ -903,7 +903,7 @@ export default async function handler(req, res) {
       // GDPR: deltagare raderar sitt eget konto.
       const jwt = await verifyJwtUser(accessToken);
       if (!jwt) return res.status(401).json({ error: 'invalid_token' });
-      const TABLES = ['user_assignments','cvs','saved_cvs','matched_cvs','saved_edu','job_diary','ovning_progress','sprak_progress','program_logg','narvaro','praktik_kandidat','grupp_deltagare','avstamning','tasks','task_sessions','interview_messages','interview_sessions','saved_questions','admin_activity_log'];
+      const TABLES = ['user_assignments','cvs','saved_cvs','matched_cvs','saved_edu','job_diary','ovning_progress','sprak_progress','program_logg','narvaro','praktik_kandidat','grupp_deltagare','avstamning','plus_intresse','tasks','task_sessions','interview_messages','interview_sessions','saved_questions','admin_activity_log'];
       for (const t of TABLES) {
         await makeRequest(`${SUPABASE_URL}/rest/v1/${t}?user_id=eq.${jwt.id}`, { method: 'DELETE', headers: serviceHeaders() });
       }
@@ -2296,6 +2296,31 @@ export default async function handler(req, res) {
       const w = await makeRequest(`${SUPABASE_URL}/rest/v1/praktik_kandidat?id=eq.${rad.id}`, nvPATCH(), { status: svar, uppdaterad_at: new Date().toISOString() });
       if (w.status >= 400) return res.status(400).json({ error: 'Kunde inte spara ditt svar' });
       return res.status(200).json({ ok: true, status: svar });
+    }
+
+    // ── CVmatchen Plus: intressemätning (privatspåret, fas 0) ──────
+    // Öppen action: inloggning krävs inte, men finns den kopplas raden till
+    // kontot. E-post sparas bara när personen själv anmäler intresse.
+    if (action === 'plus_intresse') {
+      const b = req.body || {};
+      const FUNK = ['hej', 'brev', 'bevakning'], STEG = ['visad', 'klick', 'anmalan'];
+      const pris = Number(b.pris);
+      if (!FUNK.includes(b.funktion) || !STEG.includes(b.steg) || ![99, 149].includes(pris)) {
+        return res.status(400).json({ error: 'Ogiltig händelse' });
+      }
+      const besok = String(b.besokId || '');
+      if (!/^[a-z0-9-]{8,40}$/i.test(besok)) return res.status(400).json({ error: 'Ogiltigt besök' });
+      let epost = null;
+      if (b.steg === 'anmalan' && b.epost) {
+        epost = String(b.epost).trim().toLowerCase();
+        if (epost.length > 160 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(epost)) return res.status(400).json({ error: 'Ogiltig e-postadress' });
+      }
+      const jwt = accessToken ? await verifyJwtUser(accessToken) : null;
+      const w = await makeRequest(`${SUPABASE_URL}/rest/v1/plus_intresse`,
+        { method: 'POST', headers: { ...serviceHeaders(), 'Prefer': 'return=minimal' } },
+        { user_id: jwt ? jwt.id : null, besok_id: besok, funktion: b.funktion, steg: b.steg, pris, epost });
+      if (w.status >= 400) { console.warn('[plus_intresse]', w.status, maskPII(w.data)); return res.status(400).json({ error: 'Kunde inte spara' }); }
+      return res.status(200).json({ ok: true });
     }
 
     // ── Att göra på startsidan ──────────────────────────────────

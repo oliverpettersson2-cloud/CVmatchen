@@ -13,8 +13,8 @@ Samma app, samma databas, samma kod. Kontot avgör vad som syns.
 
 | Konto | Ser | Betalar |
 |---|---|---|
-| **Privat, gratis** | CV-byggaren och PDF, sök i Platsbanken, sökta jobb, några AI-försök | Inget |
-| **Privat med jobbsökarpass** | Därtill: anpassat CV och profiltext per annons, personligt brev per annons, AI-SYV (utbildning och yrkesbyte), intervjuträning, export till aktivitetsrapporten | 149 kr / 3 mån |
+| **Privat, gratis** | CV-byggaren och PDF, sök i Platsbanken, sökta jobb med export till aktivitetsrapporten (finns redan, förblir gratis), några AI-försök | Inget |
+| **Privat med jobbsökarpass** | Därtill: anpassat CV och profiltext per annons, personligt brev per annons, bevakning av nya jobb via mejl, AI-SYV (utbildning och yrkesbyte), intervjuträning | 149 kr / 3 mån |
 | Deltagare via kommun | Allt, som idag | Kommunen |
 
 **Löftet:** *Ditt CV anpassat till varje jobb, på två minuter.*
@@ -36,8 +36,8 @@ Språkträningen kan bli ett tillval för nyanlända senare.
 
 | Fas | Vad | Fortsätt bara om |
 |---|---|---|
-| **0. Mät** | Intresseknapp vid betalfunktionerna, prisvariant 99/149, e-post frivillig | Över ~50 intresseanmälningar på en månad |
-| **1. Bygg** | Privatläge, personligt brev, export till aktivitetsrapporten, tak för AI-anrop per konto | Fas 0 höll |
+| **0. Mät** — *byggt 2026-12-14* | Kort på Hej, knappar för personligt brev (Matcha steg 3) och bevakning (under sökresultaten). Prisvariant 99/149 per webbläsare, e-post frivillig. Loggar visad/klick/anmälan i `plus_intresse`. Kommundeltagare ser det inte | Över ~50 intresseanmälningar på en månad |
+| **1. Bygg** | Privatläge, personligt brev, bevakning, tak för AI-anrop per konto | Fas 0 höll |
 | **2. Ta betalt** | Betalning (kort och Swish), "upplåst till"-datum, kvitto, villkor | Aktiebolag, moms och HR klart |
 | **3. Liten lansering** | Sökmotorsidor (t.ex. "aktivitetsrapport sökta jobb", "CV mall svenska"), grupper för jobbsökare | Över ~100 köp/mån efter 3 månader — annars behålls gratisdelen som marknadsföring |
 
@@ -54,6 +54,16 @@ organisationer som köper pass åt sina medlemmar.
 - [ ] Kontrollera hur ångerrätten ska formuleras för digitala tjänster som
       startar direkt (Konsumentverket)
 - [ ] Aldrig marknadsföra mot egna deltagare i tjänsten (jäv)
+
+## Läsa resultatet
+
+```sql
+select pris, funktion,
+       count(distinct besok_id) filter (where steg='visad')   as sett,
+       count(distinct besok_id) filter (where steg='klick')   as klickat,
+       count(distinct besok_id) filter (where steg='anmalan') as anmalt
+from plus_intresse group by 1,2 order by 1,2;
+```
 
 ## Mått
 
