@@ -295,7 +295,11 @@
     '.cvi-jobblista a:hover,.cvi-jobblista a:focus-visible{border-color:#3eb489}' +
     '.cvi-jobblista strong{display:block;color:#fff;font-size:15px;line-height:1.35}.cvi-jobblista span{font-size:13px;color:#9aa6c4}' +
     '.cvi-krok{display:block;width:100%;margin:0 0 18px;padding:15px 16px;border-radius:14px;border:1.5px solid #3eb489;background:rgba(62,180,137,.14);color:#fff;font:inherit;font-size:16px;font-weight:800;text-align:left;cursor:pointer}' +
-    '.cvi-krok small{display:block;font-weight:500;font-size:13px;color:#c9d1e6;margin-top:2px}';
+    '.cvi-krok small{display:block;font-weight:500;font-size:13px;color:#c9d1e6;margin-top:2px}' +
+    // Pulserande glöd så att kroken syns direkt (stängs av för den som valt mindre rörelse)
+    '.cvi-krok{animation:cvi-puls 1.6s ease-in-out infinite;border-width:2px;background-color:rgba(62,180,137,.22)}' +
+    '@keyframes cvi-puls{0%,100%{box-shadow:0 0 0 0 rgba(79,216,164,.7),0 0 8px rgba(79,216,164,.25);border-color:#3eb489;transform:scale(1)}50%{box-shadow:0 0 0 5px rgba(79,216,164,.25),0 0 34px rgba(79,216,164,.85);border-color:#a8ffdc;background-color:rgba(62,180,137,.32);transform:scale(1.02)}}' +
+    '@media (prefers-reduced-motion:reduce){.cvi-krok{animation:none;box-shadow:0 0 18px rgba(79,216,164,.45)}}';
 
   function stil() {
     if (document.getElementById('cvi-stil')) return;
