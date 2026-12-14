@@ -3,6 +3,11 @@
 **CVmatchen · lågtröskelprogram under aktivitetskravet**
 Upprättad 2026-11-13 · Pilot: **20 platser** (ändrat 2026-11-17), testkörning april 2027, start juni 2027
 
+> **⏸ Pausad 2026-12-14.** Privatspåret är huvudspår tills sidoinkomsterna
+> bär — se [plan-privatsparet.md](plan-privatsparet.md). Kommunspåret, Rusta och
+> matcha, rehabspåret och "nära arbete" tas upp igen därefter. Allt nedan är
+> byggt och ligger kvar.
+
 ## Beslut 2026-11-17
 
 - **KBT tas bort ur pilot 1.** Ingen KBT-baserad stresshantering och ingen fysioterapeut på timmar.

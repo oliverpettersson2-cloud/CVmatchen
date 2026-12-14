@@ -1,0 +1,72 @@
+# Privatspåret — CVmatchen för privatpersoner
+
+**Beslut 2026-12-14:** privatspåret är huvudspår. Sidoinkomster byggs upp
+först. Kommunspåret (pilot Landskrona), Rusta och matcha, rehabspåret och
+"nära arbete"-spåret **pausas** tills privatspåret bär. Då används hela
+CVmatchen. Det som redan är byggt för kommunerna ligger kvar och fungerar.
+
+---
+
+## Produkten
+
+Samma app, samma databas, samma kod. Kontot avgör vad som syns.
+
+| Konto | Ser | Betalar |
+|---|---|---|
+| **Privat, gratis** | CV-byggaren och PDF, sök i Platsbanken, sökta jobb, några AI-försök | Inget |
+| **Privat med jobbsökarpass** | Därtill: anpassat CV och profiltext per annons, personligt brev per annons, AI-SYV (utbildning och yrkesbyte), intervjuträning, export till aktivitetsrapporten | 149 kr / 3 mån |
+| Deltagare via kommun | Allt, som idag | Kommunen |
+
+**Löftet:** *Ditt CV anpassat till varje jobb, på två minuter.*
+
+**Göms i privatläget:** Övningar, schema, praktik, Att göra från handledare.
+Språkträningen kan bli ett tillval för nyanlända senare.
+
+## Pris
+
+- **149 kr för 3 månader, engångsbetalning, ingen förnyelse.**
+  *"Ingen prenumeration att glömma"* är ett säljargument i sig.
+- Jämförelse (dec 2026): Careerboom cirka 190–270 kr/mån, Enhancv cirka
+  600 kr/kvartal. Båda förnyas automatiskt.
+- Kvar per köp efter moms, betalavgift och AI-kostnad: cirka 85–105 kr
+  (uppskattat — AI-kostnaden mäts i fas 1).
+- **Testas före beslut:** halva besökarna ser 99 kr, halva 149 kr.
+
+## Faser och beslutspunkter
+
+| Fas | Vad | Fortsätt bara om |
+|---|---|---|
+| **0. Mät** | Intresseknapp vid betalfunktionerna, prisvariant 99/149, e-post frivillig | Över ~50 intresseanmälningar på en månad |
+| **1. Bygg** | Privatläge, personligt brev, export till aktivitetsrapporten, tak för AI-anrop per konto | Fas 0 höll |
+| **2. Ta betalt** | Betalning (kort och Swish), "upplåst till"-datum, kvitto, villkor | Aktiebolag, moms och HR klart |
+| **3. Liten lansering** | Sökmotorsidor (t.ex. "aktivitetsrapport sökta jobb", "CV mall svenska"), grupper för jobbsökare | Över ~100 köp/mån efter 3 månader — annars behålls gratisdelen som marknadsföring |
+
+**Mellanväg att undersöka:** a-kassor, fackförbund och omställnings-
+organisationer som köper pass åt sina medlemmar.
+
+## Det bara Oliver kan göra
+
+- [ ] Registrera aktiebolag, momsregistrering, bokföring
+- [ ] Besked från HR om sidoverksamheten
+- [ ] Avtal med betalleverantör (kort och Swish)
+- [ ] Villkor och integritetspolicy — för privatkunder är CVmatchen själv
+      personuppgiftsansvarig
+- [ ] Kontrollera hur ångerrätten ska formuleras för digitala tjänster som
+      startar direkt (Konsumentverket)
+- [ ] Aldrig marknadsföra mot egna deltagare i tjänsten (jäv)
+
+## Mått
+
+- Intresseanmälningar per vecka och per prisvariant
+- Andel som går från gratis CV till att klicka på en betalfunktion
+- AI-kostnad per aktivt konto och vecka
+- Köp per månad, återbetalningar, supportärenden
+
+## Risker
+
+| Risk | Hantering |
+|---|---|
+| För få köp | Beslutspunkterna ovan — sluta investera i tid |
+| AI-kostnaden äter marginalen | Tak per konto, billigaste modellen som håller kvaliteten |
+| Jäv mot anställningen | HR före betalning, ingen marknadsföring mot egna deltagare |
+| Konkurrenter med större budget | Svensk, Platsbanken, aktivitetsrapporten, ingen prenumeration |
