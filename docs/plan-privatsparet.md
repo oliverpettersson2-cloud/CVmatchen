@@ -19,7 +19,7 @@ CVmatchen. Det som redan är byggt för kommunerna ligger kvar och fungerar.
 | | **CVmatchen (privat)** | **Pathfinder (kommun)** |
 |---|---|---|
 | Adress | cvmatchen.com | egen adress (läggs i `KOMMUN` i `produkt.js`) |
-| Databas | **ny** Supabase-databas (skapas före fas 2) | den nuvarande `knvqgczdvbzbtxtcpchy` — bara testdata |
+| Databas | **den nuvarande** `knvqgczdvbzbtxtcpchy` (beslut 2026-12-14: den har öppen registrering och bara privatkonton) | **ny** databas när kommunspåret startar, byggd från `migrations/` |
 | Inloggning | öppen | med inbjudan |
 | Bara här | Plus, betalning, "Lär dig" | personalvy, närvaro, praktik, grupper, Att göra |
 | Personuppgiftsansvarig | CVmatchen (bolaget) | kommunen, CVmatchen är biträde |
@@ -35,8 +35,8 @@ Backend: `PRODUKT=kommun` i Pathfinders Vercel-projekt stänger privata actions.
 
 **Ordning:**
 1. ✅ Produktläge i koden, cvmatchen.com kör privat (2026-12-14)
-2. Före fas 2: ny databas för privat, öppen registrering, egna villkor
-3. När kommunspåret startar: eget Vercel-projekt för Pathfinder mot den gamla databasen
+2. Före fas 2: Supabase Pro för organisationen CVmatchen (ingen pausning, dagliga säkerhetskopior) och egna villkor
+3. När kommunspåret startar: ny databas och eget Vercel-projekt för Pathfinder (`PRODUKT=kommun`)
 
 ## Produkten
 
@@ -88,7 +88,7 @@ organisationer som köper pass åt sina medlemmar.
 
 **A. Drift**
 - [x] Databasen återställd, `migrations/plus_intresse.sql` körd, inloggning testad (2026-12-14)
-- [ ] Ny Supabase-databas för privat (Pro rekommenderas före betalning: ingen pausning, dagliga säkerhetskopior)
+- [ ] Supabase Pro före betalning (ingen pausning, dagliga säkerhetskopior)
 - [ ] Byt API-nycklar och bekräfta att GitHub-repot är privat
 - [ ] Bestäm AI-region: Bedrock EU (flaggan finns) eller beskriv överföringen till USA i integritetspolicyn
 - [ ] Kontrollera region för Sentry och Resend

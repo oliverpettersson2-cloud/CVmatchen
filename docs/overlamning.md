@@ -17,8 +17,10 @@ i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
   "Två produkter" i `docs/plan-privatsparet.md`.
 - **Fas 0 är byggd och igång:** intressemätning för CVmatchen Plus (`plus.js`,
   action `plus_intresse`). Migrationen är körd.
-- **Databasen är igång igen** (2026-12-14). `knvqgczdvbzbtxtcpchy` innehåller
-  bara testdata och blir Pathfinders databas. Privat får en ny databas före fas 2.
+- **Databasen är igång igen** (2026-12-14). `knvqgczdvbzbtxtcpchy` är
+  **CVmatchens (privat) databas**: öppen registrering, alla konton under
+  "Övrigt". Pathfinder får en ny databas från `migrations/` när kommunspåret
+  startar. Uppgradera till Supabase Pro före betalning.
 - **Molnmiljön `cvmatchen`** finns för Claude-sessioner: installerar beroenden
   och når Supabase, cvmatchen.com, JobTech och cdnjs.
 
