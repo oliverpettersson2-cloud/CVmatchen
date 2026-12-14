@@ -24,9 +24,10 @@ i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
 
 ## Nästa att bygga (i ordning)
 
-1. **"Lär dig"** — korta inlägg skrivna av Oliver (SYV): kategorier, uppläsning,
-   *Veckans tips* på Hej, adminredigerare, och varje inlägg som öppen webbsida
-   på cvmatchen.com (för Google och delning) som slutar med "Matcha ditt CV gratis".
+1. **"Lär dig"** — *byggt 2026-12-14:* `/lar`, `/lar/<slug>` (api/lar.js),
+   uppläsning, Veckans tips på Hej (lar.js), sajtkarta och robots.txt. Inläggen
+   ligger i `api/_lar/inlagg.js`; fyra utkast väntar på Olivers granskning
+   (`/lar/<slug>?utkast=1`, sätt `publicerad: true`). Kvar: adminredigerare.
 2. **Uppföljningspåminnelser** — 7 dagar efter "sökt": kort på Hej med färdig
    uppföljningstext. Intervju inbokad: påminnelse att träna. Återanvänd
    mönstret i `mina-uppgifter.js`.
@@ -61,6 +62,7 @@ i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
 | Deltagarapp mobil | `index.html` |
 | Deltagarapp dator | `desktop.html` + `desktop-app.js` |
 | Personalvy | `handlaggare.html` (+ `narvaro-admin.js`, `praktik-admin.js`) |
+| Lär dig | `api/lar.js` (sidor, sajtkarta), `api/_lar/inlagg.js` (inläggen), `lar.js` (kortet på Hej) |
 | Produktläge | `produkt.js` — adressen avgör privat/kommun och vilka moduler som laddas |
 | Korten på Hej | kommun: `mitt-program.js`, `mina-erbjudanden.js`, `mina-uppgifter.js`; privat: `plus.js` — ritas via `window.uppdateraHejKort()` |
 | Språkträning | `sprak.js` |
