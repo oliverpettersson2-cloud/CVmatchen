@@ -3,7 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Arbetsmarknadskartan — Skåne | CVmatchen</title>
+<title>Arbetsmarknaden i Skåne – arbetslöshet per kommun | CVmatchen</title>
+<meta name="description" content="Karta över arbetslösheten i Skånes kommuner, jämfört med riket. Se stora branscher och tips för varje ort.">
+<link rel="canonical" href="https://www.cvmatchen.com/arbetsmarknadskarta.html">
+<meta property="og:title" content="Arbetsmarknaden i Skåne – arbetslöshet per kommun">
+<meta property="og:description" content="Karta över arbetslösheten i Skånes kommuner, jämfört med riket.">
+<meta property="og:image" content="https://www.cvmatchen.com/og.jpg">
 <style>
   *, *::before, *::after { box-sizing: border-box; }
   body {
@@ -91,6 +96,11 @@
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
+<!-- Meny och knapp visas bara när sidan öppnas för sig själv, inte inbäddad i appen -->
+<div id="egenTopp" hidden style="max-width:900px;margin:0 auto;padding:14px 16px 0;display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px">
+  <a href="/" style="color:#fff;text-decoration:none;font-weight:800;font-size:18px"><span style="color:#f0c040">CV</span>matchen</a>
+  <nav style="display:flex;gap:14px;flex-wrap:wrap"><a href="/jobb" style="color:#7fdcb7">Jobb i Skåne</a><a href="/yrken" style="color:#7fdcb7">Yrken &amp; lön</a><a href="/lar" style="color:#7fdcb7">Lär dig</a></nav>
+</div>
 <div class="wrap">
   <div class="topbar">
     <h1>Arbetsmarknadskartan <span class="gold">Skåne</span></h1>
@@ -276,6 +286,14 @@
 
   // Förval: Helsingborg
   select(0);
+  // Öppnad för sig själv (inte i appens ruta): visa meny och knapp till CVmatchen
+  if (window.top === window.self) {
+    var topp = document.getElementById('egenTopp'); topp.hidden = false; topp.style.display = 'flex';
+    var fot = document.createElement('div');
+    fot.style.cssText = 'max-width:900px;margin:0 auto;padding:8px 16px 40px;text-align:center';
+    fot.innerHTML = '<p style="color:rgba(255,255,255,.8);font-size:15px;margin:0 0 12px">Söker du jobb i Skåne? Testa ditt CV mot riktiga annonser.</p><a href="/?ladda-upp=1" style="display:inline-block;background:#3eb489;color:#0d2b20;font-weight:800;text-decoration:none;border-radius:12px;padding:13px 22px">Ladda upp ditt CV gratis</a>';
+    document.body.appendChild(fot);
+  }
 </script>
 </body>
 </html>

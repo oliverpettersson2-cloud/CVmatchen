@@ -13,7 +13,11 @@
       ['sida_ort', 'Besök på ortssidor (Jobb i Skåne)'],
       ['sida_yrke', 'Besök på yrkessidor'],
       ['sida_lar', 'Läsningar i Lär dig'],
-      ['besok', 'Besök på startsidan (ej inloggad)']
+      ['besok', 'Besök på startsidan (ej inloggad)'],
+      ['landning_skroll', 'Skrollade ner på startsidan'],
+      ['landning_lank', 'Klickade vidare till Jobb/Yrken/Karta'],
+      ['landning_cta', 'Tryckte "Ladda upp" längst ner'],
+      ['landning_video', 'Startade en video']
     ]],
     ['Ladda upp CV', [
       ['cv_import_start', 'Började ladda upp'],

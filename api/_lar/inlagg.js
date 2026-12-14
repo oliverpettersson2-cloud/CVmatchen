@@ -7,6 +7,8 @@
 //
 // text: stycken skiljs med tom rad. "## " = mellanrubrik,
 // "- " = punktlista, **fet**.
+// video (valfritt): YouTube-id, t.ex. 'dQw4w9WgXcQ', eller en egen fil
+// som '/video/cv-tips.mp4'. Visas överst i inlägget.
 // ============================================================
 
 export const KATEGORIER = {

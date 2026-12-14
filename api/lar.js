@@ -91,7 +91,7 @@ ${extraHead}
 </style>
 </head>
 <body>
-<header class="topp"><a class="logga" href="/"><b>CV</b>matchen</a><nav><a href="/jobb">Jobb i Skåne</a> <a href="/yrken">Yrken &amp; lön</a> <a href="/lar">Lär dig</a></nav></header>
+<header class="topp"><a class="logga" href="/"><b>CV</b>matchen</a><nav><a href="/jobb">Jobb i Skåne</a> <a href="/yrken">Yrken &amp; lön</a> <a href="/arbetsmarknadskarta.html">Karta</a> <a href="/lar">Lär dig</a></nav></header>
 ${innehall}
 <footer>CVmatchen hjälper dig att skriva ett CV och matcha det mot jobb i Platsbanken. Gratis att börja.${extraFot}</footer>
 </body>
@@ -104,6 +104,16 @@ export function raknare(h, k) {
 }
 
 export const CTA = `<div class="cta"><p>Testa ditt CV mot ett riktigt jobb – det tar två minuter.</p><a href="/">Matcha ditt CV gratis</a><a class="cta2" href="/?ladda-upp=1">Har du redan ett CV? Ladda upp det och få feedback direkt</a></div>`;
+
+// Video i ett inlägg: fältet video är ett YouTube-id (11 tecken) eller en egen
+// fil som börjar med "/". Klippet laddas först när läsaren trycker (inga kakor innan).
+export function videoBlock(v, titel) {
+  v = String(v || '');
+  if (!/^[\w-]{11}$/.test(v) && !/^\/[\w./-]+\.(mp4|webm)$/.test(v)) return '';
+  return `<div class="video"><button type="button" data-video="${esc(v)}" aria-label="Spela videon: ${esc(titel)}"><span aria-hidden="true">▶</span>Se videon</button></div>
+<style>.video{aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#1a1a2e;margin:18px 0}.video button{width:100%;height:100%;border:0;background:linear-gradient(135deg,#1a1a2e,#0f3460);color:#fff;font:inherit;font-size:17px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}.video button span{width:60px;height:60px;border-radius:50%;background:#f0c040;color:#1b1340;font-size:24px;display:flex;align-items:center;justify-content:center;padding-left:4px}.video iframe,.video video{width:100%;height:100%;border:0;display:block}</style>
+<script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-video]');if(!b)return;var v=b.getAttribute('data-video'),el;if(v.charAt(0)==='/'){el=document.createElement('video');el.src=v;el.controls=true;el.autoplay=true;el.playsInline=true;}else{el=document.createElement('iframe');el.src='https://www.youtube-nocookie.com/embed/'+v+'?autoplay=1&rel=0';el.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';el.setAttribute('allowfullscreen','');el.title=b.getAttribute('aria-label');}var r=b.parentNode;r.innerHTML='';r.appendChild(el);});</script>`;
+}
 
 function inlaggSida(i, utkast) {
   const url = `/lar/${i.slug}`;
@@ -123,6 +133,7 @@ function inlaggSida(i, utkast) {
 <h1>${esc(i.titel)}</h1>
 <p class="ingress">${esc(i.ingress)}</p>
 <div class="meta">${esc(datum)}</div>
+${videoBlock(i.video, i.titel)}
 <button class="lyssna" id="lyssna" type="button" hidden aria-pressed="false">🔊 Lyssna</button>
 <div id="text">
 ${renderaText(i.text)}
@@ -166,7 +177,7 @@ function listSida() {
 }
 
 function sajtkarta() {
-  const urls = [{ loc: BAS + '/' }, { loc: BAS + '/lar' }, { loc: BAS + '/yrken' }, { loc: BAS + '/jobb' }]
+  const urls = [{ loc: BAS + '/' }, { loc: BAS + '/lar' }, { loc: BAS + '/yrken' }, { loc: BAS + '/jobb' }, { loc: BAS + '/arbetsmarknadskarta.html' }]
     .concat(publicerade().map(i => ({ loc: `${BAS}/lar/${i.slug}`, lastmod: i.datum })))
     .concat(YRKEN.map(y => ({ loc: `${BAS}/yrken/${y.slug}` })))
     .concat(ORTER.map(o => ({ loc: `${BAS}/jobb/${o.slug}` })));

@@ -131,7 +131,14 @@ i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
     **Saknas:** firmans namn, organisationsnummer och adress (lagkrav). Obs:
     `sakerhet.html` och `tillganglighet.html` anger "PathfinderAI AB (under
     registrering)" som ansvarig – stämmer inte med enskild firma, Oliver avgör.
-17. Kvar: se listan Oliver fick 2026-12-15 (Stripe-nycklar, Resend-nyckel,
+17. **Startsida** — *2026-12-15:* `landning.js` (bara privat) lägger "Så funkar
+    det", pris, länkar till Jobb/Yrken/Karta/Lär dig och två videoplatser under
+    inloggningsrutan i båda apparna. Video sätts i `VIDEO` överst i filen
+    (YouTube-id eller egen fil); Lär dig-inlägg har fältet `video`. Klipp laddas
+    först vid klick (youtube-nocookie, tillåtet i CSP). Startsidan har nu
+    beskrivning, delningsbild (`og.jpg`) och strukturerad data.
+    Arbetsmarknadskartan finns i menyn och sajtkartan. `/app` leder till `/`.
+18. Kvar: se listan Oliver fick 2026-12-15 (Stripe-nycklar, Resend-nyckel,
     firmauppgifter, test med 10 personer).
 
 ## Arbetsregler
