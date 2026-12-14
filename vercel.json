@@ -16,6 +16,9 @@
     "api/stripe-webhook.js": {
       "maxDuration": 15
     },
+    "api/bevakning.js": {
+      "maxDuration": 60
+    },
     "api/cv-import.js": {
       "memory": 1024,
       "maxDuration": 60
@@ -25,6 +28,9 @@
       "maxDuration": 30
     }
   },
+  "crons": [
+    { "path": "/api/bevakning?cron=1", "schedule": "17 6 * * *" }
+  ],
   "rewrites": [
     { "source": "/app", "destination": "/app.html" },
     { "source": "/admin", "destination": "/handlaggare.html" },
@@ -113,6 +119,12 @@
     },
     {
       "source": "/plus.js",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/bevakning.js",
       "headers": [
         { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
       ]

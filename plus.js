@@ -32,7 +32,8 @@
   var FORMANER_NU = [
     ['🎯', 'Matcha ditt CV mot upp till 100 jobb i månaden (gratis: 2)'],
     ['✍️', 'Personligt brev till varje annons – skrivet utifrån ditt CV, klart på en minut'],
-    ['🔁', 'Skriv om och ändra så många gånger du behöver (upp till 20 brev om dagen)'],
+    ['📄', 'Brevet som PDF i samma stil som ditt CV'],
+    ['📬', 'Bevakning: mejl när nya jobb dyker upp (upp till 3 bevakningar)'],
     ['💛', 'Du håller resten av CVmatchen gratis för alla']
   ];
   var DOLJ_DAGAR = 30;
@@ -101,7 +102,8 @@
     if (window.plusAktiv === true) {
       el.hidden = false;
       el.innerHTML = '<div class="plus-kort plus-har"><div class="plus-h"><span>✨ Du har CVmatchen Plus</span></div>' +
-        '<div class="plus-pris">' + (window.plusTill ? 'Gäller till <b>' + esc(datum(window.plusTill)) + '</b>. ' : '') + 'Personligt brev hittar du under Matcha, vid annonserna du valt.</div></div>';
+        '<div class="plus-pris">' + (window.plusTill ? 'Gäller till <b>' + esc(datum(window.plusTill)) + '</b>. ' : '') + 'Personligt brev hittar du under Matcha, vid annonserna du valt.</div>' +
+        '<button type="button" class="plus-knapp" style="margin:0" data-plus="bevakning">📬 Bevaka nya jobb – få mejl</button></div>';
       return;
     }
     var dold = Number(las('cvm_plus_dold') || 0);
@@ -135,7 +137,7 @@
     [].forEach.call(document.querySelectorAll('[data-plus-plats]'), function (el) {
       el.hidden = !synlig();
       var b = el.querySelector('[data-plus]');
-      var aktiv = window.plusAktiv === true && b && b.getAttribute('data-plus') === 'brev';
+      var aktiv = window.plusAktiv === true && b && /^(brev|bevakning)$/.test(b.getAttribute('data-plus'));
       var sm = b && b.querySelector('small'); if (sm) sm.textContent = aktiv ? 'DITT PLUS' : 'PLUS';
       if (aktiv) return; // Plus-användare mäts inte
       if (b && !el.hidden && obs && !b._plusObs) { b._plusObs = true; obs.observe(b); }
@@ -185,7 +187,7 @@
         return '<li><span aria-hidden="true">' + x[0] + '</span>' + esc(x[1]) + '</li>';
       }).join('') + '</ul>' +
       '<div class="plus-pris">Du betalar en gång – inget förnyas och inget abonnemang.</div>' +
-      '<p class="plus-not">Betala med kort, Klarna m.fl. hos Stripe. Kvitto skickas till din e-post. Ångrar du dig inom 14 dagar får du pengarna tillbaka – mejla <a href="mailto:info@cvmatchen.com" style="color:#f0c040">info@cvmatchen.com</a>.</p>' +
+      '<p class="plus-not">Betala med kort, Klarna m.fl. hos Stripe. Kvitto skickas till din e-post. Ångrar du dig inom 14 dagar får du pengarna tillbaka – mejla <a href="mailto:info@cvmatchen.com" style="color:#f0c040">info@cvmatchen.com</a>. <a href="/villkor.html" target="_blank" rel="noopener" style="color:#f0c040">Köpvillkor</a></p>' +
       '<div class="plus-msg" id="plusMsg" role="status"></div>' +
       '<div class="plus-knappar">' + PAKET.map(function (p) { return paketKnapp(p, funktion); }).join('') +
       '<button type="button" class="plus-nej" data-plus-stang="1">Inte nu</button></div></div>';
@@ -298,6 +300,7 @@
     var funk = t.getAttribute('data-plus');
     // Har kontot Plus öppnar brevknappen den riktiga funktionen (plus-brev.js)
     if (funk === 'brev' && window.plusAktiv === true && typeof window.plusBrevStart === 'function') return window.plusBrevStart();
+    if (funk === 'bevakning' && window.plusAktiv === true && typeof window.bevakningOppna === 'function') return window.bevakningOppna();
     oppna(funk);
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') stang(); });
@@ -333,6 +336,15 @@
     document.head.appendChild(s);
   }
 
+  function besked(text) {
+    var g = document.getElementById('plusBesked'); if (g) g.remove();
+    var d = document.createElement('div');
+    d.id = 'plusBesked'; d.setAttribute('role', 'status'); d.textContent = text;
+    d.style.cssText = 'position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:1000001;background:#f0c040;color:#1b1340;font-weight:800;font-size:14px;line-height:1.3;font-family:inherit;padding:10px 16px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.4);max-width:90vw;text-align:center';
+    document.body.appendChild(d);
+    setTimeout(function () { d.remove(); }, 5000);
+  }
+
   // ── Matchningar: 2 gratis, 100 per 30 dagar med Plus ─────────
   // Anropas före varje AI-matchning. Svarar true om matchningen får köras.
   window.plusMatchKontroll = function () {
@@ -345,6 +357,9 @@
           stil();
           visaRuta('<h3>Månadens matchningar är använda</h3><p>' + esc(x.d.error || '') + '</p><div class="plus-knappar"><button type="button" class="plus-nej" data-plus-stang="1">Okej</button></div>');
           return false;
+        }
+        if (x.s === 200 && x.d && x.d.plus === false && typeof x.d.kvar === 'number') {
+          besked(x.d.kvar > 0 ? x.d.kvar + ' gratis matchning' + (x.d.kvar === 1 ? '' : 'ar') + ' kvar efter den här' : 'Det här är din sista gratis matchning');
         }
         return true;
       })

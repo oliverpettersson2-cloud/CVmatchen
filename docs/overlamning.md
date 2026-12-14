@@ -115,7 +115,24 @@ i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
     768) och datorversionen tar över från 1024. Båda byter version när fönstret
     ändrar storlek (installerad app i Windows öppnas ofta smalt). Pristestet
     99/149 är avslutat – Plus visar alltid 49/99 kr.
-14. Kvar: bevakning av nya jobb (mejl, Plus). Plus-villkor i villkor/integritet.
+14. **Brev som PDF + "inget brev"** — *2026-12-15:* `plus-brev.js` bygger brevet
+    som PDF via `/api/pdf` i CV-mallens färg och typsnitt, och varnar när
+    annonsen säger att personligt brev inte ska skickas (går att skriva ändå).
+    Fotot skickas aldrig med till servern.
+15. **Bevakning av nya jobb** — *2026-12-15:* `bevakning.js` (ruta, öppnas från
+    Plus-kortet och knappen under sökresultatet), `api/bevakning.js` (lista,
+    skapa, ta bort, avsluta-länk, daglig körning), tabellen `jobb_bevakning`
+    (`migrations/jobb_bevakning.sql`). Högst 3 per konto, kräver Plus. Vercel
+    Cron kör `/api/bevakning?cron=1` varje dag 06:17 UTC. **Mejl går först ut
+    när `RESEND_API_KEY` och `CRON_SECRET` finns i Vercel** (avsändare
+    `BEVAKNING_FRAN`, annars `CVmatchen <bevakning@cvmatchen.com>` – domänen
+    måste vara verifierad i Resend). Utan nycklar sparas bevakningarna ändå.
+16. **Köpvillkor** — `villkor.html`, länkad från köprutan och sidfoten.
+    **Saknas:** firmans namn, organisationsnummer och adress (lagkrav). Obs:
+    `sakerhet.html` och `tillganglighet.html` anger "PathfinderAI AB (under
+    registrering)" som ansvarig – stämmer inte med enskild firma, Oliver avgör.
+17. Kvar: se listan Oliver fick 2026-12-15 (Stripe-nycklar, Resend-nyckel,
+    firmauppgifter, test med 10 personer).
 
 ## Arbetsregler
 

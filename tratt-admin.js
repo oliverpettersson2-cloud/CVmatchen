@@ -51,6 +51,7 @@
       ['plus_kop_avbrutet', 'Avbröt betalningen'],
       ['plus_match_slut', 'Gratis matchningar slut'],
       ['plus_brev_pdf', 'Laddade ner brev som PDF'],
+      ['bevakning_skapad', 'Skapade bevakning'],
       ['plus_kopt', 'Köpte Plus (betalt) 💰']
     ]]
   ];
