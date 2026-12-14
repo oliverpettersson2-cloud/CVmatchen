@@ -17,7 +17,10 @@
   "rewrites": [
     { "source": "/app", "destination": "/app.html" },
     { "source": "/admin", "destination": "/handlaggare.html" },
-    { "source": "/aisyv", "destination": "/aisyv.html" }
+    { "source": "/aisyv", "destination": "/aisyv.html" },
+    { "source": "/lar", "destination": "/api/lar" },
+    { "source": "/lar/:slug", "destination": "/api/lar?slug=:slug" },
+    { "source": "/sitemap.xml", "destination": "/api/lar?sitemap=1" }
   ],
   "headers": [
     {
@@ -89,6 +92,12 @@
     },
     {
       "source": "/aisyv.js",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/lar.js",
       "headers": [
         { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
       ]

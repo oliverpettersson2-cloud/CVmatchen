@@ -11515,6 +11515,8 @@ function toast(msg){var t=document.getElementById('ovnToast');t.textContent=msg;
         <div id="muHejKort" hidden></div>
         <!-- CVmatchen Plus — intressemätning, bara för privatanvändare (plus.js) -->
         <div id="plusHejKort" hidden></div>
+        <!-- Lär dig — Veckans tips, bara CVmatchen privat (lar.js) -->
+        <div id="larHejKort" hidden></div>
 
         <!-- Hero -->
         <div style="text-align:center;padding:28px 0 24px;">
@@ -12202,6 +12204,7 @@ function toast(msg){var t=document.getElementById('ovnToast');t.textContent=msg;
     if (typeof window.muKort === 'function') { try { window.muKort('muHejKort'); } catch(e) {} }
     // Plus visas bara för den som inte går i ett kommunprogram — vänta på schemasvaret
     mp.then(function(){ if (typeof window.plusKort === 'function') { try { window.plusKort('plusHejKort'); } catch(e) {} } });
+    if (typeof window.larKort === 'function') { try { window.larKort('larHejKort'); } catch(e) {} }
   };
   // Korten på startsidan (schema, praktik, att göra) laddas när inloggningen
   // ändras, när appen kommer tillbaka i förgrunden och var 2:a minut — inte

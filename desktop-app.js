@@ -1142,6 +1142,7 @@
     if (typeof window.muKort === 'function') { try { window.muKort('muHejDesk'); } catch(e) {} }
     // Plus visas bara för den som inte går i ett kommunprogram — vänta på schemasvaret
     mp.then(() => { if (typeof window.plusKort === 'function') { try { window.plusKort('plusHejDesk'); } catch(e) {} } });
+    if (typeof window.larKort === 'function') { try { window.larKort('larHejDesk'); } catch(e) {} }
   };
   // Korten på startsidan (schema, praktik, att göra) laddas när inloggningen
   // ändras, när appen kommer tillbaka i förgrunden och var 2:a minut — inte

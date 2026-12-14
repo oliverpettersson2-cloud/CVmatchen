@@ -3,7 +3,7 @@
    ------------------------------------------------------------
    Samma kod, två produkter. Adressen avgör vilken som körs, och
    bara den produktens moduler laddas:
-   - privat: plus.js (och senare betalning)
+   - privat: plus.js, lar.js (och senare betalning)
    - kommun: mitt-program.js, mina-erbjudanden.js, mina-uppgifter.js
    Privata funktioner skickas alltså aldrig till kommunversionen,
    och kommunens kort finns inte i privatversionen.
@@ -18,7 +18,7 @@
   var PRIVAT = ['cvmatchen.com', 'www.cvmatchen.com'];
   var KOMMUN = [];
   var MODULER = {
-    privat: ['plus.js'],
+    privat: ['plus.js', 'lar.js'],
     kommun: ['mitt-program.js', 'mina-erbjudanden.js', 'mina-uppgifter.js']
   };
 
