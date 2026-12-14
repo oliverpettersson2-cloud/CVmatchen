@@ -50,6 +50,7 @@
       ['plus_kop_start', 'Gick till betalningen'],
       ['plus_kop_avbrutet', 'Avbröt betalningen'],
       ['plus_match_slut', 'Gratis matchningar slut'],
+      ['plus_brev_pdf', 'Laddade ner brev som PDF'],
       ['plus_kopt', 'Köpte Plus (betalt) 💰']
     ]]
   ];
