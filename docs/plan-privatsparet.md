@@ -55,6 +55,43 @@ organisationer som köper pass åt sina medlemmar.
       startar direkt (Konsumentverket)
 - [ ] Aldrig marknadsföra mot egna deltagare i tjänsten (jäv)
 
+## Go-live — allt som krävs för att vara live och ta betalt
+
+**A. Drift**
+- [ ] Frigör ett Supabase-projekt eller uppgradera till Pro (Pro rekommenderas före betalning: ingen pausning, dagliga säkerhetskopior)
+- [ ] Återställ databasen, kör `migrations/plus_intresse.sql`, testa inloggning med mejlkod
+- [ ] Byt API-nycklar och bekräfta att GitHub-repot är privat
+- [ ] Bestäm AI-region: Bedrock EU (flaggan finns) eller beskriv överföringen till USA i integritetspolicyn
+- [ ] Kontrollera region för Sentry och Resend
+
+**B. Bolag och juridik**
+- [ ] Aktiebolag (Bolagsverket), F-skatt och momsregistrering (Skatteverket), företagskonto
+- [ ] Bokföringsprogram
+- [ ] Skriftligt besked från HR, inklusive att synas offentligt som SYV
+- [ ] Köpvillkor, integritetspolicy (CVmatchen är personuppgiftsansvarig för privatkunder), ångerrätt för digital tjänst
+- [ ] Företagsuppgifter på sajten: bolagsnamn, organisationsnummer, adress, e-post
+- [ ] Biträdesavtal (standardvillkor) med Supabase, Vercel, Anthropic/AWS, Resend och betalleverantören
+
+**C. Produkt — gratis**
+- [ ] "Lär dig": inlägg, *Veckans tips*, öppna webbsidor
+- [ ] Uppföljningspåminnelser på Sökta jobb och Hej
+
+**D. Produkt — Plus (fas 1, efter mätningen)**
+- [ ] Privatläge, personligt brev, bevakning, tak för AI-anrop
+- [ ] Mät AI-kostnad per konto och sätt slutligt pris
+
+**E. Betalning (fas 2)**
+- [ ] Avtal med betalleverantör (kort och Swish)
+- [ ] Köp, kvitto via mejl, "upplåst till"-datum, återbetalningsrutin
+- [ ] Testköp i testläge, sedan ett skarpt köp med eget kort
+
+**F. Lansering (fas 3)**
+- [ ] Startsida för privatpersoner
+- [ ] 4 inlägg publicerade och 4 klipp inspelade
+- [ ] Konton på Facebook, Instagram och TikTok, länkar med kampanjmärkning
+- [ ] Supportmejl med svarsmallar
+- [ ] Veckovis uppföljning av siffrorna nedan
+
 ## Läsa resultatet
 
 ```sql

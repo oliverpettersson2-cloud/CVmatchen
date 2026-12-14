@@ -1,0 +1,70 @@
+# Överlämning — läs detta först i en ny chatt
+
+Senast uppdaterad 2026-12-14. Den här filen är briefen till en ny Claude-session
+i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
+
+---
+
+## Läget
+
+- **Huvudspår: privatspåret** (beslut 2026-12-14). Sidoinkomster först.
+  Kommunspåret (pilot Landskrona), Rusta och matcha, rehab och "nära arbete"
+  är **pausade**. Allt som byggts för dem ligger kvar och fungerar — rör det inte
+  utan att Oliver ber om det. Kommunlistan: `docs/att-gora-landskrona-2027.md`.
+- **Fas 0 är byggd:** intressemätning för CVmatchen Plus (`plus.js`, action
+  `plus_intresse`). Migrationen `migrations/plus_intresse.sql` är **inte körd** —
+  databasen är pausad.
+- **Databasen är pausad.** Supabase-projektet `knvqgczdvbzbtxtcpchy` (eu-west-1,
+  Irland) gick inte att återställa: kontot har redan två aktiva gratisprojekt i
+  organisationen PathfinderAI. Oliver frigör ett eller uppgraderar till Pro.
+  Därefter: återställ, kör `plus_intresse.sql`, testa inloggning.
+
+## Nästa att bygga (i ordning)
+
+1. **"Lär dig"** — korta inlägg skrivna av Oliver (SYV): kategorier, uppläsning,
+   *Veckans tips* på Hej, adminredigerare, och varje inlägg som öppen webbsida
+   på cvmatchen.com (för Google och delning) som slutar med "Matcha ditt CV gratis".
+2. **Uppföljningspåminnelser** — 7 dagar efter "sökt": kort på Hej med färdig
+   uppföljningstext. Intervju inbokad: påminnelse att träna. Återanvänd
+   mönstret i `mina-uppgifter.js`.
+3. Efter 4 veckors mätning: fas 1 (privatläge, personligt brev, bevakning,
+   AI-tak) — bara om fas 0 visar intresse. Se planen.
+
+## Arbetsregler
+
+- **Pusha alltid till `main`** ("alltid produktion"). Arbeta på en lokal gren
+  från `origin/main` och kör `git push origin HEAD:main`.
+- **Rör aldrig grenen `claude/exciting-mayer-Fqvko`** — den har divergerat. Ingen
+  force-push.
+- Commit-meddelanden slutar med:
+  ```
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_011yyKyKPP7WBPpkWUs3G8vj
+  ```
+  (byt session-länken mot den nya sessionens).
+- Svenska i allt som syns. Enkel svenska för deltagare. Inga hälsouppgifter
+  samlas in.
+- Testa före push: enhetstester av backendlogik (extrahera funktionen ur
+  `api/supabase.js`), databastester i en transaktion som rullas tillbaka, och
+  headless Chromium (`require('playwright')`) med fejkad `fetch`. Miljöns proxy
+  blockerar cvmatchen.com, så skarpa tester gör Oliver.
+
+## Karta
+
+| Del | Fil |
+|---|---|
+| Backend (alla actions) | `api/supabase.js` — en endpoint, `action` i body |
+| AI-anrop | `api/chat.js` (Anthropic direkt; Bedrock EU bakom flaggan `USE_BEDROCK`) |
+| Deltagarapp mobil | `index.html` |
+| Deltagarapp dator | `desktop.html` + `desktop-app.js` |
+| Personalvy | `handlaggare.html` (+ `narvaro-admin.js`, `praktik-admin.js`) |
+| Korten på Hej | `mitt-program.js`, `mina-erbjudanden.js`, `mina-uppgifter.js`, `plus.js` — laddas via `window.uppdateraHejKort()` |
+| Språkträning | `sprak.js` |
+| Migrationer | `migrations/*.sql` (alla körda utom `plus_intresse.sql`) |
+| Drift | Vercel-projektet `pathfinder-cv` (team oliverpettersson2-clouds-projects), funktioner i arn1 (Stockholm) |
+
+## Öppna frågor hos Oliver
+
+- Supabase: frigör ett projekt eller uppgradera
+- Aktiebolag, moms, HR-besked, betalleverantör (se go-live-listan i planen)
+- Veckorapporten till kommunen (pausad): mottagare och innehåll
