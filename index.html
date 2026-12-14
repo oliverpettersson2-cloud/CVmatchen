@@ -11537,6 +11537,8 @@ function toast(msg){var t=document.getElementById('ovnToast');t.textContent=msg;
         <div id="cvImportHejKort" hidden></div>
         <!-- Påminnelser — följ upp sökta jobb, träna inför intervju (paminnelser.js) -->
         <div id="pamHejKort" hidden></div>
+        <!-- Installera appen på hemskärmen — bara mobil, inte redan installerad (installera.js) -->
+        <div id="installeraHejKort" hidden></div>
         <!-- CVmatchen Plus — intressemätning, bara för privatanvändare (plus.js) -->
         <div id="plusHejKort" hidden></div>
         <!-- Lär dig — Veckans tips, bara CVmatchen privat (lar.js) -->
@@ -12240,6 +12242,7 @@ function toast(msg){var t=document.getElementById('ovnToast');t.textContent=msg;
     if (typeof window.muKort === 'function') { try { window.muKort('muHejKort'); } catch(e) {} }
     if (typeof window.cvImportHejKort === 'function') { try { window.cvImportHejKort('cvImportHejKort'); } catch(e) {} }
     if (typeof window.pamKort === 'function') { try { window.pamKort('pamHejKort'); } catch(e) {} }
+    if (typeof window.installeraHejKort === 'function') { try { window.installeraHejKort('installeraHejKort'); } catch(e) {} }
     // Plus visas bara för den som inte går i ett kommunprogram — vänta på schemasvaret
     mp.then(function(){ if (typeof window.plusKort === 'function') { try { window.plusKort('plusHejKort'); } catch(e) {} } });
     if (typeof window.larKort === 'function') { try { window.larKort('larHejKort'); } catch(e) {} }

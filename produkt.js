@@ -19,8 +19,8 @@
   var PRIVAT = ['cvmatchen.com', 'www.cvmatchen.com'];
   var KOMMUN = [];
   var MODULER = {
-    privat: ['cv-import.js', 'plus.js', 'plus-brev.js', 'lar.js', 'paminnelser.js'],
-    kommun: ['cv-import.js', 'mitt-program.js', 'mina-erbjudanden.js', 'mina-uppgifter.js', 'paminnelser.js']
+    privat: ['installera.js', 'cv-import.js', 'plus.js', 'plus-brev.js', 'lar.js', 'paminnelser.js'],
+    kommun: ['installera.js', 'cv-import.js', 'mitt-program.js', 'mina-erbjudanden.js', 'mina-uppgifter.js', 'paminnelser.js']
   };
 
   var host = String(location.hostname || '').toLowerCase();
@@ -69,15 +69,23 @@
   // Besök = inloggningsrutan visas. Försvinner den sedan räknas en inloggning.
   // Den som redan är inloggad räknas som app_oppnad. Mobilen skickar datorer vidare
   // till desktop.html, så där räknas inget.
+  // Fånga webbläsarens installationsfråga tidigt; installera.js visar den när det passar
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    window.cvmInstallFraga = e;
+    if (typeof window.uppdateraHejKort === 'function') { try { window.uppdateraHejKort(); } catch (x) {} }
+  });
+  // Öppnad från hemskärmen (installerad app) får källan "hemskarm"
+  var fran = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true ? 'hemskarm' : null;
   var raknaBesok = function () {
     if (enhet === 'mobil' && window.innerWidth >= 1024) return;
     setTimeout(function () {
       var o = document.getElementById('authOverlay') || document.getElementById('loginOverlay');
       if (!o) return;
-      if (o.classList.contains('hidden')) return window.tratt('app_oppnad');
-      window.tratt('besok');
+      if (o.classList.contains('hidden')) return window.tratt('app_oppnad', fran);
+      window.tratt('besok', fran);
       var obs = new MutationObserver(function () {
-        if (o.classList.contains('hidden')) { obs.disconnect(); window.tratt('inloggning'); }
+        if (o.classList.contains('hidden')) { obs.disconnect(); window.tratt('inloggning', fran); }
       });
       obs.observe(o, { attributes: true, attributeFilter: ['class'] });
     }, 1500);

@@ -72,7 +72,15 @@ i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
    hämtas ur befintliga tabeller (`tratt_summering()`, `migrations/tratt.sql`).
    Obs: appens gamla `logEvent` skriver till `activity_log`, som **inte finns** i
    databasen — de loggarna har aldrig sparats. Tratten går förbi den.
-8. Kvar i fas 1: bevakning av nya jobb (mejl). Sedan fas 2: betalning.
+8. **Installera appen** — *byggt 2026-12-14:* `installera.js` (båda produkterna)
+   registrerar `sw.js` och visar kortet "Ha CVmatchen som en app" på Hej (bara
+   mobil, inte om appen redan körs från hemskärmen, döljs 30 dagar efter "Inte
+   nu"). Android: webbläsarens egen fråga (fångas tidigt i `produkt.js`).
+   iPhone: en guide (Dela → Lägg till på hemskärmen). `sw.js` cachar bara
+   `offline.html` – appen i övrigt laddas alltid från nätet. Öppningar från
+   hemskärmen räknas med källan `hemskarm`. Nästa steg: Google Play via TWA
+   (25 USD en gång), App Store först när det finns betalande kunder.
+9. Kvar i fas 1: bevakning av nya jobb (mejl). Sedan fas 2: betalning.
 
 ## Arbetsregler
 
@@ -105,6 +113,7 @@ i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
 | Påminnelser | `paminnelser.js` (kortet), `window.pamDagbok` i `index.html` och `desktop-app.js` |
 | Lär dig | `api/lar.js` (sidor, sajtkarta), `api/_lar/inlagg.js` (inläggen), `lar.js` (kortet på Hej) |
 | Ladda upp CV | `cv-import.js` (flödet, betyg, checklista), `api/cv-import.js` (AI-läsningen); appen ger `window.cvImportApply` m.fl. |
+| Installera appen | `installera.js` (kortet, iPhone-guiden), `sw.js` (offlinesidan), `offline.html`, `manifest.json` |
 | Siffror | `tratt-admin.js` (vyn), `api/tratt.js` (räknaren), `admin_tratt` i `api/supabase.js`, `window.tratt` i `produkt.js` |
 | Yrken & lön | `api/yrken.js` (sidorna), `api/_yrken/data.js` (genererad), `scripts/bygg-yrken.mjs` (bygger den) |
 | Produktläge | `produkt.js` — adressen avgör privat/kommun och vilka moduler som laddas |

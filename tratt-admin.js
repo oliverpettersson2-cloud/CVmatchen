@@ -28,8 +28,15 @@
       ['cv_import_angrad', 'Ångrade inläggningen'],
       ['app_oppnad', 'Öppnade appen (redan inloggad)']
     ]],
+    ['Appen på hemskärmen', [
+      ['installera_visad', 'Såg kortet "Ha CVmatchen som en app"'],
+      ['installera_klick', 'Tryckte på Installera'],
+      ['installera_klar', 'Installerade (Android)'],
+      ['installera_nej', 'Valde "Inte nu"'],
+      ['hemskarm_oppnad', 'Öppnade appen från hemskärmen']
+    ]],
     ['Värde och betalning', [
-      ['aktiva_matchare', 'Personer som matchat CV'],
+      ['aktiva_matchare', 'Sparade matchningar'],
       ['plus_visad', 'Såg Plus'],
       ['plus_klick', 'Klickade på Plus'],
       ['plus_anmalan', 'Anmälde intresse för Plus']

@@ -6,7 +6,8 @@ export const HANDELSER = new Set([
   'besok', 'app_oppnad', 'inloggning',
   'sida_yrke', 'sida_lar',
   'cv_import_start', 'cv_import_klar', 'cv_import_fel', 'cv_import_till_inloggning', 'cv_import_inlagd', 'cv_import_angrad',
-  'cv_import_jobb_klick'
+  'cv_import_jobb_klick',
+  'installera_visad', 'installera_klick', 'installera_klar', 'installera_nej'
 ]);
 const ENHETER = new Set(['mobil', 'dator', 'webb']);
 const PER_MINUT = 60;

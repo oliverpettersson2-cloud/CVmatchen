@@ -19,6 +19,7 @@ returns table (steg text, idag bigint, dagar7 bigint, dagar30 bigint)
 language sql stable security definer set search_path = public as $$
   with h as (
     select handelse as steg, skapad_at as t from tratt_handelser where skapad_at >= now() - interval '30 days'
+    union all select 'hemskarm_oppnad', skapad_at from tratt_handelser where kalla = 'hemskarm' and handelse in ('app_oppnad', 'inloggning') and skapad_at >= now() - interval '30 days'
     union all select 'nya_konton', created_at from auth.users where created_at >= now() - interval '30 days'
     union all select 'aktiva_matchare', saved_at from matched_cvs where saved_at >= now() - interval '30 days'
     union all select 'plus_' || steg, skapad_at from plus_intresse where skapad_at >= now() - interval '30 days'
