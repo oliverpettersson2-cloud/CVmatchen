@@ -46,7 +46,10 @@
       ['aktiva_matchare', 'Sparade matchningar'],
       ['plus_visad', 'Såg Plus'],
       ['plus_klick', 'Klickade på Plus'],
-      ['plus_anmalan', 'Anmälde intresse för Plus']
+      ['plus_anmalan', 'Anmälde intresse för Plus'],
+      ['plus_kop_start', 'Gick till betalningen'],
+      ['plus_kop_avbrutet', 'Avbröt betalningen'],
+      ['plus_kopt', 'Köpte Plus (betalt) 💰']
     ]]
   ];
 

@@ -33,10 +33,14 @@
       if (t !== window.authAccessToken) return;
       status = d && d._status === 200 ? d : null;
       window.plusAktiv = !!(status && status.plus);
+      window.plusTill = status && status.plusTill || null;
+      window.plusKopOppet = !!(status && status.kopOppet);
       if (typeof window.uppdateraHejKort === 'function') window.uppdateraHejKort();
       if (typeof window.plusUppdateraKnappar === 'function') window.plusUppdateraKnappar();
     }).catch(function () { window.plusAktiv = false; });
   }
+  // Efter ett köp: hämta status på nytt direkt
+  window.plusHamtaStatusNu = function () { senastToken = null; hamtaStatus(); };
   setInterval(hamtaStatus, 1500);
   hamtaStatus();
 

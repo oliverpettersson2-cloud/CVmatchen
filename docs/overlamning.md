@@ -95,7 +95,16 @@ i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
     `api/_ai.js`: uppladdning och Plus går via Bedrock EU när `USE_BEDROCK=1`
     och en Bedrock-token finns, annars Anthropic direkt. **Obs:** samtyckestexten
     och sakerhet.html lovar EU – stämmer bara om `USE_BEDROCK` är på i Vercel.
-11. Kvar i fas 1: bevakning av nya jobb (mejl). Sedan fas 2: betalning.
+11. **Betalning (Stripe)** — *byggt 2026-12-14, väntar på nycklar:* `api/betala.js`
+    (skapa kassa, bekräfta köp), `api/stripe-webhook.js` (signerad, idempotent),
+    `plus_kop` + `plus_registrera_kop()` (`migrations/plus_kop.sql`). 99 kr, 3
+    månader, engångsköp. Betalsätt (kort, Klarna, Swish) väljs i Stripes
+    dashboard. Utan `STRIPE_SECRET_KEY` visas Plus som "kommer snart" precis som
+    förut. Vercel-variabler: `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`.
+    Webhook-URL: `https://www.cvmatchen.com/api/stripe-webhook`, händelser
+    `checkout.session.completed` + `checkout.session.async_payment_succeeded`.
+    I köpläge listar Plus bara det som finns (brevet). Köp syns i Siffror.
+12. Kvar i fas 1: bevakning av nya jobb (mejl). Sedan fas 2: betalning.
 
 ## Arbetsregler
 
@@ -131,6 +140,7 @@ i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
 | Installera appen | `installera.js` (kortet, iPhone-guiden), `sw.js` (offlinesidan), `offline.html`, `manifest.json` |
 | Kom igång | `komigang.js` (kortet), `window.komIgangLage`/`komIgangGa` i `index.html` och `desktop-app.js` |
 | AI-anrop | `api/_ai.js` (uppladdning, Plus), `api/chat.js` (chatten) – Bedrock EU med `USE_BEDROCK=1` |
+| Betalning | `api/betala.js`, `api/stripe-webhook.js`, köpfönstret i `plus.js` |
 | Siffror | `tratt-admin.js` (vyn), `api/tratt.js` (räknaren), `admin_tratt` i `api/supabase.js`, `window.tratt` i `produkt.js` |
 | Jobb i Skåne | `api/orter.js` (sidorna), `api/_orter/data.js` (kommunerna) |
 | Yrken & lön | `api/yrken.js` (sidorna), `api/_yrken/data.js` (genererad), `scripts/bygg-yrken.mjs` (bygger den) |

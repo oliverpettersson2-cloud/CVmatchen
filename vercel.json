@@ -13,6 +13,9 @@
       "memory": 512,
       "maxDuration": 30
     },
+    "api/stripe-webhook.js": {
+      "maxDuration": 15
+    },
     "api/cv-import.js": {
       "memory": 1024,
       "maxDuration": 60
@@ -104,6 +107,12 @@
     },
     {
       "source": "/aisyv.js",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/plus.js",
       "headers": [
         { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
       ]

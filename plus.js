@@ -27,7 +27,20 @@
     ['📬', 'Mejl när nya jobb som passar dig dyker upp'],
     ['🎤', 'Intervjuträning inför jobbet du sökt']
   ];
+  // När köpet är öppet listas bara det som faktiskt ingår i dag
+  var FORMANER_NU = [
+    ['✍️', 'Personligt brev till varje annons – skrivet utifrån ditt CV, klart på en minut'],
+    ['🔁', 'Skriv om och ändra så många gånger du behöver (upp till 20 brev om dagen)'],
+    ['💛', 'Du håller resten av CVmatchen gratis för alla']
+  ];
   var DOLJ_DAGAR = 30;
+  function kopLage() { return window.plusKopOppet === true; }
+  function prisNu() { return kopLage() ? '99' : pris(); }
+  function datum(iso) {
+    var d = new Date(iso); if (isNaN(d)) return '';
+    return d.toLocaleDateString('sv-SE', { day: 'numeric', month: 'long', year: 'numeric' });
+  }
+  function tratt(h) { if (typeof window.tratt === 'function') window.tratt(h); }
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -75,20 +88,31 @@
   function kort(id) {
     var el = document.getElementById(id);
     if (!el) return;
+    if (!window.authAccessToken || !synlig()) { el.hidden = true; el.innerHTML = ''; return; }
+    // Har Plus: visa hur länge det gäller
+    if (window.plusAktiv === true) {
+      el.hidden = false;
+      el.innerHTML = '<div class="plus-kort plus-har"><div class="plus-h"><span>✨ Du har CVmatchen Plus</span></div>' +
+        '<div class="plus-pris">' + (window.plusTill ? 'Gäller till <b>' + esc(datum(window.plusTill)) + '</b>. ' : '') + 'Personligt brev hittar du under Matcha, vid annonserna du valt.</div></div>';
+      return;
+    }
     var dold = Number(las('cvm_plus_dold') || 0);
-    // Den som redan har Plus (plus-brev.js sätter plusAktiv) ser inte "kommer snart"
-    if (!window.authAccessToken || !synlig() || window.plusAktiv === true || Date.now() < dold) { el.hidden = true; el.innerHTML = ''; return; }
+    if (Date.now() < dold) { el.hidden = true; el.innerHTML = ''; return; }
     el.hidden = false;
+    var lista = kopLage() ? FORMANER_NU : FORMANER;
     el.innerHTML = '<div class="plus-kort">' +
-      '<div class="plus-h"><span>✨ CVmatchen Plus</span><span class="plus-snart">Kommer snart</span></div>' +
-      '<ul class="plus-lista">' + FORMANER.map(function (f) {
+      '<div class="plus-h"><span>✨ CVmatchen Plus</span>' + (kopLage() ? '' : '<span class="plus-snart">Kommer snart</span>') + '</div>' +
+      '<ul class="plus-lista">' + lista.map(function (f) {
         return '<li><span aria-hidden="true">' + f[0] + '</span>' + esc(f[1]) + '</li>';
       }).join('') + '</ul>' +
-      '<div class="plus-pris"><b>' + pris() + ' kr</b> för 3 månader · ingen prenumeration</div>' +
-      (anmald()
-        ? '<div class="plus-tack">✓ Tack! Vi mejlar dig när Plus öppnar.</div>'
-        : '<button type="button" class="plus-ja" data-plus="hej">Jag vill ha Plus</button>' +
-          '<button type="button" class="plus-nej" data-plus-dolj="1">Inte intresserad</button>') +
+      '<div class="plus-pris"><b>' + prisNu() + ' kr</b> för 3 månader · ingen prenumeration</div>' +
+      (kopLage()
+        ? '<button type="button" class="plus-ja" data-plus="hej">Skaffa Plus – 99 kr</button>' +
+          '<button type="button" class="plus-nej" data-plus-dolj="1">Inte nu</button>'
+        : anmald()
+          ? '<div class="plus-tack">✓ Tack! Vi mejlar dig när Plus öppnar.</div>'
+          : '<button type="button" class="plus-ja" data-plus="hej">Jag vill ha Plus</button>' +
+            '<button type="button" class="plus-nej" data-plus-dolj="1">Inte intresserad</button>') +
       '</div>';
     loggaVisad('hej');
   }
@@ -115,6 +139,7 @@
     var f = FUNK[funktion] || FUNK.hej;
     logg(funktion, 'klick');
     stang();
+    if (kopLage()) return oppnaKop(funktion);
     var o = document.createElement('div');
     o.className = 'plus-ov'; o.id = 'plusOv';
     var epost = window.authCurrentEmail || '';
@@ -140,6 +165,93 @@
   }
   function stang() { var o = document.getElementById('plusOv'); if (o) o.remove(); }
 
+  // ── Köp (Stripe) ────────────────────────────────────────────
+  function oppnaKop(funktion) {
+    var f = FUNK[funktion] || FUNK.hej;
+    var o = document.createElement('div');
+    o.className = 'plus-ov'; o.id = 'plusOv';
+    o.innerHTML = '<div class="plus-m" role="dialog" aria-modal="true" aria-labelledby="plusRubrik">' +
+      '<h3 id="plusRubrik">' + esc(funktion === 'hej' ? 'CVmatchen Plus' : f.rubrik) + '</h3>' +
+      (funktion !== 'hej' ? '<p>' + esc(f.text) + '</p>' : '') +
+      '<ul class="plus-lista">' + FORMANER_NU.map(function (x) {
+        return '<li><span aria-hidden="true">' + x[0] + '</span>' + esc(x[1]) + '</li>';
+      }).join('') + '</ul>' +
+      '<div class="plus-pris"><b>99 kr</b> för 3 månader. Du betalar en gång – inget förnyas och inget abonnemang.</div>' +
+      '<p class="plus-not">Betala med kort, Klarna m.fl. hos Stripe. Kvitto skickas till din e-post. Ångrar du dig inom 14 dagar får du pengarna tillbaka – mejla <a href="mailto:info@cvmatchen.com" style="color:#f0c040">info@cvmatchen.com</a>.</p>' +
+      '<div class="plus-msg" id="plusMsg" role="status"></div>' +
+      '<div class="plus-knappar"><button type="button" class="plus-ja" data-plus-kop="' + esc(funktion) + '">Till betalning – 99 kr</button>' +
+      '<button type="button" class="plus-nej" data-plus-stang="1">Inte nu</button></div></div>';
+    o.addEventListener('click', function (e) { if (e.target === o) stang(); });
+    document.body.appendChild(o);
+    var b = o.querySelector('[data-plus-kop]'); if (b) b.focus();
+  }
+
+  function kop(knapp) {
+    var m = document.getElementById('plusMsg');
+    if (knapp) { knapp.disabled = true; knapp.textContent = 'Öppnar betalningen…'; }
+    tratt('plus_kop_start');
+    fetch('/api/betala', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'skapa', accessToken: window.authAccessToken }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (x) {
+        if (x.ok && x.d.url && /^https:\/\/checkout\.stripe\.com\//.test(x.d.url)) { location.href = x.d.url; return; }
+        throw new Error(x.d.error || 'fel');
+      })
+      .catch(function (e) {
+        if (knapp) { knapp.disabled = false; knapp.textContent = 'Till betalning – 99 kr'; }
+        if (m) m.textContent = (e && e.message && e.message !== 'fel' && e.message !== 'Failed to fetch') ? e.message : 'Betalningen kunde inte öppnas. Försök igen om en stund.';
+      });
+  }
+
+  function visaRuta(html) {
+    stang();
+    var o = document.createElement('div');
+    o.className = 'plus-ov'; o.id = 'plusOv';
+    o.innerHTML = '<div class="plus-m" role="dialog" aria-modal="true">' + html + '</div>';
+    o.addEventListener('click', function (e) { if (e.target === o) stang(); });
+    document.body.appendChild(o);
+    var b = o.querySelector('button'); if (b) b.focus();
+  }
+
+  // Tillbaka från Stripe: ?plus=klar&session_id=… eller ?plus=avbrutet
+  function efterKop() {
+    var q = new URLSearchParams(location.search);
+    var lage = q.get('plus');
+    if (lage !== 'klar' && lage !== 'avbrutet') return;
+    var sessionId = q.get('session_id') || '';
+    q.delete('plus'); q.delete('session_id');
+    var ren = location.pathname + (q.toString() ? '?' + q.toString() : '') + location.hash;
+    try { history.replaceState(null, '', ren); } catch (e) {}
+    if (lage === 'avbrutet') {
+      tratt('plus_kop_avbrutet');
+      return visaRuta('<h3>Köpet avbröts</h3><p>Inget har dragits. Du kan köpa Plus när du vill från startsidan.</p><div class="plus-knappar"><button type="button" class="plus-ja" data-plus-stang="1">Okej</button></div>');
+    }
+    visaRuta('<h3>Tack! 🙌</h3><p id="plusKvitto">Vi aktiverar ditt Plus…</p>');
+    var forsok = 0;
+    (function bekrafta() {
+      if (!window.authAccessToken) { if (++forsok < 20) return setTimeout(bekrafta, 500); }
+      fetch('/api/betala', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'bekrafta', sessionId: sessionId, accessToken: window.authAccessToken }) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { s: r.status, d: d }; }); })
+        .then(function (x) {
+          var p = document.getElementById('plusKvitto');
+          if (x.s === 200 && x.d.plus) {
+            tratt('plus_kop_klar');
+            window.plusAktiv = true; window.plusTill = x.d.plusTill || null;
+            if (p) p.parentNode.innerHTML = '<h3>Klart – du har Plus! 🎉</h3><p>' + (x.d.plusTill ? 'Det gäller till <b>' + esc(datum(x.d.plusTill)) + '</b>. ' : '') +
+              'Välj annonser under Matcha och tryck på <b>Personligt brev</b>. Kvittot kommer till din e-post.</p>' +
+              '<div class="plus-knappar"><button type="button" class="plus-ja" data-plus-stang="1">Börja använda Plus</button></div>';
+            if (typeof window.plusHamtaStatusNu === 'function') window.plusHamtaStatusNu();
+            if (typeof window.uppdateraHejKort === 'function') window.uppdateraHejKort();
+            return;
+          }
+          if (x.s === 202 && ++forsok < 12) return setTimeout(bekrafta, 2500);
+          if (p) p.innerHTML = 'Betalningen är mottagen men Plus är inte aktiverat än. Det brukar ta någon minut – ladda om sidan strax. Händer inget, mejla info@cvmatchen.com så löser vi det.';
+        })
+        .catch(function () { if (++forsok < 12) setTimeout(bekrafta, 2500); });
+    })();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', efterKop); else efterKop();
+
+
   function anmal(funktion, knapp) {
     var in_ = document.getElementById('plusEpost');
     var epost = in_ ? in_.value.trim() : '';
@@ -159,9 +271,10 @@
   }
 
   document.addEventListener('click', function (e) {
-    var t = e.target.closest && e.target.closest('[data-plus],[data-plus-anmal],[data-plus-stang],[data-plus-dolj]');
+    var t = e.target.closest && e.target.closest('[data-plus],[data-plus-anmal],[data-plus-stang],[data-plus-dolj],[data-plus-kop]');
     if (!t) return;
     e.preventDefault(); e.stopPropagation();
+    if (t.hasAttribute('data-plus-kop')) return kop(t);
     if (t.hasAttribute('data-plus-anmal')) return anmal(t.getAttribute('data-plus-anmal'), t);
     if (t.hasAttribute('data-plus-stang')) return stang();
     if (t.hasAttribute('data-plus-dolj')) {

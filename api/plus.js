@@ -6,6 +6,7 @@
 // Dagstak för AI-anrop per konto (plus_ai_logg). Inget brev eller CV sparas.
 // Bara CVmatchen (privat): PRODUKT=kommun svarar 404.
 import { claude } from './_ai.js';
+import { kopOppet, PRIS_ORE, MANADER } from './betala.js';
 import * as Sentry from '@sentry/node';
 Sentry.init({ dsn: process.env.SENTRY_DSN, environment: process.env.VERCEL_ENV || 'development' });
 
@@ -119,7 +120,7 @@ export default async function handler(req, res) {
 
     if (b.action === 'status') {
       const anvanda = plus ? await raknaIdag(u.id) : 0;
-      return res.status(200).json({ plus, plusTill: plus ? till : null, kvarIdag: plus ? Math.max(0, DAGSTAK - anvanda) : 0 });
+      return res.status(200).json({ plus, plusTill: plus ? till : null, kvarIdag: plus ? Math.max(0, DAGSTAK - anvanda) : 0, kopOppet: kopOppet(), pris: PRIS_ORE / 100, manader: MANADER });
     }
 
     if (b.action === 'brev') {

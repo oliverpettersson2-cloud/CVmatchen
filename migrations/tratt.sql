@@ -23,6 +23,7 @@ language sql stable security definer set search_path = public as $$
     union all select 'nya_konton', created_at from auth.users where created_at >= now() - interval '30 days'
     union all select 'aktiva_matchare', saved_at from matched_cvs where saved_at >= now() - interval '30 days'
     union all select 'plus_' || steg, skapad_at from plus_intresse where skapad_at >= now() - interval '30 days'
+    union all select 'plus_kopt', skapad_at from plus_kop where skapad_at >= now() - interval '30 days'
   )
   select steg,
     count(*) filter (where t >= date_trunc('day', now() at time zone 'Europe/Stockholm') at time zone 'Europe/Stockholm'),
