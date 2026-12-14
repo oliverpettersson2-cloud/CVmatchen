@@ -7,6 +7,7 @@ export const HANDELSER = new Set([
   'sida_yrke', 'sida_lar', 'sida_ort',
   'cv_import_start', 'cv_import_klar', 'cv_import_fel', 'cv_import_till_inloggning', 'cv_import_inlagd', 'cv_import_angrad',
   'cv_import_jobb_klick',
+  'kom_igang_steg', 'kom_igang_klick', 'kom_igang_dold', 'kom_igang_klar',
   'installera_visad', 'installera_klick', 'installera_klar', 'installera_nej'
 ]);
 const ENHETER = new Set(['mobil', 'dator', 'webb']);

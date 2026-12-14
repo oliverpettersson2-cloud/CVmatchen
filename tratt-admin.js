@@ -22,6 +22,12 @@
       ['cv_import_jobb_klick', 'Klickade på ett jobb i resultatet'],
       ['cv_import_till_inloggning', 'Gick vidare till inloggning']
     ]],
+    ['Kom igång (nya användare)', [
+      ['kom_igang_steg', 'Avklarade steg (CV, matcha, intervju)'],
+      ['kom_igang_klick', 'Klick på ett steg'],
+      ['kom_igang_klar', 'Klarade alla tre'],
+      ['kom_igang_dold', 'Dolde kortet']
+    ]],
     ['Konto', [
       ['inloggning', 'Inloggningar'],
       ['nya_konton', 'Nya konton'],

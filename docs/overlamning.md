@@ -86,7 +86,16 @@ i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
    flest annonser (länkade till yrkessidan med medianlön via SSYK-koden) och de
    6 senaste annonserna. Knapp till uppladdningen. I sajtkartan och menyn.
    Räknas som `sida_ort` i Siffror. Fler län: lägg till i `_orter/data.js`.
-10. Kvar i fas 1: bevakning av nya jobb (mejl). Sedan fas 2: betalning.
+10. **Kom igång + datum + EU-AI** — *byggt 2026-12-14:* `komigang.js` (bara
+    privat) visar tre steg på Hej (CV, matcha, intervju) som bockas av
+    automatiskt via `window.komIgangLage()`; "Dölj" eller klart → borta för
+    gott. Välkomststeget har "Har du redan ett CV? Ladda upp det". Jobbkorten
+    visar publiceringsdatum och sista ansökningsdag (`window.annonsDatum` i
+    `produkt.js`). Datorns välkomststeg har nu AI-samtycket (saknades).
+    `api/_ai.js`: uppladdning och Plus går via Bedrock EU när `USE_BEDROCK=1`
+    och en Bedrock-token finns, annars Anthropic direkt. **Obs:** samtyckestexten
+    och sakerhet.html lovar EU – stämmer bara om `USE_BEDROCK` är på i Vercel.
+11. Kvar i fas 1: bevakning av nya jobb (mejl). Sedan fas 2: betalning.
 
 ## Arbetsregler
 
@@ -120,6 +129,8 @@ i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
 | Lär dig | `api/lar.js` (sidor, sajtkarta), `api/_lar/inlagg.js` (inläggen), `lar.js` (kortet på Hej) |
 | Ladda upp CV | `cv-import.js` (flödet, betyg, checklista), `api/cv-import.js` (AI-läsningen); appen ger `window.cvImportApply` m.fl. |
 | Installera appen | `installera.js` (kortet, iPhone-guiden), `sw.js` (offlinesidan), `offline.html`, `manifest.json` |
+| Kom igång | `komigang.js` (kortet), `window.komIgangLage`/`komIgangGa` i `index.html` och `desktop-app.js` |
+| AI-anrop | `api/_ai.js` (uppladdning, Plus), `api/chat.js` (chatten) – Bedrock EU med `USE_BEDROCK=1` |
 | Siffror | `tratt-admin.js` (vyn), `api/tratt.js` (räknaren), `admin_tratt` i `api/supabase.js`, `window.tratt` i `produkt.js` |
 | Jobb i Skåne | `api/orter.js` (sidorna), `api/_orter/data.js` (kommunerna) |
 | Yrken & lön | `api/yrken.js` (sidorna), `api/_yrken/data.js` (genererad), `scripts/bygg-yrken.mjs` (bygger den) |

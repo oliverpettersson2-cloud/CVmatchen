@@ -2746,6 +2746,7 @@
 
         <div id="onbErr" style="color:#ff8fa3;font-size:12px;min-height:18px;margin-bottom:10px;"></div>
         <button class="auth-btn" onclick="authCompleteOnboarding()">Skapa mitt CV →</button>
+        <button type="button" data-bara="privat" onclick="komIgangLaddaUpp()" style="display:block;width:100%;margin-top:10px;padding:13px;background:transparent;border:1.5px solid #3eb489;color:#fff;border-radius:12px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;">📄 Har du redan ett CV? Ladda upp det</button>
       </div>
     </div>
   </div>
@@ -8383,6 +8384,16 @@ ${styleTexts}
       return forra;
     };
     window.cvImportHarInnehall = function() { return !!(cvData.name || (cvData.jobs || []).length); };
+    // Kom igång (komigang.js): vad som är gjort och vart stegen leder
+    window.komIgangLage = function() {
+      var m = []; try { m = JSON.parse(_scopedGet('pathfinder_matched_cvs') || '[]'); } catch(e) {}
+      return { cv: !!((cvData.jobs || []).length || (cvData.summary || '').trim()), matchat: Array.isArray(m) ? m.length > 0 : !!(m && Object.keys(m).length) };
+    };
+    window.komIgangGa = function(steg) {
+      if (steg === 'cv') return mobOpenCV();
+      if (steg === 'matcha') return mobSwitchTab('matcha');
+      if (steg === 'intervju') return mobSwitchTab('ovningar');
+    };
     window.cvImportInloggad = function() { return !!window.authUserId; };
     window.cvImportGaTillCV = function() { if (typeof mobOpenCV === 'function') mobOpenCV(); };
 
@@ -11534,6 +11545,8 @@ function toast(msg){var t=document.getElementById('ovnToast');t.textContent=msg;
         <!-- Att göra — uppgifter från handläggaren (mina-uppgifter.js) -->
         <div id="muHejKort" hidden></div>
         <!-- Ladda upp befintligt CV — väntande uppladdning eller tomt CV (cv-import.js) -->
+        <!-- Kom igång — tre steg för nya användare, bara privat (komigang.js) -->
+        <div id="komIgangHejKort" hidden></div>
         <div id="cvImportHejKort" hidden></div>
         <!-- Påminnelser — följ upp sökta jobb, träna inför intervju (paminnelser.js) -->
         <div id="pamHejKort" hidden></div>
@@ -12240,6 +12253,7 @@ function toast(msg){var t=document.getElementById('ovnToast');t.textContent=msg;
     if (typeof window.mpHejKort === 'function') { try { mp = Promise.resolve(window.mpHejKort('mpHejKort')).catch(function(){}); } catch(e) {} }
     if (typeof window.meKort === 'function') { try { window.meKort('meHejKort'); } catch(e) {} }
     if (typeof window.muKort === 'function') { try { window.muKort('muHejKort'); } catch(e) {} }
+    if (typeof window.komIgangHejKort === 'function') { try { window.komIgangHejKort('komIgangHejKort'); } catch(e) {} }
     if (typeof window.cvImportHejKort === 'function') { try { window.cvImportHejKort('cvImportHejKort'); } catch(e) {} }
     if (typeof window.pamKort === 'function') { try { window.pamKort('pamHejKort'); } catch(e) {} }
     if (typeof window.installeraHejKort === 'function') { try { window.installeraHejKort('installeraHejKort'); } catch(e) {} }
@@ -12268,6 +12282,7 @@ function toast(msg){var t=document.getElementById('ovnToast');t.textContent=msg;
 
   function mobSwitchTab(tab) {
     if (!isMobile()) return;
+    if (tab === 'ovningar' && typeof window.komIgangMarkeraIntervju === 'function') window.komIgangMarkeraIntervju();
 
     // Varning om man lämnar CV-vyn med ett påbörjat men osparat CV
     const currentTab = document.querySelector('#mobileTabBar .mob-tab--active');

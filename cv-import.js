@@ -485,7 +485,8 @@
       if (!visadAutomatiskt && !ov) { visadAutomatiskt = true; senaste = v; visaResultat(v); }
       return;
     }
-    if (inloggad() && !harInnehall()) {
+    // Kom igång-kortet (komigang.js) har redan en uppladdningslänk – visa inte två
+    if (inloggad() && !harInnehall() && !window.komIgangVisas) {
       el.hidden = false;
       stil();
       el.innerHTML = '<button class="cvi-kort" type="button"><span>📄</span><div><strong>Har du redan ett CV?</strong><small>Ladda upp det så läser vi in det och ger dig tips direkt.</small></div></button>';

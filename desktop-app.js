@@ -210,6 +210,16 @@
     return forra;
   };
   window.cvImportHarInnehall = function() { return !!(cvData.name || (cvData.jobs || []).length); };
+  // Kom igång (komigang.js): vad som är gjort och vart stegen leder
+  window.komIgangLage = function() {
+    let m = []; try { m = JSON.parse(safeGet(MATCHED_CVS_KEY) || '[]'); } catch(e) {}
+    return { cv: !!((cvData.jobs || []).length || (cvData.summary || '').trim()), matchat: Array.isArray(m) ? m.length > 0 : !!(m && Object.keys(m).length) };
+  };
+  window.komIgangGa = function(steg) {
+    if (steg === 'cv') return window.switchView('cv');
+    if (steg === 'matcha') return window.switchView('matcha');
+    if (steg === 'intervju') return window.switchView('intervju');
+  };
   window.cvImportInloggad = function() { const a = getAuth(); return !!(a && a.email); };
   window.cvImportGaTillCV = function() { switchView('cv'); };
 
@@ -1184,6 +1194,7 @@
     if (typeof window.mpHejKort === 'function') { try { mp = Promise.resolve(window.mpHejKort('mpHejDesk')).catch(() => {}); } catch(e) {} }
     if (typeof window.meKort === 'function') { try { window.meKort('meHejDesk'); } catch(e) {} }
     if (typeof window.muKort === 'function') { try { window.muKort('muHejDesk'); } catch(e) {} }
+    if (typeof window.komIgangHejKort === 'function') { try { window.komIgangHejKort('komIgangHejDesk'); } catch(e) {} }
     if (typeof window.cvImportHejKort === 'function') { try { window.cvImportHejKort('cvImportHejDesk'); } catch(e) {} }
     if (typeof window.pamKort === 'function') { try { window.pamKort('pamHejDesk'); } catch(e) {} }
     // Plus visas bara för den som inte går i ett kommunprogram — vänta på schemasvaret
@@ -1205,6 +1216,7 @@
   })();
 
   window.switchView = function(view) {
+    if ((view === 'intervju' || view === 'ovningar') && typeof window.komIgangMarkeraIntervju === 'function') window.komIgangMarkeraIntervju();
     // ALIAS: 'intervju' och 'train' → 'ovningar' (numera "Träna"-fliken som rymmer båda)
     let openIntervju = false;
     let openSprak = false;
