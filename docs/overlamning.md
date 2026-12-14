@@ -107,5 +107,5 @@ i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
 ## Öppna frågor hos Oliver
 
 - Adress för Pathfinder (kommunversionen)
-- Aktiebolag, moms, HR-besked, betalleverantör (se go-live-listan i planen)
+- Enskild firma, moms, anmäld bisyssla, betalleverantör (se go-live-listan i planen)
 - Veckorapporten till kommunen (pausad): mottagare och innehåll

@@ -67,7 +67,7 @@ Språkträningen kan bli ett tillval för nyanlända senare.
 |---|---|---|
 | **0. Mät** — *byggt 2026-12-14* | Kort på Hej, knappar för personligt brev (Matcha steg 3) och bevakning (under sökresultaten). Prisvariant 99/149 per webbläsare, e-post frivillig. Loggar visad/klick/anmälan i `plus_intresse`. Kommundeltagare ser det inte | Över ~50 intresseanmälningar på en månad |
 | **1. Bygg** | Privatläge, personligt brev, bevakning, tak för AI-anrop per konto | Fas 0 höll |
-| **2. Ta betalt** | Betalning (kort och Swish), "upplåst till"-datum, kvitto, villkor | Aktiebolag, moms och HR klart |
+| **2. Ta betalt** | Betalning (kort och Swish), "upplåst till"-datum, kvitto, villkor | Enskild firma, moms och anmäld bisyssla |
 | **3. Liten lansering** | Sökmotorsidor (t.ex. "aktivitetsrapport sökta jobb", "CV mall svenska"), grupper för jobbsökare | Över ~100 köp/mån efter 3 månader — annars behålls gratisdelen som marknadsföring |
 
 **Mellanväg att undersöka:** a-kassor, fackförbund och omställnings-
@@ -75,8 +75,8 @@ organisationer som köper pass åt sina medlemmar.
 
 ## Det bara Oliver kan göra
 
-- [ ] Registrera aktiebolag, momsregistrering, bokföring
-- [ ] Besked från HR om sidoverksamheten
+- [ ] Registrera enskild firma (beslut 2026-12-14), F-skatt, moms, bokföring
+- [ ] Anmäl bisysslan skriftligt till arbetsgivaren
 - [ ] Avtal med betalleverantör (kort och Swish)
 - [ ] Villkor och integritetspolicy — för privatkunder är CVmatchen själv
       personuppgiftsansvarig
@@ -94,7 +94,7 @@ organisationer som köper pass åt sina medlemmar.
 - [ ] Kontrollera region för Sentry och Resend
 
 **B. Bolag och juridik**
-- [ ] Aktiebolag (Bolagsverket), F-skatt och momsregistrering (Skatteverket), företagskonto
+- [ ] Enskild firma med F-skatt och momsregistrering (verksamt.se), separat bankkonto för firman
 - [ ] Bokföringsprogram
 - [ ] Skriftligt besked från HR, inklusive att synas offentligt som SYV
 - [ ] Köpvillkor, integritetspolicy (CVmatchen är personuppgiftsansvarig för privatkunder), ångerrätt för digital tjänst
