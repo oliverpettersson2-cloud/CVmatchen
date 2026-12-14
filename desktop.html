@@ -3184,7 +3184,7 @@
       <span class="sb-tab-icon">🎓</span>
       <span>Utbilda dig</span>
     </button>
-    <button class="sb-tab" data-view="ovningar" onclick="switchView('ovningar')">
+    <button class="sb-tab" data-view="ovningar" data-bara="kommun" onclick="switchView('ovningar')">
       <span class="sb-tab-icon">🏋️</span>
       <span>Övningar</span>
       <span class="sb-tab-badge" id="sbOvningarBadge" style="display:none;">0</span>
@@ -3293,7 +3293,7 @@
         </div>
       </div>
 
-      <div class="hej-card train" onclick="switchView('ovningar')">
+      <div class="hej-card train" data-bara="kommun" onclick="switchView('ovningar')">
         <div class="hej-card-icon">🏋️</div>
         <div class="hej-card-body">
           <div class="hej-card-head">
@@ -3584,6 +3584,8 @@
         <button class="btn btn-secondary" onclick="matchaSwitchStep(2)">← Tillbaka till sök</button>
       </div>
       <div id="matchaAdsContainer"></div>
+      <!-- CVmatchen Plus: personligt brev (plus.js + plus-brev.js, bara privat) -->
+      <div data-plus-plats hidden style="max-width:640px;margin:8px 0 0;"><button type="button" class="plus-knapp" data-plus="brev">✍️ Skriv personligt brev till annonsen <small>PLUS</small></button></div>
     </div>
   </section>
 

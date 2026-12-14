@@ -2774,6 +2774,11 @@
     const found = saved.find(c => c.id === matchaSelectedCvId);
     return (found && found.data) || cvData;
   }
+  // Valda annonser och CV för Plus-funktionerna (plus-brev.js)
+  window.plusKalla = {
+    annonser: () => matchaSelectedAds.slice(),
+    cv: () => matchaGetSelectedCVData()
+  };
 
   // ── STEG 2: Sök på Platsbanken/Jobtech ────────────────────
   window.matchaSetOrt = function(val) {

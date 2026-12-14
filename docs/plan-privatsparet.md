@@ -107,7 +107,8 @@ organisationer som köper pass åt sina medlemmar.
 
 **D. Produkt — Plus (fas 1, efter mätningen)**
 - [x] Personligt brev per annons och tak för AI-anrop (20/dygn) — 2026-12-14
-- [ ] Privatläge, bevakning
+- [x] Privatläge och brevet på datorn — 2026-12-14
+- [ ] Bevakning
 - [ ] Mät AI-kostnad per konto och sätt slutligt pris
 
 **E. Betalning (fas 2)**

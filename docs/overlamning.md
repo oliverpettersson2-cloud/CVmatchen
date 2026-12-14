@@ -39,8 +39,11 @@ i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
    brev; kräver Plus i `plus_konton`, dagstak 20 AI-anrop i `plus_ai_logg`),
    `plus-brev.js` (fönstret i Matcha steg 3). Ge Plus manuellt med SQL:en i
    `migrations/plus_konton.sql`. Oliver har Plus till 2027-12-14 för test.
-4. Kvar i fas 1: bevakning av nya jobb (mejl), privatläge (dölj Övningar m.m.),
-   brevet på datorn (`desktop.html` saknar Plus-knapparna). Sedan fas 2: betalning.
+4. **Privatläge** — *byggt 2026-12-14:* `data-bara="kommun"`/`"privat"` på
+   element döljer dem i den andra produkten (CSS i `produkt.js`). På mobilen
+   blir fliken Träning → Intervju; Övningar och språkträning finns bara i
+   kommunversionen. Brevet finns även på datorn (Matcha steg 3).
+5. Kvar i fas 1: bevakning av nya jobb (mejl). Sedan fas 2: betalning.
 
 ## Arbetsregler
 

@@ -39,6 +39,26 @@
   window.CVM_PRODUKT = p;
   document.documentElement.setAttribute('data-produkt', p);
 
+  // data-bara="kommun" / data-bara="privat" i sidorna: visas bara i den produkten
+  var stil = document.createElement('style');
+  stil.textContent = 'html[data-produkt="privat"] [data-bara="kommun"],html[data-produkt="kommun"] [data-bara="privat"]{display:none!important}';
+  document.head.appendChild(stil);
+
+  // Privatläget på mobilen: Övningar och språkträning finns bara i kommun-
+  // versionen, så fliken Träning blir Intervju och går direkt till träningen.
+  if (p === 'privat') {
+    var anpassa = function () {
+      var flik = document.getElementById('tabBtn-ovningar');
+      if (!flik) return;
+      var ikon = flik.querySelector('.mob-tab__icon'), text = flik.querySelector('span:not(.mob-tab__icon)');
+      if (ikon) ikon.textContent = '🎤';
+      if (text) text.textContent = 'Intervju';
+      flik.setAttribute('onclick', '');
+      flik.onclick = function () { if (typeof window.profileGoToTrain === 'function') window.profileGoToTrain('intervju'); };
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', anpassa); else anpassa();
+  }
+
   // Modulerna klarar att laddas sent: korten ritas när uppdateraHejKort körs
   MODULER[p].forEach(function (fil) {
     var s = document.createElement('script');

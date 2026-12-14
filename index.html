@@ -9155,7 +9155,7 @@ ${styleTexts}
             <div class="train-hub-sub">Förbered dig för arbetslivet — välj ett område att träna på.</div>
           </div>
           <div class="train-hub-grid">
-            <div class="train-tile" onclick="trainOpenOvn()">
+            <div class="train-tile" data-bara="kommun" onclick="trainOpenOvn()">
               <div class="train-tile-glow"></div>
               <div>
                 <div class="train-tile-icon">📚</div>
@@ -9172,7 +9172,7 @@ ${styleTexts}
                 <div class="train-tile-desc">Öva på vanliga intervjufrågor och få AI-feedback.</div>
               </div>
               <div class="train-tile-meta">AI-driven · ny session</div>
-            <div class="train-tile" onclick="trainSwitchView('sprak')">
+            <div class="train-tile" data-bara="kommun" onclick="trainSwitchView('sprak')">
               <div class="train-tile-glow"></div>
               <div>
                 <div class="train-tile-icon">🗣️</div>
@@ -9183,7 +9183,7 @@ ${styleTexts}
             </div>
             </div>
             <!-- Språkassistent (Duolingo-liknande) — Kommer snart-kort -->
-            <div class="train-tile train-tile--coming" onclick="trainShowComingSoon('sprak')" style="border-color:rgba(34,197,94,0.35);background:linear-gradient(180deg, rgba(34,197,94,0.08) 0%, rgba(34,197,94,0.03) 100%);position:relative;">
+            <div class="train-tile train-tile--coming" data-bara="kommun" onclick="trainShowComingSoon('sprak')" style="border-color:rgba(34,197,94,0.35);background:linear-gradient(180deg, rgba(34,197,94,0.08) 0%, rgba(34,197,94,0.03) 100%);position:relative;">
               <div class="train-tile-glow" style="background:radial-gradient(circle at top right, rgba(34,197,94,0.18), transparent 60%);"></div>
               <div style="position:absolute;top:14px;right:14px;background:#22c55e;color:#fff;font-size:9px;font-weight:900;padding:3px 9px;border-radius:10px;letter-spacing:0.6px;text-transform:uppercase;z-index:2;">Snart</div>
               <div>
@@ -11568,7 +11568,7 @@ function toast(msg){var t=document.getElementById('ovnToast');t.textContent=msg;
           </div>
 
           <!-- Träna -->
-          <div onclick="mobSwitchTab(&#39;ovningar&#39;)" style="background:rgba(240,192,64,0.07);border:1.5px solid rgba(240,192,64,0.2);border-radius:16px;padding:16px;display:flex;align-items:flex-start;gap:14px;cursor:pointer;">
+          <div data-bara="kommun" onclick="mobSwitchTab(&#39;ovningar&#39;)" style="background:rgba(240,192,64,0.07);border:1.5px solid rgba(240,192,64,0.2);border-radius:16px;padding:16px;display:flex;align-items:flex-start;gap:14px;cursor:pointer;">
             <div style="width:48px;height:48px;border-radius:14px;background:rgba(240,192,64,0.15);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;">🏋️</div>
             <div style="flex:1;">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
@@ -11576,6 +11576,18 @@ function toast(msg){var t=document.getElementById('ovnToast');t.textContent=msg;
                 <span style="font-size:16px;color:rgba(240,192,64,0.3);">›</span>
               </div>
               <div style="font-size:12px;color:rgba(255, 255, 255, 0.72);line-height:1.6;">Övningar i jobbsökning, CV-skrivning och presentationsteknik — plus intervjuträning med AI-feedback.</div>
+            </div>
+          </div>
+
+          <!-- Intervjuträning (CVmatchen privat — Övningar finns bara i kommunversionen) -->
+          <div data-bara="privat" onclick="profileGoToTrain(&#39;intervju&#39;)" style="background:rgba(167,139,250,0.08);border:1.5px solid rgba(167,139,250,0.25);border-radius:16px;padding:16px;display:flex;align-items:flex-start;gap:14px;cursor:pointer;">
+            <div style="width:48px;height:48px;border-radius:14px;background:rgba(167,139,250,0.15);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;">🎤</div>
+            <div style="flex:1;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                <div style="font-size:15px;font-weight:800;color:#a78bfa;">Träna inför intervjun</div>
+                <span style="font-size:16px;color:rgba(167,139,250,0.3);">›</span>
+              </div>
+              <div style="font-size:12px;color:rgba(255, 255, 255, 0.72);line-height:1.6;">Öva på vanliga intervjufrågor och få återkoppling direkt — gärna för jobbet du just sökt.</div>
             </div>
           </div>
 
