@@ -4,7 +4,7 @@
 // Underlaget byggs med scripts/bygg-yrken.mjs. Lediga jobb hämtas live och cachas i Vercels CDN.
 // Bara CVmatchen (privat). Pathfinder (PRODUKT=kommun) svarar 404.
 import { YRKEN, LON_AR } from './_yrken/data.js';
-import { BAS, esc, sida } from './lar.js';
+import { BAS, esc, sida, raknare } from './lar.js';
 
 const JOBSEARCH = 'https://jobsearch.api.jobtechdev.se/search';
 const KALLOR = `<p class="kalla">Lön: SCB, lönestrukturstatistik ${LON_AR}, alla sektorer, kvinnor och män. Lediga jobb: Arbetsförmedlingens Platsbanken via JobTech. Yrkesbeskrivning: JobTech Taxonomy.</p>`;
@@ -140,7 +140,8 @@ ${cvTips(y)}
 ${titlar}
 ${likHtml}
 ${KALLOR}
-</main>`
+</main>
+${raknare('sida_yrke', y.slug)}`
   });
 }
 

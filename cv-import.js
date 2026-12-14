@@ -36,8 +36,57 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+  // Anonym räknare för tratten (window.tratt i produkt.js)
   function logga(typ, data) {
-    try { if (typeof window.logEvent === 'function') window.logEvent(typ, data || {}); } catch (e) {}
+    try { if (typeof window.tratt === 'function') window.tratt(typ, data && data.kalla); } catch (e) {}
+  }
+
+  // ── Lediga jobb som passar CV:t (JobTech, direkt från webbläsaren) ──
+  var JOBSOK = 'https://jobsearch.api.jobtechdev.se/search';
+  function sokJobb(q) {
+    return fetch(JOBSOK + '?q=' + encodeURIComponent(q) + '&limit=3', { headers: { accept: 'application/json' } })
+      .then(function (r) { if (!r.ok) throw new Error('jobtech'); return r.json(); })
+      .then(function (d) {
+        return {
+          antal: d && d.total ? Number(d.total.value) || 0 : 0,
+          annonser: (d.hits || []).map(function (h) {
+            return {
+              rubrik: String(h.headline || ''),
+              var_: [h.employer && h.employer.name, h.workplace_address && h.workplace_address.municipality].filter(Boolean).join(' · '),
+              url: /^https:\/\/arbetsformedlingen\.se\//.test(h.webpage_url || '') ? h.webpage_url : 'https://arbetsformedlingen.se/platsbanken/annonser/' + encodeURIComponent(h.id)
+            };
+          })
+        };
+      });
+  }
+  // Sök på yrkestiteln, först nära orten från senaste jobbet, annars i hela Sverige
+  function jobbForCV(cv) {
+    var titel = cv.titel || ((cv.jobb || [])[0] || {}).titel || '';
+    var ort = ((cv.jobb || [])[0] || {}).ort || '';
+    if (!titel) return Promise.resolve(null);
+    var hela = function () { return sokJobb(titel).then(function (r) { r.titel = titel; r.ort = ''; return r; }); };
+    if (!ort) return hela();
+    return sokJobb(titel + ' ' + ort).then(function (r) {
+      if (r.antal < 3) return hela();
+      r.titel = titel; r.ort = ort; return r;
+    }).catch(hela);
+  }
+  function fyllJobb(cv) {
+    var el = ov && ov.querySelector('#cvi-jobb');
+    if (!el) return;
+    jobbForCV(cv).then(function (r) {
+      el = ov && ov.querySelector('#cvi-jobb');
+      if (!el) return;
+      if (!r || !r.antal) { el.remove(); return; }
+      var antal = String(r.antal).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+      el.innerHTML = '<h3>Lediga jobb för dig just nu</h3>' +
+        '<p class="cvi-jobbtal"><b>' + antal + '</b> lediga jobb som ' + esc(r.titel.toLowerCase()) + (r.ort ? ' i ' + esc(r.ort) : ' i Sverige') + '</p>' +
+        '<ul class="cvi-jobblista">' + r.annonser.map(function (a) {
+          return '<li><a href="' + esc(a.url) + '" target="_blank" rel="noopener"><strong>' + esc(a.rubrik) + '</strong><span>' + esc(a.var_) + '</span></a></li>';
+        }).join('') + '</ul>' +
+        '<p class="cvi-liten">' + (inloggad() ? 'Matcha ditt CV mot jobben så ser du hur väl du passar.' : 'Spara ditt CV så matchar vi det mot jobben och visar hur väl du passar.') + '</p>';
+      Array.prototype.forEach.call(el.querySelectorAll('a'), function (a) { a.addEventListener('click', function () { logga('cv_import_jobb_klick'); }); });
+    }).catch(function () { var e = ov && ov.querySelector('#cvi-jobb'); if (e) e.remove(); });
   }
 
   // ── Från AI:ns fält till appens cvData ──────────────────────
@@ -240,6 +289,11 @@
     '.cvi-bild p{margin:6px 0 0}' +
     '.cvi-kort{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,rgba(62,180,137,.18),rgba(62,180,137,.06));border:1.5px solid rgba(62,180,137,.5);border-radius:16px;padding:16px;cursor:pointer;margin-bottom:12px;color:#fff;text-align:left;font:inherit;width:100%}' +
     '.cvi-kort span{font-size:30px}.cvi-kort strong{display:block;font-size:16px}.cvi-kort small{display:block;color:#c9d1e6;font-size:14px;font-weight:500}' +
+    '.cvi-jobbtal{margin:0 0 10px;font-size:16px;color:#c9d1e6}.cvi-jobbtal b{font-size:26px;color:#f0c040}' +
+    '.cvi-jobblista{list-style:none;padding:0;margin:0;display:grid;gap:8px}' +
+    '.cvi-jobblista a{display:block;text-decoration:none;color:inherit;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px 12px}' +
+    '.cvi-jobblista a:hover,.cvi-jobblista a:focus-visible{border-color:#3eb489}' +
+    '.cvi-jobblista strong{display:block;color:#fff;font-size:15px;line-height:1.35}.cvi-jobblista span{font-size:13px;color:#9aa6c4}' +
     '.cvi-krok{display:block;width:100%;margin:0 0 18px;padding:15px 16px;border-radius:14px;border:1.5px solid #3eb489;background:rgba(62,180,137,.14);color:#fff;font:inherit;font-size:16px;font-weight:800;text-align:left;cursor:pointer}' +
     '.cvi-krok small{display:block;font-weight:500;font-size:13px;color:#c9d1e6;margin-top:2px}';
 
@@ -325,7 +379,7 @@
       .then(skicka)
       .then(function (cv) {
         senaste = cv;
-        logga('cv_import_klar', { kalla: kalla, poang: bedom(cv).poang });
+        logga('cv_import_klar', { kalla: kalla });
         visaResultat(cv);
       })
       .catch(function (e) {
@@ -357,17 +411,19 @@
         '<button class="cvi-pri" type="button" id="cvi-lagg">Lägg in i mitt CV</button>' +
         '<button class="cvi-sek" type="button" id="cvi-avbryt">Avbryt</button>';
     } else {
-      knappar = '<button class="cvi-pri" type="button" id="cvi-spara">Spara och förbättra mitt CV – gratis</button>' +
+      knappar = '<button class="cvi-pri" type="button" id="cvi-spara">Spara och matcha mot jobben – gratis</button>' +
         '<p class="cvi-liten">Du loggar in med en kod som skickas till din e-post. Inget lösenord.</p>' +
         '<button class="cvi-sek" type="button" id="cvi-annat">Prova ett annat CV</button>';
     }
     visa(topp('Så här ser ditt CV ut') +
       '<div class="cvi-betyg"><div class="cvi-ring" style="background:conic-gradient(' + farg + ' ' + (b.poang * 3.6) + 'deg,rgba(255,255,255,.1) 0)"><b>' + b.poang + '</b></div>' +
       '<p><strong>' + esc(ord) + '</strong> Ditt CV fick ' + b.poang + ' av 100.' + (f.length ? ' Vi hittade ' + esc(f.join(', ')) + '.' : '') + '</p></div>' +
+      '<div id="cvi-jobb" class="cvi-jobb"><p class="cvi-liten" role="status">Letar efter lediga jobb som passar dig…</p></div>' +
       (cv.styrkor.length ? '<h3>Det här är bra</h3><ul class="cvi-lista">' + lista(cv.styrkor, '✅') + '</ul>' : '') +
       (cv.tips.length ? '<h3>Gör så här för fler svar</h3><ul class="cvi-lista">' + lista(cv.tips, '💡') + '</ul>' : '') +
       '<h3>Kolla att allt kom med</h3><ul class="cvi-lista">' + check + '</ul>' +
       bildRuta(cv) + knappar);
+    fyllJobb(cv);
     var lagg = ov.querySelector('#cvi-lagg'), spara = ov.querySelector('#cvi-spara');
     if (lagg) lagg.onclick = function () { lagIn(cv); };
     if (spara) spara.onclick = function () {
@@ -385,7 +441,7 @@
     if (typeof window.cvImportApply !== 'function') return;
     forra = window.cvImportApply(tillCvData(cv));
     rensaVantande();
-    logga('cv_import_inlagd', { poang: bedom(cv).poang });
+    logga('cv_import_inlagd');
     var kvar = bedom(cv).rader.filter(function (r) { return r.typ === 'varn'; });
     visa(topp('Klart! Ditt CV är inlagt') +
       '<p class="cvi-ingress">Nu kan du förbättra det och matcha det mot jobb.</p>' +

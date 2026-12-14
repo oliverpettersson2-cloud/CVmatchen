@@ -97,6 +97,11 @@ ${innehall}
 </html>`;
 }
 
+// Anonym räknare för tratten (api/tratt.js): vilken sida som besöktes, inget mer
+export function raknare(h, k) {
+  return `<script>try{fetch('/api/tratt',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({h:${JSON.stringify(h)},k:${JSON.stringify(k)},e:'webb'})}).catch(function(){})}catch(e){}</script>`;
+}
+
 export const CTA = `<div class="cta"><p>Testa ditt CV mot ett riktigt jobb – det tar två minuter.</p><a href="/">Matcha ditt CV gratis</a><a class="cta2" href="/?ladda-upp=1">Har du redan ett CV? Ladda upp det och få feedback direkt</a></div>`;
 
 function inlaggSida(i, utkast) {
@@ -124,6 +129,7 @@ ${renderaText(i.text)}
 </article>
 ${CTA}
 </main>
+${utkast ? '' : raknare('sida_lar', i.slug)}
 <script>
 (function(){
   var b=document.getElementById('lyssna'); if(!('speechSynthesis' in window)||!b) return;

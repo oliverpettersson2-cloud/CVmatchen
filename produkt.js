@@ -59,6 +59,31 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', anpassa); else anpassa();
   }
 
+  // Tratten: anonyma räknare (api/tratt.js). Inga id:n, ingen IP sparas.
+  var enhet = /desktop/.test(location.pathname) ? 'dator' : 'mobil';
+  window.tratt = function (h, k) {
+    try {
+      fetch('/api/tratt', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ h: h, k: k || null, e: enhet }) }).catch(function () {});
+    } catch (e) {}
+  };
+  // Besök = inloggningsrutan visas. Försvinner den sedan räknas en inloggning.
+  // Den som redan är inloggad räknas som app_oppnad. Mobilen skickar datorer vidare
+  // till desktop.html, så där räknas inget.
+  var raknaBesok = function () {
+    if (enhet === 'mobil' && window.innerWidth >= 1024) return;
+    setTimeout(function () {
+      var o = document.getElementById('authOverlay') || document.getElementById('loginOverlay');
+      if (!o) return;
+      if (o.classList.contains('hidden')) return window.tratt('app_oppnad');
+      window.tratt('besok');
+      var obs = new MutationObserver(function () {
+        if (o.classList.contains('hidden')) { obs.disconnect(); window.tratt('inloggning'); }
+      });
+      obs.observe(o, { attributes: true, attributeFilter: ['class'] });
+    }, 1500);
+  };
+  if (document.readyState === 'complete') raknaBesok(); else window.addEventListener('load', raknaBesok);
+
   // Modulerna klarar att laddas sent: korten ritas när uppdateraHejKort körs
   MODULER[p].forEach(function (fil) {
     var s = document.createElement('script');

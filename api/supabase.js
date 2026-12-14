@@ -723,6 +723,19 @@ export default async function handler(req, res) {
       });
     }
 
+    if (action === 'admin_tratt') {
+      // Siffervyn: tratten från besök till Plus (bara superadmin). Anonyma räknare.
+      const { admin } = await requireAdmin(res, accessToken, action);
+      if (!admin) return;
+      if (admin.role !== 'superadmin') return res.status(403).json({ error: 'forbidden' });
+      const [sum, topp] = await Promise.all([
+        makeRequest(`${SUPABASE_URL}/rest/v1/rpc/tratt_summering`, { method: 'POST', headers: serviceHeaders() }, {}),
+        makeRequest(`${SUPABASE_URL}/rest/v1/rpc/tratt_toppsidor`, { method: 'POST', headers: serviceHeaders() }, {})
+      ]);
+      if (sum.status >= 400) return res.status(500).json({ error: 'Kunde inte hämta siffrorna' });
+      return res.status(200).json({ steg: Array.isArray(sum.data) ? sum.data : [], toppsidor: Array.isArray(topp.data) ? topp.data : [] });
+    }
+
     if (action === 'admin_list_diary_stats') {
       // Batch: tar { userIds: [uuid,...] } och returnerar
       // { stats: { uuid: { applied_count, last_applied_at } } }

@@ -61,9 +61,18 @@ i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
    `/?ladda-upp=1` (länkas från Lär dig och yrkessidorna). Filen sparas inte;
    personnummer tas bort före och efter AI:n. Tak: 3/timme och 5/dygn per IP
    (räknas per serverinstans, så det är ungefärligt).
-   Händelser i loggen: `cv_import_start`, `_klar`, `_fel`, `_till_inloggning`,
-   `_inlagd`, `_angrad`. Ej testat mot riktig AI från sessionen (ingen nyckel här).
-7. Kvar i fas 1: bevakning av nya jobb (mejl). Sedan fas 2: betalning.
+   Under betyget: "Lediga jobb för dig just nu" — antal + 3 annonser från JobTech
+   (titel + ort från senaste jobbet, annars bara titeln), länkar till Platsbanken.
+   Ett riktigt AI-anrop live 2026-12-14 gav rätt struktur.
+7. **Siffror (tratten)** — *byggt 2026-12-14:* knappen "📈 Siffror" i personalvyn
+   (bara superadmin, `tratt-admin.js`) visar idag / 7 / 30 dagar från besök till
+   Plus. Anonyma räknare: `POST /api/tratt` (`api/tratt.js`) skriver till
+   `tratt_handelser` — bara händelse, källa (t.ex. yrkets slug), enhet och
+   produkt; ingen IP, inget id. Nya konton, aktiva matchare och Plus-intresse
+   hämtas ur befintliga tabeller (`tratt_summering()`, `migrations/tratt.sql`).
+   Obs: appens gamla `logEvent` skriver till `activity_log`, som **inte finns** i
+   databasen — de loggarna har aldrig sparats. Tratten går förbi den.
+8. Kvar i fas 1: bevakning av nya jobb (mejl). Sedan fas 2: betalning.
 
 ## Arbetsregler
 
@@ -96,6 +105,7 @@ i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
 | Påminnelser | `paminnelser.js` (kortet), `window.pamDagbok` i `index.html` och `desktop-app.js` |
 | Lär dig | `api/lar.js` (sidor, sajtkarta), `api/_lar/inlagg.js` (inläggen), `lar.js` (kortet på Hej) |
 | Ladda upp CV | `cv-import.js` (flödet, betyg, checklista), `api/cv-import.js` (AI-läsningen); appen ger `window.cvImportApply` m.fl. |
+| Siffror | `tratt-admin.js` (vyn), `api/tratt.js` (räknaren), `admin_tratt` i `api/supabase.js`, `window.tratt` i `produkt.js` |
 | Yrken & lön | `api/yrken.js` (sidorna), `api/_yrken/data.js` (genererad), `scripts/bygg-yrken.mjs` (bygger den) |
 | Produktläge | `produkt.js` — adressen avgör privat/kommun och vilka moduler som laddas |
 | Korten på Hej | kommun: `mitt-program.js`, `mina-erbjudanden.js`, `mina-uppgifter.js`; privat: `plus.js` — ritas via `window.uppdateraHejKort()` |
