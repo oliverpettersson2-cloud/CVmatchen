@@ -376,44 +376,9 @@ export default async function handler(req, res) {
     // Anropas som: { action: 'log_event', accessToken, userId, event_type, metadata }
     // ═══════════════════════════════════════════════════════════════
     if (action === 'log_event') {
-      // 1) Validera parametrar
-      if (!accessToken || !userId || !event_type) {
-        return res.status(400).json({ error: 'accessToken, userId och event_type krävs' });
-      }
-      if (!ALLOWED_EVENTS.has(event_type)) {
-        return res.status(400).json({ error: 'Okänd event_type: ' + event_type });
-      }
-
-      // 2) Verifiera att access_token tillhör userId
-      const userRes = await makeRequest(`${SUPABASE_URL}/auth/v1/user`, { method: 'GET', headers: authHeaders(accessToken) });
-      if (userRes.status >= 400 || !userRes.data || !userRes.data.id) {
-        return res.status(401).json({ error: 'Ogiltig access_token' });
-      }
-      if (userRes.data.id !== userId) {
-        return res.status(403).json({ error: 'user_id matchar inte access_token' });
-      }
-
-      // 3) Validera metadata-storlek
-      let safeMetadata = {};
-      if (metadata && typeof metadata === 'object') {
-        const json = JSON.stringify(metadata);
-        if (json.length > MAX_METADATA_BYTES) {
-          return res.status(400).json({ error: 'metadata för stor (max ' + MAX_METADATA_BYTES + ' bytes)' });
-        }
-        safeMetadata = metadata;
-      }
-
-      // 4) Skriv till activity_log (via service-role)
-      const userEmail = userRes.data.email || null;
-      const insertRes = await makeRequest(
-        `${SUPABASE_URL}/rest/v1/activity_log`,
-        { method: 'POST', headers: { ...serviceHeaders(), 'Prefer': 'return=minimal' } },
-        { user_id: userId, user_email: userEmail, event_type, metadata: safeMetadata }
-      );
-      if (insertRes.status >= 400) {
-        console.error('[log_event] insert failed:', maskPII(insertRes.data));
-        return res.status(500).json({ error: 'Loggning misslyckades' });
-      }
+      // Tabellen activity_log finns inte (har aldrig funnits i den här databasen),
+      // så varje anrop gav ett 500-fel. Statistiken går via /api/tratt i stället.
+      // Svara OK direkt så gamla, cachade appar inte orsakar fel.
       return res.status(200).json({ ok: true });
     }
 

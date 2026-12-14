@@ -10,6 +10,14 @@
     if (window.innerWidth >= 1024 && !window.location.pathname.includes('desktop')) {
       window.location.replace('/desktop.html' + window.location.search);
     }
+    // Installerad app i Windows/Mac: byt till datorversionen när fönstret görs brett
+    (function () {
+      var t; window.addEventListener('resize', function () {
+        clearTimeout(t); t = setTimeout(function () {
+          if (window.innerWidth >= 1024) window.location.replace('/desktop.html' + window.location.search);
+        }, 600);
+      });
+    })();
   </script>
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
@@ -883,7 +891,7 @@
       max-width: calc(100vw - 32px);
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 1023px) {
       .toast {
         bottom: 80px;
         right: 16px;
@@ -1444,7 +1452,7 @@
       }
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 1023px) {
       .cv-document {
         max-width: 100%;
         border-radius: 0;
@@ -1762,7 +1770,7 @@
     /* =====================================================
        MOBIL-LAYOUT — visas bara under 768px
        ===================================================== */
-    @media (max-width: 768px) {
+    @media (max-width: 1023px) {
 
       /* Dölj desktop-nav steg-indikator på mobil */
       .nav-steps { display: none !important; }
@@ -8128,14 +8136,7 @@ ${styleTexts}
 
     // ===== AKTIVITETSLOGGNING =====
     function logEvent(event_type, metadata = {}) {
-      const userId = window.authUserId;
-      const accessToken = window.authAccessToken;
-      if (!userId || !accessToken) return;
-      fetch('/api/supabase', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'log_event', accessToken, userId, event_type, metadata })
-      }).catch(() => {});
+      // Avstängd: tabellen bakom fanns aldrig. Statistik går via window.tratt().
     }
     // ===== SLUT AKTIVITETSLOGGNING =====
 

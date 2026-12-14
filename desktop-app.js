@@ -1083,16 +1083,7 @@
   // ACTIVITY LOG
   // ============================================================
   function logEvent(eventType, metadata) {
-    const auth = getAuth();
-    if (!auth || !auth.accessToken || !auth.userId) return;
-    // Använd sbCall så token auto-refreshas vid expiry (annars failar logging
-    // tyst när token gått ut, vilket gör analytics opålitlig)
-    sbCall({
-      action: 'log_event',
-      userId: auth.userId,
-      event_type: eventType,
-      metadata: metadata || {}
-    }).catch(() => {});
+    // Avstängd: tabellen bakom fanns aldrig. Statistik går via window.tratt().
   }
 
   // ============================================================

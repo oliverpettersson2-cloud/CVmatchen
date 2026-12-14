@@ -5,7 +5,7 @@
    - plusKort(id): kort på startsidan, "CVmatchen Plus – kommer snart"
    - knappar med data-plus="brev" eller data-plus="bevakning" var som helst
      i appen öppnar samma fönster
-   Varje webbläsare får slumpvis pris 99 eller 149 kr (3 månader).
+   Pris: 49 kr / 1 månad eller 99 kr / 3 månader (pristestet 99/149 är avslutat).
    Vi loggar: visad (en gång per session och ställe), klick, anmälan.
 
    Visas inte för deltagare som går i ett kommunprogram (de får allt
@@ -69,11 +69,8 @@
     }
     return id;
   }
-  function pris() {
-    var p = las('cvm_plus_pris');
-    if (p !== '99' && p !== '149') { p = Math.random() < 0.5 ? '99' : '149'; skriv('cvm_plus_pris', p); }
-    return Number(p);
-  }
+  // Priset är bestämt (49 kr / 1 mån, 99 kr / 3 mån). Pristestet 99/149 är avslutat.
+  function pris() { return 99; }
   // Kommundeltagare (aktiva i program) ser inte Plus. mitt-program.js sätter flaggan.
   function synlig() { return window.mpIProgram !== true; }
 
@@ -120,7 +117,7 @@
         ? '<div class="plus-pris"><b>49 kr</b> för 1 månad eller <b>99 kr</b> för 3 månader · inget förnyas</div>' +
           '<button type="button" class="plus-ja" data-plus="hej">Skaffa Plus</button>' +
           '<button type="button" class="plus-nej" data-plus-dolj="1">Inte nu</button>'
-        : '<div class="plus-pris"><b>' + prisNu() + ' kr</b> för 3 månader · ingen prenumeration</div>' + (anmald()
+        : '<div class="plus-pris"><b>49 kr</b> för 1 månad eller <b>99 kr</b> för 3 månader · inget förnyas</div>' + (anmald()
           ? '<div class="plus-tack">✓ Tack! Vi mejlar dig när Plus öppnar.</div>'
           : '<button type="button" class="plus-ja" data-plus="hej">Jag vill ha Plus</button>' +
             '<button type="button" class="plus-nej" data-plus-dolj="1">Inte intresserad</button>')) +
@@ -162,7 +159,7 @@
       '<ul class="plus-lista">' + FORMANER.map(function (x) {
         return '<li><span aria-hidden="true">' + x[0] + '</span>' + esc(x[1]) + '</li>';
       }).join('') + '</ul>' +
-      '<div class="plus-pris"><b>' + pris() + ' kr</b> för 3 månader. Du betalar en gång, inget förnyas.</div>' +
+      '<div class="plus-pris"><b>49 kr</b> för 1 månad eller <b>99 kr</b> för 3 månader. Du betalar en gång, inget förnyas.</div>' +
       '<label class="plus-lbl" for="plusEpost">Vill du få ett mejl när Plus öppnar?</label>' +
       '<input id="plusEpost" type="email" class="plus-in" autocomplete="email" placeholder="din@mejl.se" value="' + esc(epost) + '">' +
       '<p class="plus-not">Vi mejlar dig en gång när Plus öppnar, inget annat. Du kan be oss radera adressen när du vill.</p>' +

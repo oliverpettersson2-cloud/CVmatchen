@@ -70,8 +70,8 @@ i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
    `tratt_handelser` — bara händelse, källa (t.ex. yrkets slug), enhet och
    produkt; ingen IP, inget id. Nya konton, aktiva matchare och Plus-intresse
    hämtas ur befintliga tabeller (`tratt_summering()`, `migrations/tratt.sql`).
-   Obs: appens gamla `logEvent` skriver till `activity_log`, som **inte finns** i
-   databasen — de loggarna har aldrig sparats. Tratten går förbi den.
+   Appens gamla `logEvent` (skrev till `activity_log`, som aldrig funnits) är
+   avstängd 2026-12-15 — den gav 500-fel i produktion. Tratten ersätter den.
 8. **Installera appen** — *byggt 2026-12-14:* `installera.js` (båda produkterna)
    registrerar `sw.js` och visar kortet "Ha CVmatchen som en app" på Hej (bara
    mobil, inte om appen redan körs från hemskärmen, döljs 30 dagar efter "Inte
@@ -111,7 +111,11 @@ i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
     körs före varje AI-matchning i båda apparna och visar köprutan vid 402.
     Spärren gäller bara när köpet är öppet (`STRIPE_SECRET_KEY` finns) – innan
     dess släpps alla igenom. Felar servern släpps matchningen igenom.
-13. Kvar: bevakning av nya jobb (mejl, Plus). Plus-villkor i villkor/integritet.
+13. **Fönsterbredd** — *2026-12-15:* mobilappen har stil upp till 1023 px (var
+    768) och datorversionen tar över från 1024. Båda byter version när fönstret
+    ändrar storlek (installerad app i Windows öppnas ofta smalt). Pristestet
+    99/149 är avslutat – Plus visar alltid 49/99 kr.
+14. Kvar: bevakning av nya jobb (mejl, Plus). Plus-villkor i villkor/integritet.
 
 ## Arbetsregler
 

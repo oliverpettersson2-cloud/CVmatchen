@@ -11,6 +11,14 @@
   if (window.innerWidth < 1024) {
     window.location.replace('/');
   }
+  // Fönstret görs smalt: byt till mobilversionen
+  (function () {
+    var t; window.addEventListener('resize', function () {
+      clearTimeout(t); t = setTimeout(function () {
+        if (window.innerWidth < 1024) window.location.replace('/' + window.location.search);
+      }, 600);
+    });
+  })();
 </script>
 
 <!-- PDF-bibliotek -->
