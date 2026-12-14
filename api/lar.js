@@ -7,6 +7,7 @@
 // Bara CVmatchen (privat). Pathfinder (PRODUKT=kommun) svarar 404.
 import { INLAGG, KATEGORIER } from './_lar/inlagg.js';
 import { YRKEN } from './_yrken/data.js';
+import { ORTER } from './_orter/data.js';
 
 export const BAS = 'https://www.cvmatchen.com';
 
@@ -90,7 +91,7 @@ ${extraHead}
 </style>
 </head>
 <body>
-<header class="topp"><a class="logga" href="/"><b>CV</b>matchen</a><nav><a href="/yrken">Yrken &amp; lön</a> <a href="/lar">Lär dig</a></nav></header>
+<header class="topp"><a class="logga" href="/"><b>CV</b>matchen</a><nav><a href="/jobb">Jobb i Skåne</a> <a href="/yrken">Yrken &amp; lön</a> <a href="/lar">Lär dig</a></nav></header>
 ${innehall}
 <footer>CVmatchen hjälper dig att skriva ett CV och matcha det mot jobb i Platsbanken. Gratis att börja.${extraFot}</footer>
 </body>
@@ -165,9 +166,10 @@ function listSida() {
 }
 
 function sajtkarta() {
-  const urls = [{ loc: BAS + '/' }, { loc: BAS + '/lar' }, { loc: BAS + '/yrken' }]
+  const urls = [{ loc: BAS + '/' }, { loc: BAS + '/lar' }, { loc: BAS + '/yrken' }, { loc: BAS + '/jobb' }]
     .concat(publicerade().map(i => ({ loc: `${BAS}/lar/${i.slug}`, lastmod: i.datum })))
-    .concat(YRKEN.map(y => ({ loc: `${BAS}/yrken/${y.slug}` })));
+    .concat(YRKEN.map(y => ({ loc: `${BAS}/yrken/${y.slug}` })))
+    .concat(ORTER.map(o => ({ loc: `${BAS}/jobb/${o.slug}` })));
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${esc(u.loc)}</loc>${u.lastmod ? `<lastmod>${esc(u.lastmod)}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`;
 }
 

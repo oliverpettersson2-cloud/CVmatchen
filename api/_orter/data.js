@@ -1,0 +1,38 @@
+// Kommunerna i Skåne län för ortssidorna (/jobb/<slug>).
+// id = JobTech Taxonomy-begrepp (municipality), kod = kommunkod. Hämtat 2026-12-14.
+export const LAN = { namn: 'Skåne', id: 'CaRE_1nn_cSU' };
+export const ORTER = [
+  {"namn": "Bjuv", "slug": "bjuv", "id": "waQp_FjW_qhF", "kod": "1260"},
+  {"namn": "Bromölla", "slug": "bromolla", "id": "WMNK_PXa_Khm", "kod": "1272"},
+  {"namn": "Burlöv", "slug": "burlov", "id": "64g5_Lio_aMU", "kod": "1231"},
+  {"namn": "Båstad", "slug": "bastad", "id": "i8vK_odq_6ar", "kod": "1278"},
+  {"namn": "Eslöv", "slug": "eslov", "id": "gfCw_egj_1M4", "kod": "1285"},
+  {"namn": "Helsingborg", "slug": "helsingborg", "id": "qj3q_oXH_MGR", "kod": "1283"},
+  {"namn": "Hässleholm", "slug": "hassleholm", "id": "bP5q_53x_aqJ", "kod": "1293"},
+  {"namn": "Höganäs", "slug": "hoganas", "id": "8QQ6_e95_a1d", "kod": "1284"},
+  {"namn": "Hörby", "slug": "horby", "id": "autr_KMa_cfp", "kod": "1266"},
+  {"namn": "Höör", "slug": "hoor", "id": "N29z_AqQ_Ppc", "kod": "1267"},
+  {"namn": "Klippan", "slug": "klippan", "id": "JARU_FAY_hTS", "kod": "1276"},
+  {"namn": "Kristianstad", "slug": "kristianstad", "id": "vrvW_sr8_1en", "kod": "1290"},
+  {"namn": "Kävlinge", "slug": "kavlinge", "id": "5ohg_WJU_Ktn", "kod": "1261"},
+  {"namn": "Landskrona", "slug": "landskrona", "id": "Yt5s_Vf9_rds", "kod": "1282"},
+  {"namn": "Lomma", "slug": "lomma", "id": "naG4_AUS_z2v", "kod": "1262"},
+  {"namn": "Lund", "slug": "lund", "id": "muSY_tsR_vDZ", "kod": "1281"},
+  {"namn": "Malmö", "slug": "malmo", "id": "oYPt_yRA_Smm", "kod": "1280"},
+  {"namn": "Osby", "slug": "osby", "id": "najS_Lvy_mDD", "kod": "1273"},
+  {"namn": "Perstorp", "slug": "perstorp", "id": "BN7r_iPV_F9p", "kod": "1275"},
+  {"namn": "Simrishamn", "slug": "simrishamn", "id": "dLxo_EpC_oPe", "kod": "1291"},
+  {"namn": "Sjöbo", "slug": "sjobo", "id": "P3Cs_1ZP_9XB", "kod": "1265"},
+  {"namn": "Skurup", "slug": "skurup", "id": "oezL_78x_r89", "kod": "1264"},
+  {"namn": "Staffanstorp", "slug": "staffanstorp", "id": "vBrj_bov_KEX", "kod": "1230"},
+  {"namn": "Svalöv", "slug": "svalov", "id": "2r6J_g2w_qp5", "kod": "1214"},
+  {"namn": "Svedala", "slug": "svedala", "id": "n6r4_fjK_kRr", "kod": "1263"},
+  {"namn": "Tomelilla", "slug": "tomelilla", "id": "UMev_wGs_9bg", "kod": "1270"},
+  {"namn": "Trelleborg", "slug": "trelleborg", "id": "STvk_dra_M1X", "kod": "1287"},
+  {"namn": "Vellinge", "slug": "vellinge", "id": "Tcog_5sH_b46", "kod": "1233"},
+  {"namn": "Ystad", "slug": "ystad", "id": "hdYk_hnP_uju", "kod": "1286"},
+  {"namn": "Åstorp", "slug": "astorp", "id": "tEv6_ktG_QQb", "kod": "1277"},
+  {"namn": "Ängelholm", "slug": "angelholm", "id": "pCuv_P5A_9oh", "kod": "1292"},
+  {"namn": "Örkelljunga", "slug": "orkelljunga", "id": "nBTS_Nge_dVH", "kod": "1257"},
+  {"namn": "Östra Göinge", "slug": "ostra-goinge", "id": "LTt7_CGG_RUf", "kod": "1256"}
+];

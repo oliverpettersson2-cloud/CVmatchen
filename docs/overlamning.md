@@ -80,7 +80,13 @@ i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
    `offline.html` – appen i övrigt laddas alltid från nätet. Öppningar från
    hemskärmen räknas med källan `hemskarm`. Nästa steg: Google Play via TWA
    (25 USD en gång), App Store först när det finns betalande kunder.
-9. Kvar i fas 1: bevakning av nya jobb (mejl). Sedan fas 2: betalning.
+9. **Jobb i Skåne (ortssidor)** — *byggt 2026-12-14:* `/jobb` (alla 33 kommuner i
+   Skåne + antal jobb i länet) och `/jobb/<slug>` (`api/orter.js`, kommunerna i
+   `api/_orter/data.js`). Live från JobTech: antal lediga jobb, de 12 yrkena med
+   flest annonser (länkade till yrkessidan med medianlön via SSYK-koden) och de
+   6 senaste annonserna. Knapp till uppladdningen. I sajtkartan och menyn.
+   Räknas som `sida_ort` i Siffror. Fler län: lägg till i `_orter/data.js`.
+10. Kvar i fas 1: bevakning av nya jobb (mejl). Sedan fas 2: betalning.
 
 ## Arbetsregler
 
@@ -115,6 +121,7 @@ i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
 | Ladda upp CV | `cv-import.js` (flödet, betyg, checklista), `api/cv-import.js` (AI-läsningen); appen ger `window.cvImportApply` m.fl. |
 | Installera appen | `installera.js` (kortet, iPhone-guiden), `sw.js` (offlinesidan), `offline.html`, `manifest.json` |
 | Siffror | `tratt-admin.js` (vyn), `api/tratt.js` (räknaren), `admin_tratt` i `api/supabase.js`, `window.tratt` i `produkt.js` |
+| Jobb i Skåne | `api/orter.js` (sidorna), `api/_orter/data.js` (kommunerna) |
 | Yrken & lön | `api/yrken.js` (sidorna), `api/_yrken/data.js` (genererad), `scripts/bygg-yrken.mjs` (bygger den) |
 | Produktläge | `produkt.js` — adressen avgör privat/kommun och vilka moduler som laddas |
 | Korten på Hej | kommun: `mitt-program.js`, `mina-erbjudanden.js`, `mina-uppgifter.js`; privat: `plus.js` — ritas via `window.uppdateraHejKort()` |

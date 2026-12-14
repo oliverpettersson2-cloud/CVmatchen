@@ -36,7 +36,7 @@ create or replace function public.tratt_toppsidor()
 returns table (handelse text, kalla text, antal bigint)
 language sql stable security invoker set search_path = public as $$
   select handelse, kalla, count(*) from tratt_handelser
-  where skapad_at >= now() - interval '30 days' and handelse in ('sida_yrke', 'sida_lar') and kalla is not null
+  where skapad_at >= now() - interval '30 days' and handelse in ('sida_yrke', 'sida_lar', 'sida_ort') and kalla is not null
   group by handelse, kalla order by count(*) desc limit 15;
 $$;
 

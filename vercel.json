@@ -30,7 +30,9 @@
     { "source": "/lar/:slug", "destination": "/api/lar?slug=:slug" },
     { "source": "/sitemap.xml", "destination": "/api/lar?sitemap=1" },
     { "source": "/yrken", "destination": "/api/yrken" },
-    { "source": "/yrken/:slug", "destination": "/api/yrken?slug=:slug" }
+    { "source": "/yrken/:slug", "destination": "/api/yrken?slug=:slug" },
+    { "source": "/jobb", "destination": "/api/orter" },
+    { "source": "/jobb/:slug", "destination": "/api/orter?slug=:slug" }
   ],
   "headers": [
     {
