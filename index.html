@@ -8,7 +8,7 @@
   <!-- Skicka desktop-användare till desktop-vyn -->
   <script>
     if (window.innerWidth >= 1024 && !window.location.pathname.includes('desktop')) {
-      window.location.replace('/desktop.html');
+      window.location.replace('/desktop.html' + window.location.search);
     }
   </script>
 
@@ -2643,6 +2643,8 @@
 
       <!-- STEG 1: E-postformular -->
       <div id="authStep1" class="auth-step active">
+        <!-- Ladda upp befintligt CV utan konto — kroken för nya besökare (cv-import.js) -->
+        <button class="cvi-krok" type="button" data-cv-import data-bara="privat">📄 Har du redan ett CV? Ladda upp det och få feedback direkt<small>Gratis. Du behöver inget konto för att testa.</small></button>
         <div class="auth-title">Logga in eller kom igång</div>
 
         <!-- Handläggare: Microsoft -->
@@ -2762,6 +2764,7 @@
         <button class="nytt-cv-cancel" onclick="document.getElementById(&#39;nyttCVModal&#39;).classList.remove(&#39;active&#39;)">Avbryt</button>
         <button class="nytt-cv-confirm" onclick="nyttCVConfirm()">Ja, nytt CV</button>
       </div>
+      <button type="button" onclick="document.getElementById(&#39;nyttCVModal&#39;).classList.remove(&#39;active&#39;);if(window.cvImportOppna)window.cvImportOppna();" style="margin-top:12px;width:100%;padding:12px;background:none;border:1.5px dashed rgba(62,180,137,0.6);border-radius:12px;color:#3eb489;font:inherit;font-size:14px;font-weight:700;cursor:pointer;">📄 Ladda upp ett CV du redan har</button>
     </div>
   </div>
 
@@ -8366,6 +8369,23 @@ ${styleTexts}
     }
     // ===== SLUT NYTT CV =====
 
+    // ===== LADDA UPP CV (cv-import.js) =====
+    // Lägger in ett uppladdat CV i det som är öppet. Returnerar förra CV:t så att det går att ångra.
+    window.cvImportApply = function(delar) {
+      var forra = JSON.parse(JSON.stringify(cvData));
+      cvData = Object.assign({}, cvData, delar);
+      ['name','title','email','phone','summary'].forEach(function(id) {
+        document.querySelectorAll('#' + id).forEach(function(el) { el.value = cvData[id] || ''; });
+        var m = document.getElementById('mob-' + id); if (m) m.value = cvData[id] || '';
+      });
+      saveData(); renderJobs(); renderEducation(); renderLanguages(); renderCerts(); renderRefs(); renderSkills(); renderLicenses(); updatePreview();
+      if (typeof window.uppdateraHejKort === 'function') { try { window.uppdateraHejKort(); } catch(e) {} }
+      return forra;
+    };
+    window.cvImportHarInnehall = function() { return !!(cvData.name || (cvData.jobs || []).length); };
+    window.cvImportInloggad = function() { return !!window.authUserId; };
+    window.cvImportGaTillCV = function() { if (typeof mobOpenCV === 'function') mobOpenCV(); };
+
     // Init
     document.addEventListener('DOMContentLoaded', () => {
       loadData();
@@ -11513,6 +11533,8 @@ function toast(msg){var t=document.getElementById('ovnToast');t.textContent=msg;
         <div id="meHejKort" hidden></div>
         <!-- Att göra — uppgifter från handläggaren (mina-uppgifter.js) -->
         <div id="muHejKort" hidden></div>
+        <!-- Ladda upp befintligt CV — väntande uppladdning eller tomt CV (cv-import.js) -->
+        <div id="cvImportHejKort" hidden></div>
         <!-- Påminnelser — följ upp sökta jobb, träna inför intervju (paminnelser.js) -->
         <div id="pamHejKort" hidden></div>
         <!-- CVmatchen Plus — intressemätning, bara för privatanvändare (plus.js) -->
@@ -12216,6 +12238,7 @@ function toast(msg){var t=document.getElementById('ovnToast');t.textContent=msg;
     if (typeof window.mpHejKort === 'function') { try { mp = Promise.resolve(window.mpHejKort('mpHejKort')).catch(function(){}); } catch(e) {} }
     if (typeof window.meKort === 'function') { try { window.meKort('meHejKort'); } catch(e) {} }
     if (typeof window.muKort === 'function') { try { window.muKort('muHejKort'); } catch(e) {} }
+    if (typeof window.cvImportHejKort === 'function') { try { window.cvImportHejKort('cvImportHejKort'); } catch(e) {} }
     if (typeof window.pamKort === 'function') { try { window.pamKort('pamHejKort'); } catch(e) {} }
     // Plus visas bara för den som inte går i ett kommunprogram — vänta på schemasvaret
     mp.then(function(){ if (typeof window.plusKort === 'function') { try { window.plusKort('plusHejKort'); } catch(e) {} } });

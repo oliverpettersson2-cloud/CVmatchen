@@ -49,7 +49,20 @@ i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
    JSON-LD `Occupation`. Allt finns i sajtkartan. Underlaget
    (`api/_yrken/data.js`) byggs om varje sommar när SCB släppt nytt år:
    `NODE_USE_ENV_PROXY=1 node scripts/bygg-yrken.mjs 2026`.
-6. Kvar i fas 1: bevakning av nya jobb (mejl). Sedan fas 2: betalning.
+6. **Ladda upp ditt CV** — *byggt 2026-12-14* (`cv-import.js`, `api/cv-import.js`,
+   båda produkterna): PDF, Word (.docx, läses med mammoth från cdnjs), foto (upp
+   till 3 sidor, krymps i webbläsaren) eller inklistrad text. AI:n (claude-sonnet-5,
+   JSON-schema) sorterar CV:t i appens fält. Besökaren får direkt betyg 0–100
+   (fasta regler, inte AI), styrkor, tre tips, en checklista över vad som kom med
+   och en text om bild eller inte bild. Utan konto: kroken överst på
+   inloggningsrutan (bara privat). CV:t väntar 2 h i webbläsaren
+   (`cvm_import_vantar`) och läggs in efter inloggningen. Inloggad: "Lägg in i
+   mitt CV" med Ångra. Finns även i "Nytt CV", på Hej när CV:t är tomt och via
+   `/?ladda-upp=1` (länkas från Lär dig och yrkessidorna). Filen sparas inte;
+   personnummer tas bort före och efter AI:n. Tak: 8/timme och 20/dygn per IP.
+   Händelser i loggen: `cv_import_start`, `_klar`, `_fel`, `_till_inloggning`,
+   `_inlagd`, `_angrad`. Ej testat mot riktig AI från sessionen (ingen nyckel här).
+7. Kvar i fas 1: bevakning av nya jobb (mejl). Sedan fas 2: betalning.
 
 ## Arbetsregler
 
@@ -81,6 +94,7 @@ i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
 | Personalvy | `handlaggare.html` (+ `narvaro-admin.js`, `praktik-admin.js`) |
 | Påminnelser | `paminnelser.js` (kortet), `window.pamDagbok` i `index.html` och `desktop-app.js` |
 | Lär dig | `api/lar.js` (sidor, sajtkarta), `api/_lar/inlagg.js` (inläggen), `lar.js` (kortet på Hej) |
+| Ladda upp CV | `cv-import.js` (flödet, betyg, checklista), `api/cv-import.js` (AI-läsningen); appen ger `window.cvImportApply` m.fl. |
 | Yrken & lön | `api/yrken.js` (sidorna), `api/_yrken/data.js` (genererad), `scripts/bygg-yrken.mjs` (bygger den) |
 | Produktläge | `produkt.js` — adressen avgör privat/kommun och vilka moduler som laddas |
 | Korten på Hej | kommun: `mitt-program.js`, `mina-erbjudanden.js`, `mina-uppgifter.js`; privat: `plus.js` — ritas via `window.uppdateraHejKort()` |

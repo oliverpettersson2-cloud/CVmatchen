@@ -79,6 +79,7 @@ ${extraHead}
   .cta{margin:36px 0 0;padding:22px;border-radius:18px;background:linear-gradient(135deg,rgba(62,180,137,.22),rgba(240,192,64,.12));border:1.5px solid rgba(62,180,137,.6);text-align:center}
   .cta p{margin:0 0 14px;font-size:17px}
   .cta a{display:inline-block;background:#3eb489;color:#06261a;font-weight:900;font-size:18px;text-decoration:none;border-radius:14px;padding:14px 26px}
+  .cta a.cta2{display:block;background:none;color:#7fdcb7;font-size:16px;font-weight:700;text-decoration:underline;padding:12px 0 0}
   .lista{list-style:none;padding:0;margin:0;display:grid;gap:14px}
   .lista a{display:block;text-decoration:none;color:inherit;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px 18px}
   .lista a:hover,.lista a:focus-visible{border-color:#3eb489}
@@ -96,7 +97,7 @@ ${innehall}
 </html>`;
 }
 
-export const CTA = `<div class="cta"><p>Testa ditt CV mot ett riktigt jobb – det tar två minuter.</p><a href="/">Matcha ditt CV gratis</a></div>`;
+export const CTA = `<div class="cta"><p>Testa ditt CV mot ett riktigt jobb – det tar två minuter.</p><a href="/">Matcha ditt CV gratis</a><a class="cta2" href="/?ladda-upp=1">Har du redan ett CV? Ladda upp det och få feedback direkt</a></div>`;
 
 function inlaggSida(i, utkast) {
   const url = `/lar/${i.slug}`;

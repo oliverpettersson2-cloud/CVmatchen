@@ -134,7 +134,7 @@ function yrkesSida(y, jobb) {
 <h1>${esc(y.namn)}</h1>
 <p class="ingress">${esc(y.beskrivning)}</p>
 ${lonRuta(y)}
-<div class="cta"><p>Vill du jobba som ${esc(namn.toLowerCase())}? Se hur väl ditt CV matchar annonserna.</p><a href="/">Matcha ditt CV gratis</a></div>
+<div class="cta"><p>Vill du jobba som ${esc(namn.toLowerCase())}? Se hur väl ditt CV matchar annonserna.</p><a href="/">Matcha ditt CV gratis</a><a class="cta2" href="/?ladda-upp=1">Har du redan ett CV? Ladda upp det och få feedback direkt</a></div>
 ${jobbRuta(y, jobb)}
 ${cvTips(y)}
 ${titlar}

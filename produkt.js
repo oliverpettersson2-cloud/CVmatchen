@@ -19,8 +19,8 @@
   var PRIVAT = ['cvmatchen.com', 'www.cvmatchen.com'];
   var KOMMUN = [];
   var MODULER = {
-    privat: ['plus.js', 'plus-brev.js', 'lar.js', 'paminnelser.js'],
-    kommun: ['mitt-program.js', 'mina-erbjudanden.js', 'mina-uppgifter.js', 'paminnelser.js']
+    privat: ['cv-import.js', 'plus.js', 'plus-brev.js', 'lar.js', 'paminnelser.js'],
+    kommun: ['cv-import.js', 'mitt-program.js', 'mina-erbjudanden.js', 'mina-uppgifter.js', 'paminnelser.js']
   };
 
   var host = String(location.hostname || '').toLowerCase();

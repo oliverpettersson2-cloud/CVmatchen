@@ -180,12 +180,38 @@
     overlay.appendChild(card);
     document.body.appendChild(overlay);
 
+    const laddaUpp = document.createElement('button');
+    laddaUpp.type = 'button';
+    laddaUpp.textContent = '📄 Ladda upp ett CV du redan har';
+    laddaUpp.style.cssText = 'margin-top:12px;width:100%;padding:12px;background:none;border:1.5px dashed rgba(62,180,137,0.6);border-radius:12px;color:#3eb489;font:inherit;font-size:14px;font-weight:700;cursor:pointer;';
+    laddaUpp.onclick = function() { overlay.remove(); if (window.cvImportOppna) window.cvImportOppna(); };
+    card.appendChild(laddaUpp);
     document.getElementById('nyttCvCancelBtn').onclick = function() { overlay.remove(); };
     document.getElementById('nyttCvConfirmBtn').onclick = function() {
       overlay.remove();
       nyttCVConfirm();
     };
   };
+
+  // ===== LADDA UPP CV (cv-import.js) =====
+  // Lägger in ett uppladdat CV i det som är öppet. Returnerar förra CV:t så att det går att ångra.
+  window.cvImportApply = function(delar) {
+    const forra = JSON.parse(JSON.stringify(cvData));
+    cvData = Object.assign(createEmptyCV(), cvData, delar);
+    if (typeof saveCVLocal === 'function') saveCVLocal();
+    if (typeof loadCVIntoForm === 'function') loadCVIntoForm();
+    if (typeof renderJobs === 'function') renderJobs();
+    if (typeof renderEducation === 'function') renderEducation();
+    if (typeof renderSkillsChips === 'function') renderSkillsChips();
+    if (typeof renderLanguages === 'function') renderLanguages();
+    if (typeof renderLicenses === 'function') renderLicenses();
+    if (typeof renderPreview === 'function') renderPreview();
+    if (typeof window.uppdateraHejKort === 'function') { try { window.uppdateraHejKort(); } catch(e) {} }
+    return forra;
+  };
+  window.cvImportHarInnehall = function() { return !!(cvData.name || (cvData.jobs || []).length); };
+  window.cvImportInloggad = function() { const a = getAuth(); return !!(a && a.email); };
+  window.cvImportGaTillCV = function() { switchView('cv'); };
 
   window.nyttCVConfirm = function() {
     if (typeof logEvent === 'function') logEvent('cv_created');
@@ -1140,6 +1166,7 @@
     if (typeof window.mpHejKort === 'function') { try { mp = Promise.resolve(window.mpHejKort('mpHejDesk')).catch(() => {}); } catch(e) {} }
     if (typeof window.meKort === 'function') { try { window.meKort('meHejDesk'); } catch(e) {} }
     if (typeof window.muKort === 'function') { try { window.muKort('muHejDesk'); } catch(e) {} }
+    if (typeof window.cvImportHejKort === 'function') { try { window.cvImportHejKort('cvImportHejDesk'); } catch(e) {} }
     if (typeof window.pamKort === 'function') { try { window.pamKort('pamHejDesk'); } catch(e) {} }
     // Plus visas bara för den som inte går i ett kommunprogram — vänta på schemasvaret
     mp.then(() => { if (typeof window.plusKort === 'function') { try { window.plusKort('plusHejDesk'); } catch(e) {} } });

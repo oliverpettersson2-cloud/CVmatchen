@@ -13,6 +13,10 @@
       "memory": 512,
       "maxDuration": 30
     },
+    "api/cv-import.js": {
+      "memory": 1024,
+      "maxDuration": 60
+    },
     "api/pdf.mjs": {
       "memory": 1024,
       "maxDuration": 30
@@ -104,6 +108,12 @@
     },
     {
       "source": "/plus-brev.js",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/cv-import.js",
       "headers": [
         { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
       ]
