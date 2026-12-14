@@ -3149,6 +3149,18 @@
       <input id="onbLastName" type="text" class="auth-input" placeholder="Efternamn *" aria-label="Efternamn" aria-required="true" autocomplete="family-name">
       <input id="onbPhone" type="tel" class="auth-input" placeholder="Telefonnummer (valfritt)" aria-label="Telefonnummer (valfritt)" autocomplete="tel" inputmode="tel">
 
+      <!-- AI-samtycke (GDPR art. 6.1.a) — krävs för pilot/produktion -->
+      <label for="onbAiConsent" style="display:flex;align-items:flex-start;gap:10px;text-align:left;margin:14px 0 4px;padding:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);border-radius:10px;color:rgba(255,255,255,0.92);font-size:12px;line-height:1.55;cursor:pointer;">
+        <input type="checkbox" id="onbAiConsent" aria-required="true"
+          style="margin-top:2px;flex-shrink:0;width:18px;height:18px;cursor:pointer;accent-color:#f0c040;"
+          oninput="var e=document.getElementById('onbErr');e.textContent='';e.classList.remove('visible')">
+        <span>Jag godkänner att mitt CV och mina svar analyseras av AI
+          (Claude via AWS Bedrock EU) för att skapa förslag, översättningar
+          och jobbmatchningar. Behandlingen sker inom EU/EES. Jag kan när
+          som helst återkalla samtycket. Se
+          <a href="/sakerhet.html" target="_blank" rel="noopener" style="color:#f0c040;font-weight:600;">integritetspolicyn</a>.</span>
+      </label>
+
       <div id="onbErr" class="auth-error" style="margin-bottom:10px;"></div>
       <button class="auth-btn" onclick="authCompleteOnboarding()">Skapa mitt CV →</button>
     </div>

@@ -5,6 +5,7 @@
 // feedback direkt"). Därför origin-spärr, tak per IP och storleksgränser.
 // Filen och texten sparas inte. Personnummer tas bort före och efter AI:n.
 // Båda produkterna.
+import { claude } from './_ai.js';
 import * as Sentry from '@sentry/node';
 Sentry.init({ dsn: process.env.SENTRY_DSN, environment: process.env.VERCEL_ENV || 'development' });
 
@@ -162,19 +163,14 @@ export function bygginnehall(body) {
 }
 
 async function anropaAI(innehall, medSchema = true) {
-  const key = process.env.ANTHROPIC_API_KEY;
-  if (!key) throw new Error('AI-nyckel saknas');
   const body = {
     model: MODELL, max_tokens: 4000, thinking: { type: 'disabled' },
     system: INSTRUKTION,
     messages: [{ role: 'user', content: innehall }]
   };
   if (medSchema) body.output_config = { format: { type: 'json_schema', schema: SCHEMA } };
-  const r = await fetch('https://api.anthropic.com/v1/messages', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' },
-    body: JSON.stringify(body)
-  });
+  const svar = await claude(body);
+  const r = { status: svar.status, ok: svar.ok, json: async () => svar.data };
   const d = await r.json().catch(() => null);
   // Om schemat inte godtas: försök en gång till utan, JSON-kravet står i instruktionen
   if (r.status === 400 && medSchema) return anropaAI(innehall, false);

@@ -69,6 +69,35 @@
   // Besök = inloggningsrutan visas. Försvinner den sedan räknas en inloggning.
   // Den som redan är inloggad räknas som app_oppnad. Mobilen skickar datorer vidare
   // till desktop.html, så där räknas inget.
+  // Datum på annonser: "Publicerad igår · Sista dag 20 dec". Används av jobbkorten i båda apparna.
+  window.annonsDatum = function (hit) {
+    if (!hit) return null;
+    var MAN = ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
+    var dag = function (d) { var x = new Date(d); x.setHours(0, 0, 0, 0); return x; };
+    var idag = dag(Date.now());
+    var datum = function (d) { return d.getDate() + ' ' + MAN[d.getMonth()]; };
+    var delar = [], bradskande = false;
+    var pub = hit.publication_date ? new Date(hit.publication_date) : null;
+    if (pub && !isNaN(pub)) {
+      var n = Math.round((idag - dag(pub)) / 864e5);
+      delar.push('Publicerad ' + (n <= 0 ? 'idag' : n === 1 ? 'igår' : n < 14 ? 'för ' + n + ' dagar sedan' : datum(pub)));
+    }
+    var sista = hit.application_deadline ? new Date(hit.application_deadline) : null;
+    if (sista && !isNaN(sista)) {
+      var kvar = Math.round((dag(sista) - idag) / 864e5);
+      if (kvar >= 0) {
+        bradskande = kvar <= 3;
+        delar.push(kvar === 0 ? 'Sista dag idag' : kvar === 1 ? 'Sista dag imorgon' : 'Sista dag ' + datum(sista) + (bradskande ? ' (om ' + kvar + ' dagar)' : ''));
+      }
+    }
+    return delar.length ? { text: delar.join(' · '), bradskande: bradskande } : null;
+  };
+  window.annonsDatumHtml = function (hit, storlek) {
+    var d = window.annonsDatum(hit);
+    if (!d) return '';
+    return '<div class="annons-datum" style="font-size:' + (storlek || 11) + 'px;margin-top:3px;font-weight:600;color:' + (d.bradskande ? '#f0c040' : 'rgba(255,255,255,0.62)') + ';">' + (d.bradskande ? '⏰ ' : '🗓 ') + d.text + '</div>';
+  };
+
   // Fånga webbläsarens installationsfråga tidigt; installera.js visar den när det passar
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault();

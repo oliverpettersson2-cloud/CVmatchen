@@ -886,6 +886,24 @@
     if (currentView === 'profil') renderProfilView();
   };
 
+  // AI-samtycke — samma nyckel, version och serveranrop som mobilappen (index.html)
+  if (typeof window.saveAiConsent !== 'function') {
+    window.saveAiConsent = function() {
+      const version = window.AI_CONSENT_VERSION || '2026-06-07';
+      try { localStorage.setItem('pf_ai_consent', JSON.stringify({ at: new Date().toISOString(), version: version, withdrawnAt: null })); } catch(e) {}
+      const a = getAuth() || {};
+      if (!a.userId) return;
+      let inviteToken = null;
+      try { inviteToken = localStorage.getItem('cvm_invite_token') || null; } catch(_) {}
+      fetch('/api/supabase', {
+        method: 'POST',
+        headers: Object.assign({ 'Content-Type': 'application/json' }, a.accessToken ? { 'Authorization': 'Bearer ' + a.accessToken } : {}),
+        body: JSON.stringify({ action: 'save_ai_consent', userId: a.userId, accessToken: a.accessToken,
+          aiConsent: true, aiConsentVersion: version, inviteToken: inviteToken, email: a.email || authCurrentEmail || null })
+      }).then(function() { try { localStorage.removeItem('cvm_invite_token'); } catch(_) {} }).catch(function() {});
+    };
+  }
+
   window.authCompleteOnboarding = function() {
     const firstName = (document.getElementById('onbFirstName').value || '').trim();
     const lastName  = (document.getElementById('onbLastName').value  || '').trim();
@@ -3041,6 +3059,7 @@
             <span>🏢 ${escape(company)}</span>
             ${muni ? `<span>📍 ${escape(muni)}</span>` : ''}
           </div>
+          ${window.annonsDatumHtml ? window.annonsDatumHtml(hit, 12) : ''}
         </div>
       </div>
       ${chipsHtml}
@@ -3269,6 +3288,7 @@
       const duration = (hit.duration && hit.duration.label) || '';
       if (duration && duration !== 'Tillsvidare') chipsRow.appendChild(makeChip('📅 ' + duration));
 
+      if (window.annonsDatumHtml) { const dEl = document.createElement('div'); dEl.innerHTML = window.annonsDatumHtml(hit, 12); if (dEl.firstChild) section.appendChild(dEl.firstChild); }
       if (chipsRow.children.length) section.appendChild(chipsRow);
 
       // ── Annonstext-snippet ──

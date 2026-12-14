@@ -5,6 +5,7 @@
 // Kräver inloggning och ett giltigt Plus (plus_konton.plus_till > nu).
 // Dagstak för AI-anrop per konto (plus_ai_logg). Inget brev eller CV sparas.
 // Bara CVmatchen (privat): PRODUKT=kommun svarar 404.
+import { claude } from './_ai.js';
 import * as Sentry from '@sentry/node';
 Sentry.init({ dsn: process.env.SENTRY_DSN, environment: process.env.VERCEL_ENV || 'development' });
 
@@ -91,13 +92,8 @@ async function raknaIdag(uid) {
 }
 
 async function anropaAI(prompt) {
-  const key = process.env.ANTHROPIC_API_KEY;
-  if (!key) throw new Error('AI-nyckel saknas');
-  const r = await fetch('https://api.anthropic.com/v1/messages', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' },
-    body: JSON.stringify({ model: MODELL, max_tokens: 1200, thinking: { type: 'disabled' }, messages: [{ role: 'user', content: prompt }] })
-  });
+  const svar = await claude({ model: MODELL, max_tokens: 1200, thinking: { type: 'disabled' }, messages: [{ role: 'user', content: prompt }] });
+  const r = { status: svar.status, ok: svar.ok, json: async () => svar.data };
   const d = await r.json().catch(() => null);
   if (!r.ok) throw new Error('AI ' + r.status);
   const text = d && Array.isArray(d.content) ? d.content.filter(c => c.type === 'text').map(c => c.text).join('').trim() : '';

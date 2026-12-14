@@ -13516,6 +13516,7 @@ function toast(msg){var t=document.getElementById('ovnToast');t.textContent=msg;
             (muni ? '<span style="display:flex;align-items:center;gap:3px;"><span style="width:4px;height:4px;border-radius:50%;background:#3eb489;display:inline-block;"></span>' + cvEsc(muni) + '</span>' : '') +
             (hit.webpage_url ? '<a href="' + safeUrl(hit.webpage_url) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="color:#3eb489;font-weight:700;text-decoration:none;font-size:10px;margin-left:auto;padding:2px 7px;border:1px solid rgba(62,180,137,0.4);border-radius:6px;background:rgba(62,180,137,0.08);">Annons ↗</a>' : '') +
           '</div>' +
+          (window.annonsDatumHtml ? window.annonsDatumHtml(hit, 11) : '') +
         '</div>' +
       '</div>' +
       '';
@@ -14382,6 +14383,7 @@ function toast(msg){var t=document.getElementById('ovnToast');t.textContent=msg;
       metaEl.style.cssText = 'font-size:11px;color:rgba(255, 255, 255, 0.72);';
       metaEl.textContent = company + (muni ? ' · ' + muni : '');
       section.appendChild(metaEl);
+      if (window.annonsDatumHtml) { const dEl = document.createElement('div'); dEl.innerHTML = window.annonsDatumHtml(hit, 11); if (dEl.firstChild) section.appendChild(dEl.firstChild); }
 
       // ── Chips (alltid synliga, identiska med steg 2) ──
       function makeChip(label, color) {
