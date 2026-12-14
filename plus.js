@@ -10,6 +10,8 @@
 
    Visas inte för deltagare som går i ett kommunprogram (de får allt
    via kommunen). E-post sparas bara om personen själv skriver in den.
+   Har kontot redan Plus (window.plusAktiv) döljs kortet och knappen
+   för personligt brev öppnar plus-brev.js i stället.
    ============================================================ */
 (function () {
   'use strict';
@@ -74,7 +76,8 @@
     var el = document.getElementById(id);
     if (!el) return;
     var dold = Number(las('cvm_plus_dold') || 0);
-    if (!window.authAccessToken || !synlig() || Date.now() < dold) { el.hidden = true; el.innerHTML = ''; return; }
+    // Den som redan har Plus (plus-brev.js sätter plusAktiv) ser inte "kommer snart"
+    if (!window.authAccessToken || !synlig() || window.plusAktiv === true || Date.now() < dold) { el.hidden = true; el.innerHTML = ''; return; }
     el.hidden = false;
     el.innerHTML = '<div class="plus-kort">' +
       '<div class="plus-h"><span>✨ CVmatchen Plus</span><span class="plus-snart">Kommer snart</span></div>' +
@@ -100,6 +103,9 @@
     [].forEach.call(document.querySelectorAll('[data-plus-plats]'), function (el) {
       el.hidden = !synlig();
       var b = el.querySelector('[data-plus]');
+      var aktiv = window.plusAktiv === true && b && b.getAttribute('data-plus') === 'brev';
+      var sm = b && b.querySelector('small'); if (sm) sm.textContent = aktiv ? 'DITT PLUS' : 'PLUS';
+      if (aktiv) return; // Plus-användare mäts inte
       if (b && !el.hidden && obs && !b._plusObs) { b._plusObs = true; obs.observe(b); }
     });
   }
@@ -164,7 +170,10 @@
       var k = t.closest('[id]'); if (k) { k.hidden = true; k.innerHTML = ''; }
       return;
     }
-    oppna(t.getAttribute('data-plus'));
+    var funk = t.getAttribute('data-plus');
+    // Har kontot Plus öppnar brevknappen den riktiga funktionen (plus-brev.js)
+    if (funk === 'brev' && window.plusAktiv === true && typeof window.plusBrevStart === 'function') return window.plusBrevStart();
+    oppna(funk);
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') stang(); });
 

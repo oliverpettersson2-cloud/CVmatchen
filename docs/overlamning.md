@@ -35,8 +35,12 @@ i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
    kallad på intervju → kort till intervjuträningen. Fälten `foljdUppAt`,
    `pamTill`, `intervjuPamKlar` sparas i jobbdagboken. Appen ger
    `window.pamDagbok`. Kvar: mejl/push-påminnelser (kräver Resend-flöde).
-3. Efter 4 veckors mätning: fas 1 (privatläge, personligt brev, bevakning,
-   AI-tak) — bara om fas 0 visar intresse. Se planen.
+3. **Personligt brev (Plus)** — *byggt 2026-12-14:* `api/plus.js` (status,
+   brev; kräver Plus i `plus_konton`, dagstak 20 AI-anrop i `plus_ai_logg`),
+   `plus-brev.js` (fönstret i Matcha steg 3). Ge Plus manuellt med SQL:en i
+   `migrations/plus_konton.sql`. Oliver har Plus till 2027-12-14 för test.
+4. Kvar i fas 1: bevakning av nya jobb (mejl), privatläge (dölj Övningar m.m.),
+   brevet på datorn (`desktop.html` saknar Plus-knapparna). Sedan fas 2: betalning.
 
 ## Arbetsregler
 
@@ -71,6 +75,7 @@ i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
 | Produktläge | `produkt.js` — adressen avgör privat/kommun och vilka moduler som laddas |
 | Korten på Hej | kommun: `mitt-program.js`, `mina-erbjudanden.js`, `mina-uppgifter.js`; privat: `plus.js` — ritas via `window.uppdateraHejKort()` |
 | Språkträning | `sprak.js` |
+| Plus | `api/plus.js` (server), `plus-brev.js` (brevet), `plus.js` (intressemätning) |
 | Migrationer | `migrations/*.sql` (alla körda) |
 | Drift | Vercel-projektet `pathfinder-cv` (team oliverpettersson2-clouds-projects), funktioner i arn1 (Stockholm) |
 

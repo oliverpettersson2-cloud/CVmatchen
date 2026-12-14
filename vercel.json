@@ -9,6 +9,10 @@
       "memory": 512,
       "maxDuration": 30
     },
+    "api/plus.js": {
+      "memory": 512,
+      "maxDuration": 30
+    },
     "api/pdf.mjs": {
       "memory": 1024,
       "maxDuration": 30
@@ -92,6 +96,12 @@
     },
     {
       "source": "/aisyv.js",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/plus-brev.js",
       "headers": [
         { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
       ]

@@ -13855,6 +13855,11 @@ function toast(msg){var t=document.getElementById('ovnToast');t.textContent=msg;
     const found = saved.find(c => c.id === _matchaSelectedCVId);
     return found ? found.data : cvData;
   }
+  // Valda annonser och CV för Plus-funktionerna (plus-brev.js)
+  window.plusKalla = {
+    annonser: function() { return _matchaSelectedAds.slice(); },
+    cv: function() { return matchaGetSelectedCVData(); }
+  };
 
   function matchaPreFillFromCV() {
     const data = matchaGetSelectedCVData();
