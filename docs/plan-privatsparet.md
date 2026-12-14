@@ -102,8 +102,8 @@ organisationer som köper pass åt sina medlemmar.
 - [ ] Biträdesavtal (standardvillkor) med Supabase, Vercel, Anthropic/AWS, Resend och betalleverantören
 
 **C. Produkt — gratis**
-- [ ] "Lär dig": inlägg, *Veckans tips*, öppna webbsidor
-- [ ] Uppföljningspåminnelser på Sökta jobb och Hej
+- [x] "Lär dig": öppna webbsidor, *Veckans tips* på Hej (2026-12-14) — inläggen väntar på granskning
+- [x] Uppföljningspåminnelser på Hej (2026-12-14)
 
 **D. Produkt — Plus (fas 1, efter mätningen)**
 - [ ] Privatläge, personligt brev, bevakning, tak för AI-anrop

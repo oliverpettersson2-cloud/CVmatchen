@@ -1140,6 +1140,7 @@
     if (typeof window.mpHejKort === 'function') { try { mp = Promise.resolve(window.mpHejKort('mpHejDesk')).catch(() => {}); } catch(e) {} }
     if (typeof window.meKort === 'function') { try { window.meKort('meHejDesk'); } catch(e) {} }
     if (typeof window.muKort === 'function') { try { window.muKort('muHejDesk'); } catch(e) {} }
+    if (typeof window.pamKort === 'function') { try { window.pamKort('pamHejDesk'); } catch(e) {} }
     // Plus visas bara för den som inte går i ett kommunprogram — vänta på schemasvaret
     mp.then(() => { if (typeof window.plusKort === 'function') { try { window.plusKort('plusHejDesk'); } catch(e) {} } });
     if (typeof window.larKort === 'function') { try { window.larKort('larHejDesk'); } catch(e) {} }
@@ -5442,12 +5443,13 @@
   // JOBBDAGBOK — getDiary + diaryExport (portad från mobilen)
   // ============================================================
   // Läser jobbdagboken från localStorage med 45 dagars TTL.
-  // Samma nyckel som mobilen ('pathfinder_job_diary') så datan delas.
+  // Samma nyckel som mobilen ('pathfinder_job_diary'), per användare via
+  // safeGet/safeSet — det är där molnladdningen skriver dagboken.
   if (typeof window.getDiary !== 'function') {
     window.getDiary = function() {
       const TTL = 45 * 24 * 3600 * 1000;
       try {
-        return JSON.parse(localStorage.getItem('pathfinder_job_diary') || '[]')
+        return JSON.parse(safeGet('pathfinder_job_diary') || '[]')
           .filter(e => Date.now() - e.savedAt < TTL);
       } catch(e) { return []; }
     };
@@ -5791,6 +5793,22 @@
     toast('🗑️ Borttaget');
   };
 
+  // Jobbdagboken för påminnelserna på Hej (paminnelser.js)
+  window.pamDagbok = {
+    hamta: () => { try { return JSON.parse(safeGet('pathfinder_job_diary') || '[]'); } catch (e) { return []; } },
+    spara: (list) => {
+      try {
+        safeSet('pathfinder_job_diary', JSON.stringify(list));
+        if (typeof sbSync === 'function') sbSync('job_diary', list);
+      } catch (e) {}
+    },
+    traning: (e) => {
+      window._ivPrefill = { company: e.company || null, roleTitle: e.jobTitle || null };
+      window.switchView('intervju');
+    },
+    namn: () => { try { return (cvData && cvData.name) || ''; } catch (e) { return ''; } }
+  };
+
   // Markerar matchat CV som sökt — lägger till i jobbdagboken (job_diary)
   // och synkar till Supabase så handläggare ser det. Samma logik som
   // mobilens _matchMarkSokt.
@@ -5798,7 +5816,7 @@
     const DIARY_KEY = 'pathfinder_job_diary';
     try {
       let list = [];
-      try { list = JSON.parse(localStorage.getItem(DIARY_KEY) || '[]'); } catch(_) {}
+      try { list = JSON.parse(safeGet(DIARY_KEY) || '[]'); } catch(_) {}
       const idx = list.findIndex(e => e.matchedCVId === matchedId);
       const now = Date.now();
       if (idx >= 0) {
@@ -5816,7 +5834,7 @@
         });
       }
       if (list.length > 50) list = list.slice(0, 50);
-      localStorage.setItem(DIARY_KEY, JSON.stringify(list));
+      safeSet(DIARY_KEY, JSON.stringify(list));
       if (typeof sbSync === 'function') sbSync('job_diary', list);
     } catch(e) { console.warn('pfMarkMatchedSokt fail:', e); }
 

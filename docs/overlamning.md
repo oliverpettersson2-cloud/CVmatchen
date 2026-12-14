@@ -28,9 +28,11 @@ i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
    uppläsning, Veckans tips på Hej (lar.js), sajtkarta och robots.txt. Inläggen
    ligger i `api/_lar/inlagg.js`; fyra utkast väntar på Olivers granskning
    (`/lar/<slug>?utkast=1`, sätt `publicerad: true`). Kvar: adminredigerare.
-2. **Uppföljningspåminnelser** — 7 dagar efter "sökt": kort på Hej med färdig
-   uppföljningstext. Intervju inbokad: påminnelse att träna. Återanvänd
-   mönstret i `mina-uppgifter.js`.
+2. **Uppföljningspåminnelser** — *byggt 2026-12-14* (`paminnelser.js`, båda
+   produkterna): 7–30 dagar efter "sökt" ett kort på Hej med färdig mejltext;
+   kallad på intervju → kort till intervjuträningen. Fälten `foljdUppAt`,
+   `pamTill`, `intervjuPamKlar` sparas i jobbdagboken. Appen ger
+   `window.pamDagbok`. Kvar: mejl/push-påminnelser (kräver Resend-flöde).
 3. Efter 4 veckors mätning: fas 1 (privatläge, personligt brev, bevakning,
    AI-tak) — bara om fas 0 visar intresse. Se planen.
 
@@ -62,6 +64,7 @@ i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
 | Deltagarapp mobil | `index.html` |
 | Deltagarapp dator | `desktop.html` + `desktop-app.js` |
 | Personalvy | `handlaggare.html` (+ `narvaro-admin.js`, `praktik-admin.js`) |
+| Påminnelser | `paminnelser.js` (kortet), `window.pamDagbok` i `index.html` och `desktop-app.js` |
 | Lär dig | `api/lar.js` (sidor, sajtkarta), `api/_lar/inlagg.js` (inläggen), `lar.js` (kortet på Hej) |
 | Produktläge | `produkt.js` — adressen avgör privat/kommun och vilka moduler som laddas |
 | Korten på Hej | kommun: `mitt-program.js`, `mina-erbjudanden.js`, `mina-uppgifter.js`; privat: `plus.js` — ritas via `window.uppdateraHejKort()` |

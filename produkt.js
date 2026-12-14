@@ -5,6 +5,7 @@
    bara den produktens moduler laddas:
    - privat: plus.js, lar.js (och senare betalning)
    - kommun: mitt-program.js, mina-erbjudanden.js, mina-uppgifter.js
+   - båda: paminnelser.js
    Privata funktioner skickas alltså aldrig till kommunversionen,
    och kommunens kort finns inte i privatversionen.
 
@@ -18,8 +19,8 @@
   var PRIVAT = ['cvmatchen.com', 'www.cvmatchen.com'];
   var KOMMUN = [];
   var MODULER = {
-    privat: ['plus.js', 'lar.js'],
-    kommun: ['mitt-program.js', 'mina-erbjudanden.js', 'mina-uppgifter.js']
+    privat: ['plus.js', 'lar.js', 'paminnelser.js'],
+    kommun: ['mitt-program.js', 'mina-erbjudanden.js', 'mina-uppgifter.js', 'paminnelser.js']
   };
 
   var host = String(location.hostname || '').toLowerCase();

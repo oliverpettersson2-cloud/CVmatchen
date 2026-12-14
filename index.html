@@ -11513,6 +11513,8 @@ function toast(msg){var t=document.getElementById('ovnToast');t.textContent=msg;
         <div id="meHejKort" hidden></div>
         <!-- Att göra — uppgifter från handläggaren (mina-uppgifter.js) -->
         <div id="muHejKort" hidden></div>
+        <!-- Påminnelser — följ upp sökta jobb, träna inför intervju (paminnelser.js) -->
+        <div id="pamHejKort" hidden></div>
         <!-- CVmatchen Plus — intressemätning, bara för privatanvändare (plus.js) -->
         <div id="plusHejKort" hidden></div>
         <!-- Lär dig — Veckans tips, bara CVmatchen privat (lar.js) -->
@@ -12202,6 +12204,7 @@ function toast(msg){var t=document.getElementById('ovnToast');t.textContent=msg;
     if (typeof window.mpHejKort === 'function') { try { mp = Promise.resolve(window.mpHejKort('mpHejKort')).catch(function(){}); } catch(e) {} }
     if (typeof window.meKort === 'function') { try { window.meKort('meHejKort'); } catch(e) {} }
     if (typeof window.muKort === 'function') { try { window.muKort('muHejKort'); } catch(e) {} }
+    if (typeof window.pamKort === 'function') { try { window.pamKort('pamHejKort'); } catch(e) {} }
     // Plus visas bara för den som inte går i ett kommunprogram — vänta på schemasvaret
     mp.then(function(){ if (typeof window.plusKort === 'function') { try { window.plusKort('plusHejKort'); } catch(e) {} } });
     if (typeof window.larKort === 'function') { try { window.larKort('larHejKort'); } catch(e) {} }
@@ -15124,6 +15127,22 @@ function toast(msg){var t=document.getElementById('ovnToast');t.textContent=msg;
         }
       } catch(err){}
       profileGoToTrain('intervju');
+    };
+
+    // Jobbdagboken för påminnelserna på Hej (paminnelser.js)
+    window.pamDagbok = {
+      hamta: function() { try { return JSON.parse(localStorage.getItem('pathfinder_job_diary') || '[]'); } catch (e) { return []; } },
+      spara: function(list) {
+        try {
+          localStorage.setItem('pathfinder_job_diary', JSON.stringify(list));
+          if (typeof _sbSync === 'function') _sbSync('job_diary', list);
+        } catch (e) {}
+      },
+      traning: function(e) {
+        window._ivPrefill = { company: e.company || null, roleTitle: e.jobTitle || null };
+        profileGoToTrain('intervju');
+      },
+      namn: function() { try { return (typeof cvData !== 'undefined' && cvData && cvData.name) || ''; } catch (e) { return ''; } }
     };
 
     function renderGrid() {
