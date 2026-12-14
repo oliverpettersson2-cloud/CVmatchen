@@ -13958,6 +13958,7 @@ function toast(msg){var t=document.getElementById('ovnToast');t.textContent=msg;
 
     const prompt = 'CV:\n' + cvSummary + '\n\nSoker: ' + role + ' hos ' + company + (adText ? '\nAnnonsinfo: ' + adText : '') + '\n\nSvara med JSON: {"keywords": [{"word": "nyckelord", "status": "match|partial|missing"}], "alternatives": ["alt1", "alt2", "alt3"]}\n\nAlternativen ska vara personliga profiltexter (3-5 meningar) direkt riktade mot ' + company + ' och rollen som ' + role + '. Texterna ska vara i TVA stycken separerade med \\n\\n. Stycke 1 (3-4 meningar): bakgrund och styrkor. Stycke 2 (3-4 meningar): motivation och bidrag — avsluta ALLTID med: "Jag ser fram emot att berätta mer om mig sjalv pa en intervju, bli en del av ert team eller fa hora mer om ert foretag och jobbmojligheterna." Inled med "Jag soker tjansten som ' + role + ' hos ' + company + ' eftersom..." eller liknande. Tre vinklar: 1) erfarenhetsfokus, 2) motivationsfokus, 3) kompetens och resultat. Max 6 keywords.';
 
+    if (typeof window.plusMatchKontroll === 'function' && !(await window.plusMatchKontroll())) return;
     showAiLoader('Genererar alternativ...', 'AI skriver 3 personliga texter');
     document.getElementById('matchaResult').style.display = 'none';
     logEvent('cv_matched', { role, company, hasAd: !!adText });
@@ -14695,6 +14696,10 @@ function toast(msg){var t=document.getElementById('ovnToast');t.textContent=msg;
     } catch(e) {}
   }
 
+  // Dagsgräns för sparade matchningar: 3 utan Plus (kommun: alltid 3). Plus har i stället 100 per 30 dagar (api/plus.js, match_kvot)
+  function matchGransIdag() { return window.plusAktiv === true ? 100 : 3; }
+  window.matchGransIdag = matchGransIdag;
+
   async function matchaCVForAd(idx) {
     const hit = _matchaSelectedAds[idx];
     if (!hit) return;
@@ -14724,6 +14729,9 @@ function toast(msg){var t=document.getElementById('ovnToast');t.textContent=msg;
     }
 
     const prompt = 'CV:\n' + cvSummary + '\n\nSoker: ' + role + ' hos ' + company + (adText ? '\nAnnonsinfo: ' + adText.substring(0, 800) : '') + '\n\nSvara med JSON: {"keywords": [{"word": "nyckelord", "status": "match|partial|missing"}], "alternatives": ["alt1", "alt2", "alt3"]}\n\nAlternativen ska vara personliga profiltexter (3-5 meningar) riktade mot ' + company + ' och rollen som ' + role + '. Texterna ska vara i TVA stycken separerade med \\n\\n. Stycke 1 (3-4 meningar): bakgrund och styrkor. Stycke 2 (3-4 meningar): motivation och bidrag — avsluta ALLTID med: "Jag ser fram emot att berätta mer om mig sjalv pa en intervju, bli en del av ert team eller fa hora mer om ert foretag och jobbmojligheterna." Tre vinklar: 1) erfarenhetsfokus, 2) motivationsfokus, 3) kompetens och resultat. Max 6 keywords.';
+
+    // Gratis: 2 matchningar att testa med, sedan Plus (plus.js; finns inte i kommunversionen)
+    if (typeof window.plusMatchKontroll === 'function' && !(await window.plusMatchKontroll())) return;
 
     showAiLoader('Genererar för ' + role + '...', 'AI skriver 3 personliga texter');
     resultEl.style.display = 'none';
@@ -14916,7 +14924,7 @@ function toast(msg){var t=document.getElementById('ovnToast');t.textContent=msg;
     m.innerHTML =
       '<div style="background:#1e2440;border-radius:20px 20px 0 0;padding:28px 24px 44px;width:100%;max-width:480px;border-top:3px solid #e85d26;">' +
         '<div style="font-size:44px;text-align:center;margin-bottom:14px;">🌙</div>' +
-        '<div style="font-size:19px;font-weight:900;color:#fff;text-align:center;margin-bottom:8px;">Du har matchat 3 CV idag!</div>' +
+        '<div style="font-size:19px;font-weight:900;color:#fff;text-align:center;margin-bottom:8px;">Du har matchat ' + matchGransIdag() + ' CV idag!</div>' +
         '<div style="font-size:13px;color:rgba(255, 255, 255, 0.72);text-align:center;line-height:1.8;margin-bottom:8px;">Bra jobbat — max antal jobb nådd för idag. 💪<br>Nya matcher öppnar vid midnatt.</div>' +
         '<div style="font-size:12px;color:rgba(232,93,38,0.7);text-align:center;margin-bottom:24px;">⏰ ' + timeLeft() + ' kvar</div>' +
         '<button onclick="document.getElementById(\'_lm\').remove()" style="width:100%;padding:14px;background:#e85d26;border:none;color:#fff;font-size:15px;font-weight:800;border-radius:12px;cursor:pointer;font-family:inherit;">Okej, ses imorgon! 👋</button>' +
@@ -14934,7 +14942,7 @@ function toast(msg){var t=document.getElementById('ovnToast');t.textContent=msg;
       '<div style="background:#1e2440;border-radius:20px;padding:28px 24px;width:100%;max-width:380px;border:1px solid rgba(232,93,38,0.4);text-align:center;">' +
         '<div style="font-size:40px;margin-bottom:12px;">🔒</div>' +
         '<div style="font-size:17px;font-weight:900;color:#fff;margin-bottom:8px;">Dagsgränsen nådd</div>' +
-        '<div style="font-size:13px;color:rgba(255, 255, 255, 0.72);line-height:1.7;margin-bottom:8px;">Du har redan matchat 3 CV idag.<br>Nya matcher öppnar vid midnatt.</div>' +
+        '<div style="font-size:13px;color:rgba(255, 255, 255, 0.72);line-height:1.7;margin-bottom:8px;">Du har redan matchat ' + matchGransIdag() + ' CV idag.<br>Nya matcher öppnar vid midnatt.</div>' +
         '<div style="font-size:12px;color:rgba(232,93,38,0.7);margin-bottom:20px;">⏰ ' + timeLeft() + ' kvar</div>' +
         '<button onclick="document.getElementById(\'_lm\').remove()" style="width:100%;padding:13px;background:#e85d26;border:none;color:#fff;font-size:14px;font-weight:800;border-radius:12px;cursor:pointer;font-family:inherit;">Stäng</button>' +
       '</div>';
@@ -14994,11 +15002,11 @@ function toast(msg){var t=document.getElementById('ovnToast');t.textContent=msg;
     const _origApply = window.matchaApplyTextForAd;
     if (typeof _origApply === 'function') {
       window.matchaApplyTextForAd = function(hitId, altIdx) {
-        if (!isVIP() && matchedToday() >= 3) { showBlockModal(); return; }
+        if (!isVIP() && matchedToday() >= matchGransIdag()) { showBlockModal(); return; }
         _origApply(hitId, altIdx);
         // Visa limit-modal om detta var 3:e matchen
         setTimeout(function() {
-          if (!isVIP() && matchedToday() >= 3) showLimitModal();
+          if (!isVIP() && matchedToday() >= matchGransIdag()) showLimitModal();
         }, 800);
         // Injicera räknarbadge
         setTimeout(injectBadge, 200);

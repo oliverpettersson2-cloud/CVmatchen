@@ -19,7 +19,8 @@
   var FUNK = {
     hej:       { rubrik: 'CVmatchen Plus', text: 'Allt du behöver för att söka smartare.' },
     brev:      { rubrik: 'Personligt brev till annonsen', text: 'Ett personligt brev skrivet för just den här annonsen, utifrån ditt CV. Klart på en minut, och du kan ändra allt.' },
-    bevakning: { rubrik: 'Bevakning av nya jobb', text: 'Få ett mejl när nya jobb som passar ditt CV dyker upp i Platsbanken.' }
+    bevakning: { rubrik: 'Bevakning av nya jobb', text: 'Få ett mejl när nya jobb som passar ditt CV dyker upp i Platsbanken.' },
+    match:     { rubrik: 'Dina 2 gratis matchningar är använda', text: 'Med Plus matchar du ditt CV mot upp till 100 jobb i månaden.' }
   };
   var FORMANER = [
     ['✍️', 'Personligt brev till varje annons'],
@@ -29,6 +30,7 @@
   ];
   // När köpet är öppet listas bara det som faktiskt ingår i dag
   var FORMANER_NU = [
+    ['🎯', 'Matcha ditt CV mot upp till 100 jobb i månaden (gratis: 2)'],
     ['✍️', 'Personligt brev till varje annons – skrivet utifrån ditt CV, klart på en minut'],
     ['🔁', 'Skriv om och ändra så många gånger du behöver (upp till 20 brev om dagen)'],
     ['💛', 'Du håller resten av CVmatchen gratis för alla']
@@ -36,6 +38,14 @@
   var DOLJ_DAGAR = 30;
   function kopLage() { return window.plusKopOppet === true; }
   function prisNu() { return kopLage() ? '99' : pris(); }
+  var PAKET = [
+    { id: 'manad', kr: 49, text: '1 månad' },
+    { id: 'kvartal', kr: 99, text: '3 månader', tips: 'Mest prisvärt' }
+  ];
+  function paketKnapp(p, funktion) {
+    return '<button type="button" class="plus-ja plus-paket" data-plus-kop="' + esc(funktion) + '" data-paket="' + p.id + '">' +
+      '<span>' + p.text + (p.tips ? ' <small>' + p.tips + '</small>' : '') + '</span><b>' + p.kr + ' kr</b></button>';
+  }
   function datum(iso) {
     var d = new Date(iso); if (isNaN(d)) return '';
     return d.toLocaleDateString('sv-SE', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -68,6 +78,7 @@
   function synlig() { return window.mpIProgram !== true; }
 
   function logg(funktion, steg, epost) {
+    if (!/^(hej|brev|bevakning)$/.test(funktion)) funktion = 'hej';
     try {
       var b = { action: 'plus_intresse', funktion: funktion, steg: steg, pris: pris(), besokId: besokId() };
       if (epost) b.epost = epost;
@@ -105,14 +116,14 @@
       '<ul class="plus-lista">' + lista.map(function (f) {
         return '<li><span aria-hidden="true">' + f[0] + '</span>' + esc(f[1]) + '</li>';
       }).join('') + '</ul>' +
-      '<div class="plus-pris"><b>' + prisNu() + ' kr</b> för 3 månader · ingen prenumeration</div>' +
       (kopLage()
-        ? '<button type="button" class="plus-ja" data-plus="hej">Skaffa Plus – 99 kr</button>' +
+        ? '<div class="plus-pris"><b>49 kr</b> för 1 månad eller <b>99 kr</b> för 3 månader · inget förnyas</div>' +
+          '<button type="button" class="plus-ja" data-plus="hej">Skaffa Plus</button>' +
           '<button type="button" class="plus-nej" data-plus-dolj="1">Inte nu</button>'
-        : anmald()
+        : '<div class="plus-pris"><b>' + prisNu() + ' kr</b> för 3 månader · ingen prenumeration</div>' + (anmald()
           ? '<div class="plus-tack">✓ Tack! Vi mejlar dig när Plus öppnar.</div>'
           : '<button type="button" class="plus-ja" data-plus="hej">Jag vill ha Plus</button>' +
-            '<button type="button" class="plus-nej" data-plus-dolj="1">Inte intresserad</button>') +
+            '<button type="button" class="plus-nej" data-plus-dolj="1">Inte intresserad</button>')) +
       '</div>';
     loggaVisad('hej');
   }
@@ -176,10 +187,10 @@
       '<ul class="plus-lista">' + FORMANER_NU.map(function (x) {
         return '<li><span aria-hidden="true">' + x[0] + '</span>' + esc(x[1]) + '</li>';
       }).join('') + '</ul>' +
-      '<div class="plus-pris"><b>99 kr</b> för 3 månader. Du betalar en gång – inget förnyas och inget abonnemang.</div>' +
+      '<div class="plus-pris">Du betalar en gång – inget förnyas och inget abonnemang.</div>' +
       '<p class="plus-not">Betala med kort, Klarna m.fl. hos Stripe. Kvitto skickas till din e-post. Ångrar du dig inom 14 dagar får du pengarna tillbaka – mejla <a href="mailto:info@cvmatchen.com" style="color:#f0c040">info@cvmatchen.com</a>.</p>' +
       '<div class="plus-msg" id="plusMsg" role="status"></div>' +
-      '<div class="plus-knappar"><button type="button" class="plus-ja" data-plus-kop="' + esc(funktion) + '">Till betalning – 99 kr</button>' +
+      '<div class="plus-knappar">' + PAKET.map(function (p) { return paketKnapp(p, funktion); }).join('') +
       '<button type="button" class="plus-nej" data-plus-stang="1">Inte nu</button></div></div>';
     o.addEventListener('click', function (e) { if (e.target === o) stang(); });
     document.body.appendChild(o);
@@ -188,16 +199,20 @@
 
   function kop(knapp) {
     var m = document.getElementById('plusMsg');
-    if (knapp) { knapp.disabled = true; knapp.textContent = 'Öppnar betalningen…'; }
+    var paket = (knapp && knapp.getAttribute('data-paket')) || 'kvartal';
+    var etikett = knapp ? knapp.innerHTML : '';
+    [].forEach.call(document.querySelectorAll('[data-plus-kop]'), function (b) { b.disabled = true; });
+    if (knapp) knapp.textContent = 'Öppnar betalningen…';
     tratt('plus_kop_start');
-    fetch('/api/betala', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'skapa', accessToken: window.authAccessToken }) })
+    fetch('/api/betala', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'skapa', paket: paket, accessToken: window.authAccessToken }) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (x) {
         if (x.ok && x.d.url && /^https:\/\/checkout\.stripe\.com\//.test(x.d.url)) { location.href = x.d.url; return; }
         throw new Error(x.d.error || 'fel');
       })
       .catch(function (e) {
-        if (knapp) { knapp.disabled = false; knapp.textContent = 'Till betalning – 99 kr'; }
+        [].forEach.call(document.querySelectorAll('[data-plus-kop]'), function (b) { b.disabled = false; });
+        if (knapp) knapp.innerHTML = etikett;
         if (m) m.textContent = (e && e.message && e.message !== 'fel' && e.message !== 'Failed to fetch') ? e.message : 'Betalningen kunde inte öppnas. Försök igen om en stund.';
       });
   }
@@ -315,10 +330,29 @@
       '.plus-in{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:15px}',
       '.plus-not{font-size:12px!important;color:rgba(255,255,255,.6)!important;margin-top:6px!important}',
       '.plus-msg{font-size:13px;color:#fca5a5;min-height:0;margin:4px 0}',
-      '.plus-knappar{display:grid;gap:4px;margin-top:10px}'
+      '.plus-knappar{display:grid;gap:8px;margin-top:10px}',
+      '.plus-paket{display:flex;align-items:center;justify-content:space-between;text-align:left}.plus-paket small{font-size:10px;font-weight:800;background:#1b1340;color:#f0c040;border-radius:20px;padding:2px 7px;margin-left:4px}'
     ].join('\n');
     document.head.appendChild(s);
   }
+
+  // ── Matchningar: 2 gratis, 100 per 30 dagar med Plus ─────────
+  // Anropas före varje AI-matchning. Svarar true om matchningen får köras.
+  window.plusMatchKontroll = function () {
+    if (!window.authAccessToken || !synlig()) return Promise.resolve(true);
+    return fetch('/api/plus', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'match_kvot', accessToken: window.authAccessToken }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { s: r.status, d: d }; }); })
+      .then(function (x) {
+        if (x.s === 402) { stil(); tratt('plus_match_slut'); oppna('match'); return false; }
+        if (x.s === 429) {
+          stil();
+          visaRuta('<h3>Månadens matchningar är använda</h3><p>' + esc(x.d.error || '') + '</p><div class="plus-knappar"><button type="button" class="plus-nej" data-plus-stang="1">Okej</button></div>');
+          return false;
+        }
+        return true;
+      })
+      .catch(function () { return true; });
+  };
 
   window.plusKort = function (id) { stil(); kort(id); uppdateraKnappar(); };
   window.plusUppdateraKnappar = function () { stil(); uppdateraKnappar(); };

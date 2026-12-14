@@ -4,12 +4,17 @@
 //   bekrafta → { plus, plusTill }  körs när köparen kommer tillbaka (?plus=klar&session_id=…)
 // Webhooken (api/stripe-webhook.js) registrerar samma köp; plus_registrera_kop() är
 // idempotent, så det spelar ingen roll vilken som hinner först.
+// Paket: 49 kr / 1 månad eller 99 kr / 3 månader, inget förnyas.
 // Utan STRIPE_SECRET_KEY svarar skapa 503 och Plus visas som "kommer snart".
 // Bara CVmatchen (privat): PRODUKT=kommun svarar 404.
 import * as Sentry from '@sentry/node';
 Sentry.init({ dsn: process.env.SENTRY_DSN, environment: process.env.VERCEL_ENV || 'development' });
 
-export const PRIS_ORE = 9900;
+// Två paket, båda engångsköp utan förnyelse
+export const PAKET = {
+  manad:   { ore: 4900, manader: 1, namn: 'CVmatchen Plus – 1 månad' },
+  kvartal: { ore: 9900, manader: 3, namn: 'CVmatchen Plus – 3 månader' }
+};
 export const MANADER = 3;
 const BAS = 'https://www.cvmatchen.com';
 
@@ -56,17 +61,18 @@ export async function stripe(sokvag, { metod = 'GET', data = null, env = process
   return d;
 }
 
-export function kassaData({ userId, epost, bas }) {
+export function kassaData({ userId, epost, bas, paket = 'kvartal' }) {
+  const p = PAKET[paket] || PAKET.kvartal;
   return {
     mode: 'payment',
     locale: 'sv',
     client_reference_id: userId,
     customer_email: epost || undefined,
     line_items: { 0: { quantity: 1, price_data: {
-      currency: 'sek', unit_amount: PRIS_ORE,
-      product_data: { name: 'CVmatchen Plus – 3 månader', description: 'Engångsköp. Inget förnyas automatiskt.' }
+      currency: 'sek', unit_amount: p.ore,
+      product_data: { name: p.namn, description: 'Engångsköp. Inget förnyas automatiskt.' }
     } } },
-    metadata: { user_id: userId, produkt: 'plus', manader: MANADER },
+    metadata: { user_id: userId, produkt: 'plus', manader: p.manader, paket: PAKET[paket] ? paket : 'kvartal' },
     payment_intent_data: { metadata: { user_id: userId, produkt: 'plus' } },
     success_url: bas + '/?plus=klar&session_id={CHECKOUT_SESSION_ID}',
     cancel_url: bas + '/?plus=avbrutet'
@@ -84,7 +90,7 @@ export async function registrera(s, { env = process.env, hamta = fetch } = {}) {
   const r = await hamta(env.SUPABASE_URL + '/rest/v1/rpc/plus_registrera_kop', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', apikey: env.SUPABASE_SERVICE_KEY, Authorization: 'Bearer ' + env.SUPABASE_SERVICE_KEY },
-    body: JSON.stringify({ p_session: s.id, p_user: s.client_reference_id, p_belopp: Number(s.amount_total), p_valuta: s.currency, p_manader: Number(s.metadata.manader) || MANADER })
+    body: JSON.stringify({ p_session: s.id, p_user: s.client_reference_id, p_belopp: Number(s.amount_total), p_valuta: s.currency, p_manader: [1, 3].includes(Number(s.metadata.manader)) ? Number(s.metadata.manader) : MANADER })
   });
   const d = await r.json().catch(() => null);
   if (!r.ok) throw new Error('Registrering misslyckades ' + r.status);
@@ -113,7 +119,7 @@ export default async function handler(req, res) {
 
   try {
     if (b.action === 'skapa') {
-      const s = await stripe('checkout/sessions', { metod: 'POST', data: kassaData({ userId: u.id, epost: u.epost, bas: returBas(req.headers.origin) }) });
+      const s = await stripe('checkout/sessions', { metod: 'POST', data: kassaData({ userId: u.id, epost: u.epost, bas: returBas(req.headers.origin), paket: String(b.paket || 'kvartal') }) });
       return res.status(200).json({ url: s.url });
     }
     if (b.action === 'bekrafta') {

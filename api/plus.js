@@ -6,11 +6,13 @@
 // Dagstak för AI-anrop per konto (plus_ai_logg). Inget brev eller CV sparas.
 // Bara CVmatchen (privat): PRODUKT=kommun svarar 404.
 import { claude } from './_ai.js';
-import { kopOppet, PRIS_ORE, MANADER } from './betala.js';
+import { kopOppet, PAKET } from './betala.js';
 import * as Sentry from '@sentry/node';
 Sentry.init({ dsn: process.env.SENTRY_DSN, environment: process.env.VERCEL_ENV || 'development' });
 
 export const DAGSTAK = 20;
+export const GRATIS_MATCHNINGAR = 2;
+export const PLUS_MATCHNINGAR_30D = 100;
 const MODELL = 'claude-sonnet-5';
 
 function originAllowed(origin) {
@@ -120,7 +122,29 @@ export default async function handler(req, res) {
 
     if (b.action === 'status') {
       const anvanda = plus ? await raknaIdag(u.id) : 0;
-      return res.status(200).json({ plus, plusTill: plus ? till : null, kvarIdag: plus ? Math.max(0, DAGSTAK - anvanda) : 0, kopOppet: kopOppet(), pris: PRIS_ORE / 100, manader: MANADER });
+      return res.status(200).json({ plus, plusTill: plus ? till : null, kvarIdag: plus ? Math.max(0, DAGSTAK - anvanda) : 0, kopOppet: kopOppet(), paket: Object.entries(PAKET).map(([id, p]) => ({ id, kr: p.ore / 100, manader: p.manader })) });
+    }
+
+    // Före varje AI-matchning: gratis 2 totalt, Plus 100 per 30 dagar
+    if (b.action === 'match_kvot') {
+      const sedan = plus ? '&skapad_at=gte.' + encodeURIComponent(new Date(Date.now() - 30 * 86400000).toISOString()) : '';
+      const r = await fetch(process.env.SUPABASE_URL + `/rest/v1/plus_ai_logg?user_id=eq.${u.id}&funktion=eq.match${sedan}&select=id`, {
+        method: 'HEAD', headers: { apikey: process.env.SUPABASE_SERVICE_KEY, Authorization: 'Bearer ' + process.env.SUPABASE_SERVICE_KEY, Prefer: 'count=exact' }
+      });
+      const n = Number((r.headers.get('content-range') || '').split('/')[1]) || 0;
+      const tak = plus ? PLUS_MATCHNINGAR_30D : GRATIS_MATCHNINGAR;
+      // Går det inte att köpa Plus än stängs ingen ute
+      if (!plus && !kopOppet()) {
+        await supa('plus_ai_logg', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ user_id: u.id, funktion: 'match' }) });
+        return res.status(200).json({ ok: true, plus, kvar: null });
+      }
+      if (n >= tak) {
+        return plus
+          ? res.status(429).json({ error: `Du har matchat ${tak} jobb de senaste 30 dagarna. Fler matchningar öppnar efter hand.`, plus: true, kvar: 0 })
+          : res.status(402).json({ error: 'Dina gratis matchningar är använda', plus: false, kvar: 0 });
+      }
+      await supa('plus_ai_logg', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ user_id: u.id, funktion: 'match' }) });
+      return res.status(200).json({ ok: true, plus, kvar: tak - n - 1 });
     }
 
     if (b.action === 'brev') {

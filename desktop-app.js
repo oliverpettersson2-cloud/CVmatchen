@@ -3428,6 +3428,9 @@
     } catch(e) { return false; }
   }
 
+  // Dagsgräns för sparade matchningar: 3 utan Plus (kommun: alltid 3). Plus har i stället 100 per 30 dagar (api/plus.js, match_kvot)
+  function matchGransIdag() { return window.plusAktiv === true ? 100 : 3; }
+
   function matchedToday() {
     const idag = new Date().toDateString();
     try {
@@ -3453,7 +3456,7 @@
       '<div style="background:#1e2440;border-radius:20px;padding:32px 28px;max-width:440px;width:100%;border:2px solid rgba(232,93,38,0.4);text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.5);">' +
         '<div style="font-size:48px;margin-bottom:14px;">🔒</div>' +
         '<div style="font-size:20px;font-weight:900;color:#fff;margin-bottom:10px;">Dagsgränsen nådd</div>' +
-        '<div style="font-size:14px;color:rgba(255,255,255,0.65);line-height:1.7;margin-bottom:10px;">Du har redan matchat <strong style="color:#fff;">3 CV idag</strong>. Nya matcher öppnar vid midnatt.</div>' +
+        '<div style="font-size:14px;color:rgba(255,255,255,0.65);line-height:1.7;margin-bottom:10px;">Du har redan matchat <strong style="color:#fff;">' + matchGransIdag() + ' CV idag</strong>. Nya matcher öppnar vid midnatt.</div>' +
         '<div style="font-size:13px;color:rgba(232,93,38,0.85);margin-bottom:24px;font-weight:600;">⏰ ' + matchTimeLeft() + ' kvar</div>' +
         '<button onclick="document.getElementById(\'_matchBlockModal\').remove()" style="width:100%;padding:14px;background:#e85d26;border:none;color:#fff;font-size:15px;font-weight:800;border-radius:12px;cursor:pointer;font-family:inherit;">Stäng</button>' +
       '</div>';
@@ -3471,7 +3474,7 @@
     m.innerHTML =
       '<div style="background:#1e2440;border-radius:20px;padding:32px 28px;max-width:460px;width:100%;border-top:4px solid #e85d26;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.5);">' +
         '<div style="font-size:52px;margin-bottom:14px;">🌙</div>' +
-        '<div style="font-size:21px;font-weight:900;color:#fff;margin-bottom:10px;">Du har matchat 3 CV idag!</div>' +
+        '<div style="font-size:21px;font-weight:900;color:#fff;margin-bottom:10px;">Du har matchat ' + matchGransIdag() + ' CV idag!</div>' +
         '<div style="font-size:14px;color:rgba(255,255,255,0.65);line-height:1.7;margin-bottom:12px;">Bra jobbat — max antal matcher nådd för idag. 💪<br>Nya matcher öppnar vid midnatt.</div>' +
         '<div style="font-size:13px;color:rgba(232,93,38,0.85);margin-bottom:24px;font-weight:600;">⏰ ' + matchTimeLeft() + ' kvar</div>' +
         '<button onclick="document.getElementById(\'_matchLimitModal\').remove()" style="width:100%;padding:14px;background:#e85d26;border:none;color:#fff;font-size:15px;font-weight:800;border-radius:12px;cursor:pointer;font-family:inherit;">Okej, ses imorgon! 👋</button>' +
@@ -3602,10 +3605,12 @@
     if (!loadEl || !bodyEl) return;
 
     // Blockera om dagsgränsen redan nådd (och ej VIP)
-    if (!matchIsVIP() && matchedToday() >= 3) {
+    if (!matchIsVIP() && matchedToday() >= matchGransIdag()) {
       matchShowBlockModal();
       return;
     }
+    // Gratis: 2 matchningar att testa med, sedan Plus (plus.js; finns inte i kommunversionen)
+    if (typeof window.plusMatchKontroll === 'function' && !(await window.plusMatchKontroll())) return;
 
     // Visa inline-loading + stor overlay med timglas (blockerar klick)
     loadEl.style.display = 'block';
@@ -3884,7 +3889,7 @@
 
   window.matchaApplyText = function(hitId, altIdx) {
     // Blockera om dagsgränsen nådd (ej VIP)
-    if (!matchIsVIP() && matchedToday() >= 3) {
+    if (!matchIsVIP() && matchedToday() >= matchGransIdag()) {
       matchShowBlockModal();
       return;
     }
@@ -3934,7 +3939,7 @@
 
     // Om detta var 3:e matchen idag — visa "Sista matchen!"-modal istället
     // för standard "Sparat!"-modalen
-    if (!matchIsVIP() && matchedToday() >= 3) {
+    if (!matchIsVIP() && matchedToday() >= matchGransIdag()) {
       setTimeout(matchShowLimitReachedModal, 600);
       return;
     }
@@ -3971,7 +3976,7 @@
         } else if (left > 0) {
           noteEl.innerHTML = '🎯 Du har <strong style="color:#fff;">' + left + ' matchning' + (left === 1 ? '' : 'ar') + '</strong> kvar idag. Räknaren nollställs vid midnatt.';
         } else {
-          noteEl.innerHTML = '🌙 Du har använt dagens alla 3 matchningar. Räknaren nollställs vid midnatt.';
+          noteEl.innerHTML = '🌙 Du har använt dagens alla ' + matchGransIdag() + ' matchningar. Räknaren nollställs vid midnatt.';
         }
       }
 

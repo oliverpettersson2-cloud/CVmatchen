@@ -97,14 +97,21 @@ i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
     och sakerhet.html lovar EU – stämmer bara om `USE_BEDROCK` är på i Vercel.
 11. **Betalning (Stripe)** — *byggt 2026-12-14, väntar på nycklar:* `api/betala.js`
     (skapa kassa, bekräfta köp), `api/stripe-webhook.js` (signerad, idempotent),
-    `plus_kop` + `plus_registrera_kop()` (`migrations/plus_kop.sql`). 99 kr, 3
-    månader, engångsköp. Betalsätt (kort, Klarna, Swish) väljs i Stripes
+    `plus_kop` + `plus_registrera_kop()` (`migrations/plus_kop.sql`). Två paket,
+    båda engångsköp utan förnyelse: 49 kr / 1 månad eller 99 kr / 3 månader
+    (`PAKET` i betala.js). Betalsätt (kort, Klarna, Swish) väljs i Stripes
     dashboard. Utan `STRIPE_SECRET_KEY` visas Plus som "kommer snart" precis som
     förut. Vercel-variabler: `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`.
     Webhook-URL: `https://www.cvmatchen.com/api/stripe-webhook`, händelser
     `checkout.session.completed` + `checkout.session.async_payment_succeeded`.
     I köpläge listar Plus bara det som finns (brevet). Köp syns i Siffror.
-12. Kvar i fas 1: bevakning av nya jobb (mejl). Sedan fas 2: betalning.
+12. **Matchningar** — *2026-12-14:* gratis = 2 AI-matchningar totalt, Plus = 100
+    per 30 dagar (ingen dagsgräns). `api/plus.js` action `match_kvot` räknar
+    `plus_ai_logg` (funktion `match`); `window.plusMatchKontroll()` (plus.js)
+    körs före varje AI-matchning i båda apparna och visar köprutan vid 402.
+    Spärren gäller bara när köpet är öppet (`STRIPE_SECRET_KEY` finns) – innan
+    dess släpps alla igenom. Felar servern släpps matchningen igenom.
+13. Kvar: bevakning av nya jobb (mejl, Plus). Plus-villkor i villkor/integritet.
 
 ## Arbetsregler
 
