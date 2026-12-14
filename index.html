@@ -2648,14 +2648,14 @@
         <div class="auth-title">Logga in eller kom igång</div>
 
         <!-- Handläggare: Microsoft -->
-        <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255, 255, 255, 0.72);font-weight:700;margin-bottom:12px;">Handläggare</div>
-        <button onclick="authLoginMicrosoft()" style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:14px 18px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:12px;cursor:pointer;font-family:inherit;font-size:15px;font-weight:600;color:#fff;" onmouseover="this.style.background=&#39;rgba(255,255,255,0.12)&#39;" onmouseout="this.style.background=&#39;rgba(255,255,255,0.07)&#39;">
+        <div data-bara="kommun" style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255, 255, 255, 0.72);font-weight:700;margin-bottom:12px;">Handläggare</div>
+        <button data-bara="kommun" onclick="authLoginMicrosoft()" style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:14px 18px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:12px;cursor:pointer;font-family:inherit;font-size:15px;font-weight:600;color:#fff;" onmouseover="this.style.background=&#39;rgba(255,255,255,0.12)&#39;" onmouseout="this.style.background=&#39;rgba(255,255,255,0.07)&#39;">
           <svg width="20" height="20" viewBox="0 0 21 21"><rect x="1" y="1" width="9" height="9" fill="#f25022"></rect><rect x="11" y="1" width="9" height="9" fill="#7fba00"></rect><rect x="1" y="11" width="9" height="9" fill="#00a4ef"></rect><rect x="11" y="11" width="9" height="9" fill="#ffb900"></rect></svg>
           Logga in med Microsoft
         </button>
 
         <!-- Divider -->
-        <div class="auth-divider"><span style="font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:1.5px;">Deltagare</span></div>
+        <div class="auth-divider" data-bara="kommun"><span style="font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:1.5px;">Deltagare</span></div>
 
         <div class="auth-subtitle" style="margin-bottom:16px;">Ange din e-postadress så skickar vi en <strong style="color:#fff;">6-siffrig kod</strong>. Kolla skräpposten om du inte fått den inom en minut.</div>
         <input type="email" id="authEmail" class="auth-input" placeholder="din@epost.se" autocomplete="email" inputmode="email" aria-label="E-postadress" aria-required="true">
