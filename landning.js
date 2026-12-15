@@ -4,12 +4,11 @@
    VIDEO: YouTube-id (11 tecken), en egen fil som börjar med "/", eller ett objekt
    { src: '/videos/x.mp4', staende: true, bild: '/videos/x.jpg' } för stående klipp med startbild.
    Klippet laddas först när besökaren trycker på det (inga kakor innan dess).
-   Förhandsvisning: /?visa=video visar demoklippet utan att det ligger ute för alla. */
+   Ta bort ett klipp från startsidan genom att sätta dess plats till ''. */
 (function () {
   'use strict';
-  var VIDEO = { start: '', om: '' };
   var DEMO = { src: '/videos/sa-funkar-cvmatchen.mp4', staende: true, bild: '/videos/sa-funkar-cvmatchen.jpg' };
-  if (!VIDEO.start && /[?&]visa=video(&|$)/.test(location.search)) VIDEO.start = DEMO;
+  var VIDEO = { start: DEMO, om: '' };
 
   function tratt(h, k) { if (typeof window.tratt === 'function') window.tratt(h, k); }
   function esc(s) {
