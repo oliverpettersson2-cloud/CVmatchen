@@ -1,11 +1,15 @@
 /* landning.js — startsidan för den som inte är inloggad (bara privat)
    Lägger "Så funkar det", video, gratis/Plus, länkar till Jobb, Yrken, Lär dig
    och kartan under inloggningsrutan i båda apparna (#authOverlay / #loginOverlay).
-   VIDEO: YouTube-id (11 tecken) eller en egen fil som börjar med "/".
-   Klippet laddas först när besökaren trycker på det (inga kakor innan dess). */
+   VIDEO: YouTube-id (11 tecken), en egen fil som börjar med "/", eller ett objekt
+   { src: '/videos/x.mp4', staende: true, bild: '/videos/x.jpg' } för stående klipp med startbild.
+   Klippet laddas först när besökaren trycker på det (inga kakor innan dess).
+   Förhandsvisning: /?visa=video visar demoklippet utan att det ligger ute för alla. */
 (function () {
   'use strict';
   var VIDEO = { start: '', om: '' };
+  var DEMO = { src: '/videos/sa-funkar-cvmatchen.mp4', staende: true, bild: '/videos/sa-funkar-cvmatchen.jpg' };
+  if (!VIDEO.start && /[?&]visa=video(&|$)/.test(location.search)) VIDEO.start = DEMO;
 
   function tratt(h, k) { if (typeof window.tratt === 'function') window.tratt(h, k); }
   function esc(s) {
@@ -16,7 +20,11 @@
 
   function video(v, titel) {
     if (!v) return '';
-    return '<div class="lnd-video"><button type="button" class="lnd-spela" data-lnd-video="' + esc(v) + '" aria-label="Spela videon: ' + esc(titel) + '">' +
+    if (typeof v === 'string') v = { src: v };
+    if (!v.src) return '';
+    var bild = v.bild && /^\/[\w\/.-]+$/.test(v.bild)
+      ? ' style="background-image:linear-gradient(rgba(10,12,30,.25),rgba(10,12,30,.6)),url(' + v.bild + ');background-size:cover;background-position:center"' : '';
+    return '<div class="lnd-video' + (v.staende ? ' lnd-staende' : '') + '"><button type="button" class="lnd-spela" data-lnd-video="' + esc(v.src) + '"' + bild + ' aria-label="Spela videon: ' + esc(titel) + '">' +
       '<span class="lnd-play" aria-hidden="true">▶</span><span>' + esc(titel) + '</span></button></div>';
   }
   function spela(knapp) {
@@ -87,6 +95,7 @@
       '.lnd-steg b{display:block;font-size:16px;margin-bottom:3px}.lnd-steg span{font-size:14px;line-height:1.5;color:rgba(255,255,255,.78)}',
       '.lnd-video{margin:18px 0 0;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#0d1226;border:1px solid rgba(255,255,255,.15)}',
       '.lnd-video iframe,.lnd-video video{width:100%;height:100%;border:0;display:block}',
+      '.lnd-video.lnd-staende{aspect-ratio:9/16;max-width:300px;margin-left:auto;margin-right:auto}',
       '.lnd-spela{width:100%;height:100%;background:linear-gradient(135deg,rgba(62,180,137,.25),rgba(240,192,64,.12));border:0;color:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}',
       '.lnd-play{width:64px;height:64px;border-radius:50%;background:#f0c040;color:#1b1340;font-size:26px;display:flex;align-items:center;justify-content:center;padding-left:5px}',
       '.lnd-pris{display:grid;gap:12px}',

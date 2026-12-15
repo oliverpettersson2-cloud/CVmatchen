@@ -8410,7 +8410,11 @@ ${styleTexts}
       if (steg === 'intervju') return mobSwitchTab('ovningar');
     };
     window.cvImportInloggad = function() { return !!window.authUserId; };
-    window.cvImportGaTillCV = function() { if (typeof mobOpenCV === 'function') mobOpenCV(); };
+    // Gå rakt in i det inlagda CV:t. CV-väljaren visade bara tre tomma "Nytt CV", och ett tryck där tömde titel och profiltext.
+    window.cvImportGaTillCV = function() {
+      if (typeof mobEnterCVMode === 'function' && typeof mobSwitchSubTab === 'function') { mobEnterCVMode(); mobSwitchSubTab('info'); }
+      else if (typeof mobOpenCV === 'function') mobOpenCV();
+    };
 
     // Init
     document.addEventListener('DOMContentLoaded', () => {
@@ -13841,10 +13845,9 @@ function toast(msg){var t=document.getElementById('ovnToast');t.textContent=msg;
 
   function matchaClearAd() {
     matchaSelectedAdData = null;
-    document.getElementById('matchaSelectedAd').style.display = 'none';
-    document.getElementById('matchaSearchResults').style.display = 'none';
-    document.getElementById('matchaRole').value = '';
-    document.getElementById('matchaCompany').value = '';
+    // Rutan matchaSelectedAd finns inte längre i sidan – hoppa över det som saknas i stället för att krascha
+    ['matchaSelectedAd', 'matchaSearchResults'].forEach(function(id) { const el = document.getElementById(id); if (el) el.style.display = 'none'; });
+    ['matchaRole', 'matchaCompany'].forEach(function(id) { const el = document.getElementById(id); if (el) el.value = ''; });
     // Fokusera INTE — tangentbordet ska inte öppnas automatiskt
   }
 
@@ -14553,6 +14556,27 @@ function toast(msg){var t=document.getElementById('ovnToast');t.textContent=msg;
     const altBgColors = ['rgba(62,180,137,0.07)','rgba(240,192,64,0.07)','rgba(124,58,237,0.07)'];
 
     let html = '';
+
+    // Så matchar CV:t annonsen: nyckelord som finns, finns delvis eller saknas (samma som på datorn)
+    const kwLista = (parsed.keywords || []).filter(k => k && k.word).slice(0, 8);
+    if (kwLista.length) {
+      const kwStil = {
+        match:   'background:rgba(62,180,137,0.2);color:#5fd3a8;border:1px solid rgba(62,180,137,0.4);',
+        partial: 'background:rgba(240,192,64,0.15);color:#f0c040;border:1px solid rgba(240,192,64,0.4);',
+        missing: 'background:rgba(232,93,38,0.15);color:#ff9166;border:1px solid rgba(232,93,38,0.4);'
+      };
+      const kwIkon = { match: '\u2713 ', partial: '~ ', missing: '\u2715 ' };
+      html += '<div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:14px;margin-bottom:18px;">';
+      html += '<div style="font-size:14px;font-weight:800;color:#fff;margin-bottom:10px;">S\u00e5 matchar ditt CV annonsen</div>';
+      html += '<div style="display:flex;flex-wrap:wrap;gap:6px;">';
+      kwLista.forEach(k => {
+        const st = kwStil[k.status] ? k.status : 'partial';
+        html += '<span style="' + kwStil[st] + 'border-radius:99px;padding:5px 11px;font-size:12px;font-weight:700;">' + kwIkon[st] + cvEsc(String(k.word)) + '</span>';
+      });
+      html += '</div>';
+      html += '<div style="font-size:11px;color:rgba(255, 255, 255, 0.72);margin-top:10px;line-height:1.5;">\u2713 finns i ditt CV \u00b7 ~ finns delvis \u00b7 \u2715 saknas</div>';
+      html += '</div>';
+    }
 
     // Rubrik
     html += '<div style="text-align:center;margin-bottom:20px;">';
@@ -15533,6 +15557,9 @@ function toast(msg){var t=document.getElementById('ovnToast');t.textContent=msg;
   window.addEventListener('load', function () {
 
     function updateDagsBanner() {
+      // Bannern hör till den gamla gränsen (3 per dag) och kraschade dessutom: matchedToday och isVIP
+      // ligger i ett annat skriptblock. Gränsen sköts nu av plus.js (2 gratis, 100 per månad med Plus).
+      if (typeof matchedToday !== 'function' || typeof isVIP !== 'function') return;
       const step3 = document.getElementById('matchaStep3');
       if (!step3 || step3.style.display === 'none') return;
 

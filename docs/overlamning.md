@@ -141,6 +141,16 @@ i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
 18. Kvar: se listan Oliver fick 2026-12-15 (Stripe-nycklar, Resend-nyckel,
     firmauppgifter, test med 10 personer).
 
+19. **Demovideo** — *2026-12-15:* `videos/sa-funkar-cvmatchen.mp4` (stående, 93 s)
+    är en skärminspelning av mobilappen med påhittad person och datorröst. Den
+    ligger **inte** ute för alla: `/?visa=video` förhandsvisar den på startsidan.
+    Sätt `VIDEO.start = DEMO` i `landning.js` när Oliver godkänt. Skripten finns i
+    `scripts/demovideo/` (se `LASMIG.md` där). Samma dag rättades tre fel i
+    mobilens `index.html`: Matcha kraschade när CV:t hade en titel (jobben söktes
+    inte fram), "Gå till mitt CV" efter uppladdning öppnade en tom CV-väljare, och
+    en gammal dagsbanner kastade fel. Mobilen visar nu också nyckelord som
+    matchar/saknas i matchningsresultatet (fanns bara på datorn).
+
 ## Arbetsregler
 
 - **Pusha alltid till `main`** ("alltid produktion"). Arbeta på en lokal gren

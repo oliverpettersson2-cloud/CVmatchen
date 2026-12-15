@@ -1,0 +1,82 @@
+[
+ {
+  "id": "intro",
+  "tal": "Så här funkar CV-matchen.",
+  "text": [
+   "Så funkar CVmatchen"
+  ],
+  "sek": 2.39
+ },
+ {
+  "id": "ladda",
+  "tal": "Har du redan ett CV? Ladda upp det. Det är gratis, och du behöver inget konto.",
+  "text": [
+   "Har du redan ett CV? Ladda upp det.",
+   "Gratis – och du behöver inget konto."
+  ],
+  "sek": 7.23
+ },
+ {
+  "id": "betyg",
+  "tal": "På under en minut får du ett betyg, och ser lediga jobb som passar dig just nu.",
+  "text": [
+   "På under en minut får du ett betyg …",
+   "… och ser lediga jobb som passar dig."
+  ],
+  "sek": 5.32
+ },
+ {
+  "id": "tips",
+  "tal": "Du får också veta vad som är bra, och vad du kan göra bättre.",
+  "text": [
+   "Du ser vad som är bra …",
+   "… och vad du kan göra bättre."
+  ],
+  "sek": 4.68
+ },
+ {
+  "id": "cv",
+  "tal": "Spara, så läggs allt in i ditt nya CV. Välj en mall, och ladda ner det som PDF.",
+  "text": [
+   "Spara – allt läggs in i ditt nya CV.",
+   "Välj en mall och ladda ner som PDF."
+  ],
+  "sek": 7.05
+ },
+ {
+  "id": "sok",
+  "tal": "Sök sedan bland riktiga annonser från Platsbanken, och välj ett jobb.",
+  "text": [
+   "Sök bland riktiga annonser från Platsbanken.",
+   "Välj ett jobb."
+  ],
+  "sek": 5.33
+ },
+ {
+  "id": "match",
+  "tal": "AI jämför ditt CV med annonsen. Du ser vad som matchar och vad som saknas, och får tre förslag på en ny profiltext.",
+  "text": [
+   "AI jämför ditt CV med annonsen.",
+   "Du ser vad som matchar och vad som saknas.",
+   "Och får tre förslag på ny profiltext."
+  ],
+  "sek": 9.21
+ },
+ {
+  "id": "brev",
+  "tal": "Med Plus får du också ett personligt brev till jobbet, i samma stil som ditt CV.",
+  "text": [
+   "Med Plus: ett personligt brev till jobbet.",
+   "I samma stil som ditt CV."
+  ],
+  "sek": 6.58
+ },
+ {
+  "id": "slut",
+  "tal": "Det är gratis att börja. Plus kostar från fyrtionio kronor för en månad, utan prenumeration. Testa på CV-matchen punkt com.",
+  "text": [
+   "Gratis att börja."
+  ],
+  "sek": 11.43
+ }
+]
