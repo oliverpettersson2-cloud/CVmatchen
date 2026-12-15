@@ -8,6 +8,7 @@ export const HANDELSER = new Set([
   'cv_import_start', 'cv_import_klar', 'cv_import_fel', 'cv_import_till_inloggning', 'cv_import_inlagd', 'cv_import_angrad',
   'cv_import_jobb_klick',
   'plus_kop_start', 'plus_kop_klar', 'plus_kop_avbrutet', 'plus_match_slut', 'plus_brev_pdf', 'bevakning_skapad', 'bevakning_borttagen', 'landning_skroll', 'landning_cta', 'landning_lank', 'landning_video',
+  'guide_visad', 'guide_klar', 'guide_hoppad', 'guide_video',
   'kom_igang_steg', 'kom_igang_klick', 'kom_igang_dold', 'kom_igang_klar',
   'installera_visad', 'installera_klick', 'installera_klar', 'installera_nej'
 ]);

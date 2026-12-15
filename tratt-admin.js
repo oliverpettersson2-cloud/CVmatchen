@@ -17,7 +17,11 @@
       ['landning_skroll', 'Skrollade ner på startsidan'],
       ['landning_lank', 'Klickade vidare till Jobb/Yrken/Karta'],
       ['landning_cta', 'Tryckte "Ladda upp" längst ner'],
-      ['landning_video', 'Startade en video']
+      ['landning_video', 'Startade en video'],
+      ['guide_visad', 'Guiden visades'],
+      ['guide_klar', 'Gick igenom hela guiden'],
+      ['guide_hoppad', 'Hoppade över guiden'],
+      ['guide_video', 'Startade filmen i guiden']
     ]],
     ['Ladda upp CV', [
       ['cv_import_start', 'Började ladda upp'],

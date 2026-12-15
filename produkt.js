@@ -19,7 +19,7 @@
   var PRIVAT = ['cvmatchen.com', 'www.cvmatchen.com'];
   var KOMMUN = [];
   var MODULER = {
-    privat: ['landning.js', 'installera.js', 'komigang.js', 'cv-import.js', 'plus.js', 'plus-brev.js', 'bevakning.js', 'lar.js', 'paminnelser.js'],
+    privat: ['guide.js', 'landning.js', 'installera.js', 'komigang.js', 'cv-import.js', 'plus.js', 'plus-brev.js', 'bevakning.js', 'lar.js', 'paminnelser.js'],
     kommun: ['installera.js', 'cv-import.js', 'mitt-program.js', 'mina-erbjudanden.js', 'mina-uppgifter.js', 'paminnelser.js']
   };
 

@@ -151,6 +151,16 @@ i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
     en gammal dagsbanner kastade fel. Mobilen visar nu också nyckelord som
     matchar/saknas i matchningsresultatet (fanns bara på datorn).
 
+20. **Guiden** — *2026-12-15:* `guide.js` (bara privat) är en ruta med fyra korta
+    steg och stillbilder ur demofilmen (`guide/steg1–3.jpg`), plus knapp för att
+    se filmen. Den visas av sig själv första gången man är inloggad och inne i
+    appen (nyckel `cvm_guide_sedd`), går att hoppa över, och väntar till nästa
+    besök om man redan börjat trycka i appen. Öppnas igen med knappen "Så funkar
+    CVmatchen – Visa guiden" på Hej (båda apparna) och med "▶ Se hur det funkar"
+    överst i inloggningsrutan (`landning.js`). Startsidan under rutan göms när
+    man är inloggad (steg 3 och 4 i rutan). Siffror: `guide_visad`, `guide_klar`,
+    `guide_hoppad`, `guide_video`.
+
 ## Arbetsregler
 
 - **Pusha alltid till `main`** ("alltid produktion"). Arbeta på en lokal gren

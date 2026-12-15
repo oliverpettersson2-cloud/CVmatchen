@@ -42,7 +42,7 @@
   }
 
   function innehall(harLar) {
-    return '<a class="lnd-ner" href="#lndSteg">Se hur det funkar <span aria-hidden="true">↓</span></a>' +
+    return '<a class="lnd-ner" href="#lndSteg">Läs mer längre ner <span aria-hidden="true">↓</span></a>' +
       '<section class="lnd" aria-label="Om CVmatchen">' +
 
       '<h2 id="lndSteg">Så funkar det</h2>' +
@@ -93,6 +93,12 @@
       '.lnd-steg li:before{content:counter(s);position:absolute;left:14px;top:14px;width:32px;height:32px;border-radius:50%;background:#3eb489;color:#0d2b20;font-weight:900;display:flex;align-items:center;justify-content:center}',
       '.lnd-steg b{display:block;font-size:16px;margin-bottom:3px}.lnd-steg span{font-size:14px;line-height:1.5;color:rgba(255,255,255,.78)}',
       '.lnd-video{margin:18px 0 0;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#0d1226;border:1px solid rgba(255,255,255,.15)}',
+      '.lnd-omslag{width:100%;display:flex;flex-direction:column;align-items:center}',
+      // Inloggad (steg 3 och 4 i rutan): visa bara rutan, inte startsidan under
+      '.lnd-pa:has(#authStep3.active) .lnd-omslag,.lnd-pa:has(#authStep4.active) .lnd-omslag{display:none}',
+      '.lnd-guide{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:0 0 14px;padding:11px 14px;min-height:46px;background:rgba(240,192,64,.12);border:1.5px solid rgba(240,192,64,.55);border-radius:14px;color:#f0c040;font:inherit;font-size:15px;font-weight:800;cursor:pointer}',
+      '.lnd-guide small{font-size:13px;font-weight:600;color:rgba(255,255,255,.75)}',
+      '.lnd-guide:hover,.lnd-guide:focus-visible{background:rgba(240,192,64,.2)}',
       '.lnd-video iframe,.lnd-video video{width:100%;height:100%;border:0;display:block}',
       '.lnd-video.lnd-staende{aspect-ratio:9/16;max-width:300px;margin-left:auto;margin-right:auto}',
       '.lnd-spela{width:100%;height:100%;background:linear-gradient(135deg,rgba(62,180,137,.25),rgba(240,192,64,.12));border:0;color:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}',
@@ -122,9 +128,19 @@
     stil();
     ov.classList.add('lnd-pa');
     var d = document.createElement('div');
-    d.style.cssText = 'width:100%;display:flex;flex-direction:column;align-items:center';
+    d.className = 'lnd-omslag';
     d.innerHTML = innehall(harLar);
     ov.appendChild(d);
+
+    // Knapp överst i inloggningsrutan: öppnar guiden (guide.js) utan att man behöver scrolla
+    var steg1 = kort.querySelector('#authStep1');
+    if (steg1 && typeof window.guideOppna === 'function') {
+      var g = document.createElement('button');
+      g.type = 'button'; g.className = 'lnd-guide';
+      g.innerHTML = '<span aria-hidden="true">▶</span> Se hur det funkar <small>1 minut</small>';
+      g.onclick = function () { window.guideOppna('start'); };
+      steg1.insertBefore(g, steg1.firstChild);
+    }
 
     var sedd = false;
     ov.addEventListener('scroll', function () {
