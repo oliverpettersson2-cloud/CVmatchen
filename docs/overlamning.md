@@ -141,7 +141,7 @@ i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
 18. Kvar: se listan Oliver fick 2026-12-15 (Stripe-nycklar, Resend-nyckel,
     firmauppgifter, test med 10 personer).
 
-19. **Demovideo** — *2026-12-15:* `videos/sa-funkar-cvmatchen.mp4` (stående, 93 s)
+19. **Demovideo** — *2026-12-15:* `videos/sa-funkar-cvmatchen.mp4` (stående)
     är en skärminspelning av mobilappen med påhittad person och datorröst. Den
     ligger ute på startsidan sedan 2026-12-15 (`VIDEO.start = DEMO` i
     `landning.js`; sätt `start: ''` för att ta bort den). Skripten finns i
@@ -150,6 +150,10 @@ i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
     inte fram), "Gå till mitt CV" efter uppladdning öppnade en tom CV-väljare, och
     en gammal dagsbanner kastade fel. Mobilen visar nu också nyckelord som
     matchar/saknas i matchningsresultatet (fanns bara på datorn).
+    Rösten gjordes om samma kväll (`tal.py`): kortare paus mellan meningarna och
+    rättad betoning i "CV". Oliver tyckte att första versionen lät hackig och att
+    rösten i de äldre Remotion-filmerna var bättre. Vilken röst de filmerna har
+    står inte i repot – fråga Oliver. Filmen är nu 91 s.
 
 20. **Guiden** — *2026-12-15:* `guide.js` (bara privat) är en ruta med fyra korta
     steg och stillbilder ur demofilmen (`guide/steg1–3.jpg`), plus knapp för att

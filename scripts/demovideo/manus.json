@@ -5,7 +5,7 @@
   "text": [
    "Så funkar CVmatchen"
   ],
-  "sek": 2.39
+  "sek": 2.07
  },
  {
   "id": "ladda",
@@ -14,7 +14,7 @@
    "Har du redan ett CV? Ladda upp det.",
    "Gratis – och du behöver inget konto."
   ],
-  "sek": 7.23
+  "sek": 5.05
  },
  {
   "id": "betyg",
@@ -23,7 +23,7 @@
    "På under en minut får du ett betyg …",
    "… och ser lediga jobb som passar dig."
   ],
-  "sek": 5.32
+  "sek": 4.92
  },
  {
   "id": "tips",
@@ -32,7 +32,7 @@
    "Du ser vad som är bra …",
    "… och vad du kan göra bättre."
   ],
-  "sek": 4.68
+  "sek": 3.94
  },
  {
   "id": "cv",
@@ -41,7 +41,7 @@
    "Spara – allt läggs in i ditt nya CV.",
    "Välj en mall och ladda ner som PDF."
   ],
-  "sek": 7.05
+  "sek": 5.77
  },
  {
   "id": "sok",
@@ -50,7 +50,7 @@
    "Sök bland riktiga annonser från Platsbanken.",
    "Välj ett jobb."
   ],
-  "sek": 5.33
+  "sek": 4.85
  },
  {
   "id": "match",
@@ -60,7 +60,7 @@
    "Du ser vad som matchar och vad som saknas.",
    "Och får tre förslag på ny profiltext."
   ],
-  "sek": 9.21
+  "sek": 7.81
  },
  {
   "id": "brev",
@@ -69,7 +69,7 @@
    "Med Plus: ett personligt brev till jobbet.",
    "I samma stil som ditt CV."
   ],
-  "sek": 6.58
+  "sek": 5.75
  },
  {
   "id": "slut",
@@ -77,6 +77,6 @@
   "text": [
    "Gratis att börja."
   ],
-  "sek": 11.43
+  "sek": 8.49
  }
 ]

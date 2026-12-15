@@ -1,0 +1,8 @@
+# Skapas när filmen görs om
+ljud/
+tagning/
+__pycache__/
+cv.html
+brev.html
+*.png
+ut.mp4
