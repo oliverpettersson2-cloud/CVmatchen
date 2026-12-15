@@ -37,6 +37,7 @@
   "rewrites": [
     { "source": "/admin", "destination": "/handlaggare.html" },
     { "source": "/aisyv", "destination": "/aisyv.html" },
+    { "source": "/test", "destination": "/test.html" },
     { "source": "/lar", "destination": "/api/lar" },
     { "source": "/lar/:slug", "destination": "/api/lar?slug=:slug" },
     { "source": "/sitemap.xml", "destination": "/api/lar?sitemap=1" },

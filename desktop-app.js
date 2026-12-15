@@ -3962,7 +3962,12 @@
       const noteEl = document.getElementById('matchaSavedLimitNote');
       if (noteEl) {
         const left = 3 - matchedToday();
-        if (matchIsVIP()) {
+        if (document.documentElement.getAttribute('data-produkt') === 'privat') {
+          // CVmatchen har ingen dagsgräns: 2 matchningar gratis, sedan Plus (api/plus.js, match_kvot)
+          noteEl.textContent = window.plusAktiv === true
+            ? '⭐ Med Plus matchar du upp till 100 jobb per 30 dagar.'
+            : '🎯 2 matchningar ingår gratis. Med Plus matchar du upp till 100 jobb i månaden.';
+        } else if (matchIsVIP()) {
           noteEl.textContent = '👑 VIP — ingen dagsgräns för dig.';
         } else if (left > 0) {
           noteEl.innerHTML = '🎯 Du har <strong style="color:#fff;">' + left + ' matchning' + (left === 1 ? '' : 'ar') + '</strong> kvar idag. Räknaren nollställs vid midnatt.';

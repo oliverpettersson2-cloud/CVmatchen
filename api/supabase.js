@@ -693,12 +693,14 @@ export default async function handler(req, res) {
       const { admin } = await requireAdmin(res, accessToken, action);
       if (!admin) return;
       if (admin.role !== 'superadmin') return res.status(403).json({ error: 'forbidden' });
-      const [sum, topp] = await Promise.all([
+      const [sum, topp, test] = await Promise.all([
         makeRequest(`${SUPABASE_URL}/rest/v1/rpc/tratt_summering`, { method: 'POST', headers: serviceHeaders() }, {}),
-        makeRequest(`${SUPABASE_URL}/rest/v1/rpc/tratt_toppsidor`, { method: 'POST', headers: serviceHeaders() }, {})
+        makeRequest(`${SUPABASE_URL}/rest/v1/rpc/tratt_toppsidor`, { method: 'POST', headers: serviceHeaders() }, {}),
+        // Svar från testare på /test (anonyma, api/testsvar.js)
+        makeRequest(`${SUPABASE_URL}/rest/v1/test_svar?select=skapad_at,enhet,svar&order=skapad_at.desc&limit=200`, { method: 'GET', headers: serviceHeaders() })
       ]);
       if (sum.status >= 400) return res.status(500).json({ error: 'Kunde inte hämta siffrorna' });
-      return res.status(200).json({ steg: Array.isArray(sum.data) ? sum.data : [], toppsidor: Array.isArray(topp.data) ? topp.data : [] });
+      return res.status(200).json({ steg: Array.isArray(sum.data) ? sum.data : [], toppsidor: Array.isArray(topp.data) ? topp.data : [], testsvar: Array.isArray(test.data) ? test.data : [] });
     }
 
     if (action === 'admin_list_diary_stats') {

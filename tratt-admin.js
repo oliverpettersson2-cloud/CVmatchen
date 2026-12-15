@@ -131,7 +131,35 @@
           return '<li><a href="' + esc(url) + '" target="_blank" rel="noopener" style="color:#7fdcb7">' + esc(url) + '</a> – ' + esc(t.antal) + '</li>';
         }).join('') + '</ol>';
     }
+    html += ritaTest(d.testsvar || []);
     el.innerHTML = html;
+  }
+
+  // Svar från testare på /test (anonyma). Snitt överst, sedan varje svar.
+  function ritaTest(svar) {
+    var rub = '<h3 style="margin:22px 0 6px;font-size:15px;color:#f0c040">Svar från testare (' + svar.length + ')</h3>';
+    if (!svar.length) return rub + '<p style="margin:0;color:#9aa6c4">Inga svar än. Testarna svarar på <a href="/test" target="_blank" rel="noopener" style="color:#7fdcb7">cvmatchen.com/test</a>.</p>';
+    var BETYG = [['igang', 'Komma igång'], ['tips', 'Tipsen på CV:t'], ['match', 'Matchningen'], ['brev', 'Brevet']];
+    var TEXT = [['fastnade', 'Krångligt'], ['bast', 'Bäst'], ['saknar', 'Saknar'], ['varfor', 'Om priset']];
+    var ENHET = { iphone: 'iPhone', android: 'Android', dator: 'Dator' };
+    var html = rub + '<ul style="margin:0 0 10px;padding-left:18px;line-height:1.8">';
+    BETYG.forEach(function (b) {
+      var tal = svar.map(function (r) { return Number((r.svar || {})[b[0]]); }).filter(function (n) { return n >= 1 && n <= 5; });
+      if (tal.length) html += '<li>' + esc(b[1]) + ': <b>' + (tal.reduce(function (a, n) { return a + n; }, 0) / tal.length).toFixed(1).replace('.', ',') + ' av 5</b> (' + tal.length + ' svar)</li>';
+    });
+    [['plus', 'Skulle betala 49 kr'], ['tipsa', 'Skulle tipsa en vän']].forEach(function (f) {
+      var n = { ja: 0, kanske: 0, nej: 0 }, tot = 0;
+      svar.forEach(function (r) { var x = (r.svar || {})[f[0]]; if (x in n) { n[x]++; tot++; } });
+      if (tot) html += '<li>' + esc(f[1]) + ': <b>' + n.ja + ' ja</b>, ' + n.kanske + ' kanske, ' + n.nej + ' nej</li>';
+    });
+    html += '</ul>';
+    svar.forEach(function (r) {
+      var x = r.svar || {}, dag = String(r.skapad_at || '').slice(0, 10);
+      var betyg = BETYG.filter(function (b) { return x[b[0]]; }).map(function (b) { return esc(b[1]) + ' ' + esc(x[b[0]]); }).join(' · ');
+      html += '<div style="border-top:1px solid rgba(255,255,255,.08);padding:10px 0"><div style="color:#9aa6c4;font-size:13px">' + esc(dag) + (r.enhet ? ' · ' + esc(ENHET[r.enhet] || r.enhet) : '') + (betyg ? ' · ' + betyg : '') + '</div>' +
+        TEXT.filter(function (t) { return x[t[0]]; }).map(function (t) { return '<div style="margin-top:4px"><b>' + esc(t[1]) + ':</b> ' + esc(x[t[0]]) + '</div>'; }).join('') + '</div>';
+    });
+    return html;
   }
 
   function laggTillKnapp() {

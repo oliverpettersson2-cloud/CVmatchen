@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Testa CVmatchen — CVmatchen</title>
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+      max-width: 640px; margin: 0 auto; padding: 28px 20px 80px;
+      color: #1a1a1a; background: #fff; line-height: 1.6; overflow-wrap: anywhere;
+    }
+    h1 { font-size: 26px; margin: 0 0 6px; }
+    h2 { font-size: 19px; margin: 36px 0 10px; border-bottom: 2px solid #e0e0e0; padding-bottom: 6px; }
+    .ingress { color: #444; margin: 0 0 16px; }
+    a { color: #1558b0; }
+    :focus-visible { outline: 3px solid #1a73e8; outline-offset: 2px; }
+    .box { background: #f4f7fb; border: 1px solid #d4dde8; border-radius: 10px; padding: 14px 18px; margin: 16px 0; }
+    ol.steg { padding: 0; margin: 0; list-style: none; counter-reset: s; }
+    ol.steg li { counter-increment: s; position: relative; padding: 12px 12px 12px 52px; margin-bottom: 10px; border: 1px solid #dfe5ee; border-radius: 10px; }
+    ol.steg li::before { content: counter(s); position: absolute; left: 12px; top: 12px; width: 28px; height: 28px; border-radius: 50%; background: #1f8a5f; color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+    ol.steg strong { display: block; }
+    ol.steg span { color: #444; font-size: 15px; }
+    .start { display: inline-block; background: #1f8a5f; color: #fff; text-decoration: none; font-weight: 700; padding: 13px 20px; border-radius: 10px; margin-top: 6px; }
+    fieldset { border: 0; padding: 0; margin: 0 0 22px; }
+    legend, label.fraga { font-weight: 700; padding: 0; margin-bottom: 8px; display: block; }
+    .hjalp { font-weight: 400; color: #555; font-size: 14px; display: block; }
+    .val { display: flex; flex-wrap: wrap; gap: 8px; }
+    .val label { position: relative; }
+    .val input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+    .val span { display: flex; align-items: center; justify-content: center; min-width: 48px; min-height: 48px; padding: 0 14px; border: 2px solid #c3ccd8; border-radius: 10px; background: #fff; font-weight: 600; }
+    .val input:checked + span { background: #1f8a5f; border-color: #1f8a5f; color: #fff; }
+    .val input:focus-visible + span { outline: 3px solid #1a73e8; outline-offset: 2px; }
+    .skala { display: flex; justify-content: space-between; color: #555; font-size: 13px; max-width: 280px; margin-top: 4px; }
+    textarea { width: 100%; min-height: 96px; padding: 12px; font: inherit; border: 2px solid #c3ccd8; border-radius: 10px; resize: vertical; }
+    button.skicka { width: 100%; background: #1f8a5f; color: #fff; border: 0; font: inherit; font-weight: 700; padding: 15px; border-radius: 10px; cursor: pointer; }
+    button.skicka[disabled] { opacity: .6; cursor: default; }
+    .fel { color: #b3261e; font-weight: 600; margin: 10px 0 0; }
+    .tack { background: #e9f7f0; border: 1px solid #9fd8bd; border-radius: 10px; padding: 20px; }
+    footer { margin-top: 44px; font-size: 13px; color: #666; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Tack för att du testar CVmatchen!</h1>
+    <p class="ingress">Gör de fem stegen här under. Det tar ungefär 20 minuter. Svara sedan på frågorna längst ner.</p>
+
+    <div class="box">
+      <strong>Bra att veta</strong><br>
+      Du får Plus gratis under testet. Det finns inga rätt eller fel. Vi vill veta var det är krångligt, så säg precis vad du tycker.
+    </div>
+
+    <h2>Gör så här</h2>
+    <ol class="steg">
+      <li><strong>Ladda upp ditt CV</strong><span>Har du inget CV? Skapa ett nytt i appen. Läs betyget och tipsen du får.</span></li>
+      <li><strong>Skapa konto och spara ditt CV</strong><span>Välj en mall och ladda ner ditt CV som PDF.</span></li>
+      <li><strong>Matcha ditt CV mot ett jobb</strong><span>Sök ett jobb som du skulle kunna söka på riktigt. Låt AI jämföra ditt CV med annonsen.</span></li>
+      <li><strong>Skriv ett personligt brev</strong><span>Låt appen skriva ett brev till jobbet. Ladda ner det som PDF.</span></li>
+      <li><strong>Titta runt</strong><span>Prova till exempel Lär dig, intervjuträningen eller bevakning av nya jobb.</span></li>
+    </ol>
+    <a class="start" href="/" target="_blank" rel="noopener">Öppna CVmatchen</a>
+
+    <h2>Dina svar</h2>
+    <form id="f" novalidate>
+      <fieldset>
+        <legend>Vad testade du på?</legend>
+        <div class="val">
+          <label><input type="radio" name="enhet" value="iphone"><span>iPhone</span></label>
+          <label><input type="radio" name="enhet" value="android"><span>Android</span></label>
+          <label><input type="radio" name="enhet" value="dator"><span>Dator</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset data-betyg="igang">
+        <legend>Hur lätt var det att komma igång?</legend>
+      </fieldset>
+      <fieldset data-betyg="tips">
+        <legend>Hur bra var tipsen du fick på ditt CV?</legend>
+      </fieldset>
+      <fieldset data-betyg="match">
+        <legend>Hur bra var matchningen mot jobbet? <span class="hjalp">Hoppa över om du inte testade.</span></legend>
+      </fieldset>
+      <fieldset data-betyg="brev">
+        <legend>Hur bra blev det personliga brevet? <span class="hjalp">Hoppa över om du inte testade.</span></legend>
+      </fieldset>
+
+      <div style="margin-bottom:22px">
+        <label class="fraga" for="fastnade">Var fastnade du, eller vad var krångligt?</label>
+        <textarea id="fastnade" name="fastnade" maxlength="1500"></textarea>
+      </div>
+      <div style="margin-bottom:22px">
+        <label class="fraga" for="bast">Vad var bäst?</label>
+        <textarea id="bast" name="bast" maxlength="1500"></textarea>
+      </div>
+      <div style="margin-bottom:22px">
+        <label class="fraga" for="saknar">Vad saknar du?</label>
+        <textarea id="saknar" name="saknar" maxlength="1500"></textarea>
+      </div>
+
+      <fieldset>
+        <legend>Skulle du betala 49 kr för en månad med Plus?</legend>
+        <div class="val">
+          <label><input type="radio" name="plus" value="ja"><span>Ja</span></label>
+          <label><input type="radio" name="plus" value="kanske"><span>Kanske</span></label>
+          <label><input type="radio" name="plus" value="nej"><span>Nej</span></label>
+        </div>
+      </fieldset>
+      <div style="margin-bottom:22px">
+        <label class="fraga" for="varfor">Varför, eller varför inte?</label>
+        <textarea id="varfor" name="varfor" maxlength="1500"></textarea>
+      </div>
+
+      <fieldset>
+        <legend>Skulle du tipsa en vän som söker jobb?</legend>
+        <div class="val">
+          <label><input type="radio" name="tipsa" value="ja"><span>Ja</span></label>
+          <label><input type="radio" name="tipsa" value="kanske"><span>Kanske</span></label>
+          <label><input type="radio" name="tipsa" value="nej"><span>Nej</span></label>
+        </div>
+      </fieldset>
+
+      <p style="color:#555;font-size:14px">Svaren är anonyma. Skriv inte namn, personnummer eller andra personuppgifter.</p>
+      <button class="skicka" type="submit">Skicka svaren</button>
+      <p class="fel" id="fel" role="alert" hidden></p>
+    </form>
+    <div class="tack" id="tack" role="status" tabindex="-1" hidden>
+      <strong>Tack! Dina svar är skickade.</strong><br>
+      De hjälper oss att göra CVmatchen bättre innan vi öppnar för alla.
+    </div>
+  </main>
+  <footer>CVmatchen · <a href="/">www.cvmatchen.com</a></footer>
+
+  <script>
+  (function () {
+    // Betygsfrågorna 1–5 byggs här så att de ser likadana ut
+    document.querySelectorAll('fieldset[data-betyg]').forEach(function (fs) {
+      var k = fs.getAttribute('data-betyg'), h = '<div class="val">';
+      for (var i = 1; i <= 5; i++) h += '<label><input type="radio" name="' + k + '" value="' + i + '" aria-label="' + i + ' av 5"><span>' + i + '</span></label>';
+      fs.insertAdjacentHTML('beforeend', h + '</div><div class="skala"><span>1 = dåligt</span><span>5 = mycket bra</span></div>');
+    });
+    var f = document.getElementById('f'), fel = document.getElementById('fel'), knapp = f.querySelector('.skicka');
+    function vald(n) { var e = f.querySelector('input[name="' + n + '"]:checked'); return e ? e.value : null; }
+    f.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var d = { enhet: vald('enhet'), betyg: {}, plus: vald('plus'), tipsa: vald('tipsa') };
+      ['igang', 'tips', 'match', 'brev'].forEach(function (k) { var v = vald(k); if (v) d.betyg[k] = Number(v); });
+      ['fastnade', 'bast', 'saknar', 'varfor'].forEach(function (k) { d[k] = f.elements[k].value.trim(); });
+      var nagot = Object.keys(d.betyg).length || d.plus || d.tipsa || d.fastnade || d.bast || d.saknar || d.varfor;
+      if (!nagot) { fel.textContent = 'Svara på minst en fråga innan du skickar.'; fel.hidden = false; return; }
+      fel.hidden = true; knapp.disabled = true; knapp.textContent = 'Skickar …';
+      fetch('/api/testsvar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
+        .then(function (r) {
+          if (r.status === 204) { f.hidden = true; var t = document.getElementById('tack'); t.hidden = false; t.focus(); t.scrollIntoView({ block: 'center' }); return; }
+          return r.json().catch(function () { return {}; }).then(function (x) { throw new Error(x.error || 'Svaret kunde inte sparas. Försök igen.'); });
+        })
+        .catch(function (e) { fel.textContent = e && e.message && !/fetch/i.test(e.message) ? e.message : 'Det gick inte att skicka. Kolla din uppkoppling och försök igen.'; fel.hidden = false; knapp.disabled = false; knapp.textContent = 'Skicka svaren'; });
+    });
+  })();
+  </script>
+</body>
+</html>

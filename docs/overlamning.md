@@ -165,6 +165,16 @@ i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
     man är inloggad (steg 3 och 4 i rutan). Siffror: `guide_visad`, `guide_klar`,
     `guide_hoppad`, `guide_video`.
 
+21. **Testsida för testare** — *2026-12-15:* `test.html` (`/test`, noindex, inte i sajtkartan)
+    har fem uppgifter och ett formulär. Svaren sparas anonymt i `test_svar` via
+    `api/testsvar.js` (ingen IP, inget konto; högst 5 svar i timmen per adress) och
+    visas längst ner under Siffror (`admin_tratt` → `testsvar`, `tratt-admin.js`).
+    Tabellen: `migrations/testsvar.sql`. Plus ges per konto (`plus_konton.user_id`),
+    så testarna måste skapa konto innan de kan få Plus.
+    Samma dag: den gamla texten om "max 3 AI-matcher per dag" visas bara i kommun;
+    CVmatchen visar i stället "2 matchningar ingår gratis" (mobilens tipsruta i
+    Matcha och datorns rad under sparade matchningar).
+
 ## Arbetsregler
 
 - **Pusha alltid till `main`** ("alltid produktion"). Arbeta på en lokal gren
