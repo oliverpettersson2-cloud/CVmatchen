@@ -8,7 +8,7 @@
 // text: stycken skiljs med tom rad. "## " = mellanrubrik,
 // "- " = punktlista, **fet**.
 // video (valfritt): YouTube-id, t.ex. 'dQw4w9WgXcQ', eller en egen fil
-// som '/video/cv-tips.mp4'. Visas överst i inlägget.
+// som '/videos/cv-tips.mp4'. Visas överst i inlägget.
 // ============================================================
 
 export const KATEGORIER = {
@@ -60,11 +60,17 @@ Med CVmatchen jämför du ditt CV med annonsen och ser vad som saknas.`
 
 ## Det här kan du ofta stryka
 
-- Personnummer och bild, om annonsen inte ber om det
+- Personnummer, om annonsen inte ber om det
 - Mycket gamla jobb som inte har med tjänsten att göra
 - Långa listor med egenskaper utan exempel
 
-Skriv hellre en mening med ett konkret exempel än fem ord om dig själv.`
+Skriv hellre en mening med ett konkret exempel än fem ord om dig själv.
+
+## Bild eller inte?
+
+En bild gör ditt CV mer personligt. Men du väljer själv. Känns det bättre utan bild, så skicka utan.
+
+Testa gärna båda och se vad som ger flest svar.`
   },
   {
     slug: 'vanliga-intervjufragor',
