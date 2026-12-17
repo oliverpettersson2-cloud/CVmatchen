@@ -175,6 +175,13 @@ i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
     CVmatchen visar i stället "2 matchningar ingår gratis" (mobilens tipsruta i
     Matcha och datorns rad under sparade matchningar).
 
+22. **Startsidan omgjord** — *2026-12-17:* Oliver tyckte att sidan var otydlig. `landning.js`
+    ordnar nu inloggningsrutan (bara CVmatchen): ladda upp CV, länk till guiden, "eller",
+    logga in. På datorn (minst 1024 px) står rubrik, de tre stegen och knappen "Se filmen"
+    bredvid rutan (`.lnd-intro`), och under kommer pris och länkar. Filmen öppnas där i
+    guiden (`guideOppna('start', true)`). På mobilen ligger stegen och filmen kvar under
+    rutan. Filmens startbild är nu filmens titelbild.
+
 ## Arbetsregler
 
 - **Pusha alltid till `main`** ("alltid produktion"). Arbeta på en lokal gren

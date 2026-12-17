@@ -130,7 +130,8 @@
     }
   }
 
-  function oppna(fran) {
+  // film = true: starta filmen direkt (knappen "Se filmen" på datorns startsida)
+  function oppna(fran, film) {
     if (ov) return;
     kalla = fran || 'knapp'; nu = 0; fore = document.activeElement;
     stil();
@@ -166,6 +167,7 @@
     document.addEventListener('keydown', tangent, true);
     rita();
     tratt('guide_visad', kalla);
+    if (film === true) { var k = ov.querySelector('[data-gd="film"]'); if (k) k.click(); }
   }
   window.guideOppna = oppna;
 
