@@ -48,6 +48,8 @@ const STIL = `<style>
   .fr-video.fr-staende{aspect-ratio:9/16;max-width:340px;margin-left:auto;margin-right:auto}
   .fr-video button{width:100%;height:100%;border:0;background:linear-gradient(135deg,#1a1a2e,#0f3460) center/cover;color:#fff;font:inherit;font-size:17px;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
   .fr-video.fr-staende.fr-bild button{justify-content:flex-end;padding-bottom:36px}
+  .fr-video.fr-bild:not(.fr-staende) button{display:grid;grid-auto-flow:column;place-content:end;align-items:center;gap:10px;padding:0 14px 12px;font-size:15px}
+  .fr-video.fr-bild:not(.fr-staende) button span{width:44px;height:44px;font-size:18px}
   .fr-video button span{width:64px;height:64px;border-radius:50%;background:#f0c040;color:#1b1340;font-size:26px;display:flex;align-items:center;justify-content:center;padding-left:4px}
   .fr-video iframe,.fr-video video{width:100%;height:100%;border:0;display:block;background:#000}
   .fr-ljud{margin:0 0 18px;font-size:15px;color:#c9d1e6}.fr-ljud audio{display:block;width:100%;margin-top:6px}

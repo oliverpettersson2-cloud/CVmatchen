@@ -103,11 +103,12 @@ AI är ett verktyg. Det är du som söker jobbet, och det är din röst som ska 
     ingress: 'Var finns annonserna, och i vilka yrken? Vi har räknat i Platsbanken.',
     datum: '2026-12-19',
     publicerad: false,
-    video: '',
+    // Testvideo med datorröst, liggande, för att jämföra med den stående i avsnitt 1. Byts mot den riktiga videon.
+    video: '/videos/framtid/test-avsnitt-3.mp4',
     staende: false,
-    bild: '',
+    bild: '/videos/framtid/test-avsnitt-3.jpg',
     ljud: '',
-    minuter: 2,
+    minuter: 1.5,
     text: `Hur ser det ut med jobb i Skåne just nu? Vi har räknat annonserna i Platsbanken den 19 december 2026.
 
 ## Så många annonser finns det

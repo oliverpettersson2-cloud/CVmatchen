@@ -187,8 +187,9 @@ i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
     `api/_framtid/avsnitt.js` (video = YouTube-id eller egen fil, `staende`, `bild`,
     valfritt `ljud`, texten är både manus och "Avsnittet i text"). Namnet byts på ett
     ställe (`NAMN`). Tre utkast finns, **inget publicerat**: se dem på `/framtid?utkast=1`.
-    Oliver gör videorna själv ("highend"); `videos/framtid/test-avsnitt-1.mp4` är bara en
-    testvideo med datorröst som ska bytas ut. Rutan på startsidan, länken i menyn och
+    Oliver gör videorna själv ("highend"); `videos/framtid/test-avsnitt-1.mp4` (stående) och
+    `test-avsnitt-3.mp4` (liggande) är bara testvideor med datorröst, så att han kan välja
+    format. De ska bytas ut. Rutan på startsidan, länken i menyn och
     sajtkartan kommer av sig själva när ett avsnitt får `publicerad: true`. Räknare:
     `sida_framtid`, `framtid_spela`. Siffrorna i avsnitt 3 är från Platsbanken 2026-12-19
     och i avsnitt 1 från WEF Future of Jobs 2025 – Oliver ska läsa igenom före publicering.
