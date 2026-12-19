@@ -68,13 +68,15 @@
         '<div class="lnd-kort"><h3>Gratis</h3><div class="lnd-kr">0 kr</div><ul>' +
           '<li>Skapa CV med AI och ladda ner som PDF</li><li>Tips på ditt CV när du laddar upp det</li>' +
           '<li>Matcha mot 2 jobb</li><li>Intervjuträning</li><li>Hitta utbildningar</li></ul></div>' +
-        '<div class="lnd-kort lnd-plus"><h3>✨ Plus</h3><div class="lnd-kr">49 kr <small>för 1 månad</small><br>99 kr <small>för 3 månader</small></div><ul>' +
+        '<div class="lnd-kort lnd-plus"><h3>✨ Plus</h3><div class="lnd-priser">' +
+          '<div><b>49 kr</b><span>1 månad</span></div>' +
+          '<div><b>99 kr</b><span>3 månader</span><small>33 kr per månad</small></div></div><ul>' +
           '<li>Matcha mot upp till 100 jobb i månaden</li><li>Personligt brev till varje annons, som PDF i samma stil som ditt CV</li>' +
           '<li>Mejl när nya jobb dyker upp</li></ul><p>Du betalar en gång. Inget abonnemang, inget förnyas.</p></div>' +
       '</div>' +
 
       '<h2>Titta runt utan konto</h2>' +
-      '<div class="lnd-lankar">' +
+      '<div class="lnd-lankar lnd-l' + (harLar ? 4 : 3) + '">' +
         '<a href="/jobb" data-lnd="jobb"><b>Lediga jobb i Skåne</b><span>Ort för ort, uppdateras varje dag</span></a>' +
         '<a href="/yrken" data-lnd="yrken"><b>Yrken och lön</b><span>Vad tjänar man, och hur många jobb finns?</span></a>' +
         '<a href="/arbetsmarknadskarta.html" data-lnd="karta"><b>Arbetsmarknaden i Skåne</b><span>Karta över alla kommuner</span></a>' +
@@ -124,6 +126,9 @@
       '.lnd-kort{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px}',
       '.lnd-plus{border-color:rgba(240,192,64,.55);background:linear-gradient(135deg,rgba(240,192,64,.14),rgba(167,139,250,.06))}',
       '.lnd-kort h3{font-size:17px;margin:0 0 4px}.lnd-kr{font-size:20px;font-weight:900;color:#f0c040;line-height:1.35;margin-bottom:8px}.lnd-kr small{font-size:13px;font-weight:600;color:rgba(255,255,255,.75)}',
+      '.lnd-priser{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 12px}',
+      '.lnd-priser div{background:rgba(10,12,30,.35);border:1px solid rgba(240,192,64,.4);border-radius:12px;padding:10px 8px;text-align:center}',
+      '.lnd-priser b{display:block;font-size:24px;font-weight:900;color:#f0c040;line-height:1.2}.lnd-priser span{display:block;font-size:14px;font-weight:700}.lnd-priser small{display:block;font-size:12px;color:rgba(255,255,255,.75);margin-top:2px}',
       '.lnd-kort ul{margin:0;padding-left:20px;display:grid;gap:5px;font-size:14px;line-height:1.45}.lnd-kort p{font-size:13px;color:rgba(255,255,255,.75);margin:10px 0 0}',
       '.lnd-lankar{display:grid;gap:10px}',
       '.lnd-lankar a{display:block;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px 16px;color:#fff;text-decoration:none}',
@@ -145,7 +150,8 @@
       '.lnd-film{display:inline-flex;align-items:center;gap:10px;margin:26px 0 0 50px;padding:12px 20px;min-height:48px;background:rgba(240,192,64,.12);border:1.5px solid rgba(240,192,64,.55);border-radius:14px;color:#f0c040;font:inherit;font-size:15px;font-weight:800;cursor:pointer}',
       '.lnd-film small{font-size:13px;font-weight:600;color:rgba(255,255,255,.75)}.lnd-film:hover,.lnd-film:focus-visible{background:rgba(240,192,64,.2)}',
       '.lnd-pa .lnd-guide,.lnd-mob{display:none}',
-      '.lnd{max-width:1016px}.lnd h2:first-of-type{margin-top:12px}.lnd-pris,.lnd-lankar{grid-template-columns:repeat(2,1fr)}.lnd-cta{max-width:420px}',
+      '.lnd{max-width:1016px}.lnd h2:first-of-type{margin-top:12px}.lnd-pris{grid-template-columns:repeat(2,1fr)}.lnd-l3{grid-template-columns:repeat(3,1fr)}.lnd-l4{grid-template-columns:repeat(4,1fr)}.lnd-cta{max-width:420px}',
+      '.lnd-priser{max-width:420px}',
       '}'
     ].join('\n');
     document.head.appendChild(s);
