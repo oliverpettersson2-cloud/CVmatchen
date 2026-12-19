@@ -55,7 +55,7 @@
       (VIDEO.start ? '<button type="button" class="lnd-film" data-lnd-film="1"><span aria-hidden="true">▶</span> Se filmen <small>1,5 minut</small></button>' : '');
   }
 
-  function innehall(harLar) {
+  function innehall(harLar, framtid) {
     return '<a class="lnd-ner" href="#lndMer">Läs mer längre ner <span aria-hidden="true">↓</span></a>' +
       '<section class="lnd" id="lndMer" aria-label="Om CVmatchen">' +
 
@@ -76,10 +76,11 @@
       '</div>' +
 
       '<h2>Titta runt utan konto</h2>' +
-      '<div class="lnd-lankar lnd-l' + (harLar ? 4 : 3) + '">' +
+      '<div class="lnd-lankar lnd-l' + (3 + (harLar ? 1 : 0) + (framtid ? 1 : 0)) + '">' +
         '<a href="/jobb" data-lnd="jobb"><b>Lediga jobb i Skåne</b><span>Ort för ort, uppdateras varje dag</span></a>' +
         '<a href="/yrken" data-lnd="yrken"><b>Yrken och lön</b><span>Vad tjänar man, och hur många jobb finns?</span></a>' +
         '<a href="/arbetsmarknadskarta.html" data-lnd="karta"><b>Arbetsmarknaden i Skåne</b><span>Karta över alla kommuner</span></a>' +
+        (framtid ? '<a href="/framtid" data-lnd="framtid"><b>' + esc(framtid) + '</b><span>Korta avsnitt om AI och arbetsmarknaden</span></a>' : '') +
         (harLar ? '<a href="/lar" data-lnd="lar"><b>Lär dig</b><span>Korta tips om CV, ansökan och intervju</span></a>' : '') +
       '</div>' +
       video(VIDEO.om, 'Vem står bakom CVmatchen?') +
@@ -150,14 +151,14 @@
       '.lnd-film{display:inline-flex;align-items:center;gap:10px;margin:26px 0 0 50px;padding:12px 20px;min-height:48px;background:rgba(240,192,64,.12);border:1.5px solid rgba(240,192,64,.55);border-radius:14px;color:#f0c040;font:inherit;font-size:15px;font-weight:800;cursor:pointer}',
       '.lnd-film small{font-size:13px;font-weight:600;color:rgba(255,255,255,.75)}.lnd-film:hover,.lnd-film:focus-visible{background:rgba(240,192,64,.2)}',
       '.lnd-pa .lnd-guide,.lnd-mob{display:none}',
-      '.lnd{max-width:1016px}.lnd h2:first-of-type{margin-top:12px}.lnd-pris{grid-template-columns:repeat(2,1fr)}.lnd-l3{grid-template-columns:repeat(3,1fr)}.lnd-l4{grid-template-columns:repeat(4,1fr)}.lnd-cta{max-width:420px}',
+      '.lnd{max-width:1016px}.lnd h2:first-of-type{margin-top:12px}.lnd-pris{grid-template-columns:repeat(2,1fr)}.lnd-l3{grid-template-columns:repeat(3,1fr)}.lnd-l4{grid-template-columns:repeat(4,1fr)}.lnd-l5{grid-template-columns:repeat(5,1fr)}.lnd-cta{max-width:420px}',
       '.lnd-priser{max-width:420px}',
       '}'
     ].join('\n');
     document.head.appendChild(s);
   }
 
-  function bygg(harLar) {
+  function bygg(harLar, framtid) {
     var ov = document.getElementById('authOverlay') || document.getElementById('loginOverlay');
     if (!ov || ov.querySelector('.lnd')) return;
     var kort = ov.querySelector('.auth-card');
@@ -166,7 +167,7 @@
     ov.classList.add('lnd-pa');
     var d = document.createElement('div');
     d.className = 'lnd-omslag';
-    d.innerHTML = innehall(harLar);
+    d.innerHTML = innehall(harLar, framtid);
     ov.appendChild(d);
     var i = document.createElement('div');
     i.className = 'lnd-intro';
@@ -212,8 +213,8 @@
 
   function start() {
     fetch('/api/lar?format=json').then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) { bygg(!!(d && d.inlagg && d.inlagg.length)); })
-      .catch(function () { bygg(false); });
+      .then(function (d) { bygg(!!(d && d.inlagg && d.inlagg.length), d && d.framtid && d.framtid.antal ? String(d.framtid.namn || 'Framtidsfokus') : ''); })
+      .catch(function () { bygg(false, ''); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

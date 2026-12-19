@@ -2,12 +2,13 @@
 //   /lar              → alla publicerade inlägg (rewrite i vercel.json)
 //   /lar/<slug>       → ett inlägg; ?utkast=1 visar opublicerade (noindex)
 //   /sitemap.xml      → sajtkarta
-//   /api/lar?format=json → listan + Veckans tips, för kortet på Hej
+//   /api/lar?format=json → listan + Veckans tips, för kortet på Hej (och antal avsnitt i Framtidsfokus)
 // Sajtkartan tar också med yrkessidorna (api/yrken.js).
 // Bara CVmatchen (privat). Pathfinder (PRODUKT=kommun) svarar 404.
 import { INLAGG, KATEGORIER } from './_lar/inlagg.js';
 import { YRKEN } from './_yrken/data.js';
 import { ORTER } from './_orter/data.js';
+import { AVSNITT, NAMN as FRAMTID_NAMN } from './_framtid/avsnitt.js';
 
 export const BAS = 'https://www.cvmatchen.com';
 
@@ -26,6 +27,9 @@ export function renderaText(text) {
     return `<p>${inline(rader.join(' '))}</p>`;
   }).join('\n');
 }
+
+// Publicerade avsnitt i Framtidsfokus (api/framtid.js). Länken i menyn syns först när det finns något att se.
+const framtidAvsnitt = () => AVSNITT.filter(a => a.publicerad);
 
 export function publicerade() {
   return INLAGG.filter(i => i.publicerad).sort((a, b) => String(b.datum).localeCompare(String(a.datum)));
@@ -91,7 +95,7 @@ ${extraHead}
 </style>
 </head>
 <body>
-<header class="topp"><a class="logga" href="/"><b>CV</b>matchen</a><nav><a href="/jobb">Jobb i Skåne</a> <a href="/yrken">Yrken &amp; lön</a> <a href="/arbetsmarknadskarta.html">Karta</a> <a href="/lar">Lär dig</a></nav></header>
+<header class="topp"><a class="logga" href="/"><b>CV</b>matchen</a><nav><a href="/jobb">Jobb i Skåne</a> <a href="/yrken">Yrken &amp; lön</a> <a href="/arbetsmarknadskarta.html">Karta</a> <a href="/lar">Lär dig</a>${framtidAvsnitt().length ? ` <a href="/framtid">${esc(FRAMTID_NAMN)}</a>` : ''}</nav></header>
 ${innehall}
 <footer>CVmatchen hjälper dig att skriva ett CV och matcha det mot jobb i Platsbanken. Gratis att börja.${extraFot}</footer>
 </body>
@@ -179,6 +183,8 @@ function listSida() {
 function sajtkarta() {
   const urls = [{ loc: BAS + '/' }, { loc: BAS + '/lar' }, { loc: BAS + '/yrken' }, { loc: BAS + '/jobb' }, { loc: BAS + '/arbetsmarknadskarta.html' }]
     .concat(publicerade().map(i => ({ loc: `${BAS}/lar/${i.slug}`, lastmod: i.datum })))
+    .concat(framtidAvsnitt().length ? [{ loc: BAS + '/framtid' }] : [])
+    .concat(framtidAvsnitt().map(a => ({ loc: `${BAS}/framtid/${a.slug}`, lastmod: a.datum })))
     .concat(YRKEN.map(y => ({ loc: `${BAS}/yrken/${y.slug}` })))
     .concat(ORTER.map(o => ({ loc: `${BAS}/jobb/${o.slug}` })));
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${esc(u.loc)}</loc>${u.lastmod ? `<lastmod>${esc(u.lastmod)}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`;
@@ -197,7 +203,7 @@ export default function handler(req, res) {
   if (q.format === 'json') {
     const t = veckansTips();
     res.setHeader('Cache-Control', 'public, s-maxage=600, stale-while-revalidate=86400');
-    return res.status(200).json({ inlagg: publicerade().map(kort), veckansTips: t ? kort(t) : null });
+    return res.status(200).json({ inlagg: publicerade().map(kort), veckansTips: t ? kort(t) : null, framtid: { namn: FRAMTID_NAMN, antal: framtidAvsnitt().length } });
   }
 
   res.setHeader('Content-Type', 'text/html; charset=utf-8');

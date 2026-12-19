@@ -41,6 +41,8 @@
     { "source": "/lar", "destination": "/api/lar" },
     { "source": "/lar/:slug", "destination": "/api/lar?slug=:slug" },
     { "source": "/sitemap.xml", "destination": "/api/lar?sitemap=1" },
+    { "source": "/framtid", "destination": "/api/framtid" },
+    { "source": "/framtid/:slug", "destination": "/api/framtid?slug=:slug" },
     { "source": "/yrken", "destination": "/api/yrken" },
     { "source": "/yrken/:slug", "destination": "/api/yrken?slug=:slug" },
     { "source": "/jobb", "destination": "/api/orter" },

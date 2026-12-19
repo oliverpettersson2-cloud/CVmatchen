@@ -13,6 +13,8 @@
       ['sida_ort', 'Besök på ortssidor (Jobb i Skåne)'],
       ['sida_yrke', 'Besök på yrkessidor'],
       ['sida_lar', 'Läsningar i Lär dig'],
+      ['sida_framtid', 'Besök i Framtidsfokus'],
+      ['framtid_spela', 'Startade ett avsnitt i Framtidsfokus'],
       ['besok', 'Besök på startsidan (ej inloggad)'],
       ['landning_skroll', 'Skrollade ner på startsidan'],
       ['landning_lank', 'Klickade vidare till Jobb/Yrken/Karta'],
@@ -127,7 +129,7 @@
     if (topp.length) {
       html += '<h3 style="margin:18px 0 6px;font-size:15px;color:#f0c040">Mest besökta sidor, 30 dagar</h3><ol style="margin:0;padding-left:20px;line-height:1.8">' +
         topp.map(function (t) {
-          var url = (t.handelse === 'sida_yrke' ? '/yrken/' : t.handelse === 'sida_ort' ? (t.kalla === 'skane' ? '/jobb' : '/jobb/') : '/lar/') + (t.kalla === 'skane' ? '' : t.kalla);
+          var url = (t.handelse === 'sida_yrke' ? '/yrken/' : t.handelse === 'sida_ort' ? (t.kalla === 'skane' ? '/jobb' : '/jobb/') : t.handelse === 'sida_framtid' ? (t.kalla === 'alla' ? '/framtid' : '/framtid/') : '/lar/') + (t.kalla === 'skane' || t.kalla === 'alla' ? '' : t.kalla);
           return '<li><a href="' + esc(url) + '" target="_blank" rel="noopener" style="color:#7fdcb7">' + esc(url) + '</a> – ' + esc(t.antal) + '</li>';
         }).join('') + '</ol>';
     }

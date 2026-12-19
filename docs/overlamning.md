@@ -182,6 +182,17 @@ i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
     guiden (`guideOppna('start', true)`). På mobilen ligger stegen och filmen kvar under
     rutan. Filmens startbild är nu filmens titelbild.
 
+23. **Framtidsfokus** — *2026-12-19:* Olivers idé: korta, poddlika avsnitt om AI och
+    arbetsmarknaden. `/framtid` och `/framtid/<slug>` (`api/framtid.js`), avsnitten i
+    `api/_framtid/avsnitt.js` (video = YouTube-id eller egen fil, `staende`, `bild`,
+    valfritt `ljud`, texten är både manus och "Avsnittet i text"). Namnet byts på ett
+    ställe (`NAMN`). Tre utkast finns, **inget publicerat**: se dem på `/framtid?utkast=1`.
+    Oliver gör videorna själv ("highend"); `videos/framtid/test-avsnitt-1.mp4` är bara en
+    testvideo med datorröst som ska bytas ut. Rutan på startsidan, länken i menyn och
+    sajtkartan kommer av sig själva när ett avsnitt får `publicerad: true`. Räknare:
+    `sida_framtid`, `framtid_spela`. Siffrorna i avsnitt 3 är från Platsbanken 2026-12-19
+    och i avsnitt 1 från WEF Future of Jobs 2025 – Oliver ska läsa igenom före publicering.
+
 ## Arbetsregler
 
 - **Pusha alltid till `main`** ("alltid produktion"). Arbeta på en lokal gren
@@ -212,6 +223,7 @@ i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
 | Personalvy | `handlaggare.html` (+ `narvaro-admin.js`, `praktik-admin.js`) |
 | Påminnelser | `paminnelser.js` (kortet), `window.pamDagbok` i `index.html` och `desktop-app.js` |
 | Lär dig | `api/lar.js` (sidor, sajtkarta), `api/_lar/inlagg.js` (inläggen), `lar.js` (kortet på Hej) |
+| Framtidsfokus | `api/framtid.js` (sidorna), `api/_framtid/avsnitt.js` (avsnitten), `videos/framtid/` (filer) |
 | Ladda upp CV | `cv-import.js` (flödet, betyg, checklista), `api/cv-import.js` (AI-läsningen); appen ger `window.cvImportApply` m.fl. |
 | Installera appen | `installera.js` (kortet, iPhone-guiden), `sw.js` (offlinesidan), `offline.html`, `manifest.json` |
 | Kom igång | `komigang.js` (kortet), `window.komIgangLage`/`komIgangGa` i `index.html` och `desktop-app.js` |

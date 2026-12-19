@@ -4,7 +4,7 @@
 // Siffrorna läses av superadmin via admin_tratt i api/supabase.js.
 export const HANDELSER = new Set([
   'besok', 'app_oppnad', 'inloggning',
-  'sida_yrke', 'sida_lar', 'sida_ort',
+  'sida_yrke', 'sida_lar', 'sida_ort', 'sida_framtid', 'framtid_spela',
   'cv_import_start', 'cv_import_klar', 'cv_import_fel', 'cv_import_till_inloggning', 'cv_import_inlagd', 'cv_import_angrad',
   'cv_import_jobb_klick',
   'plus_kop_start', 'plus_kop_klar', 'plus_kop_avbrutet', 'plus_match_slut', 'plus_brev_pdf', 'bevakning_skapad', 'bevakning_borttagen', 'landning_skroll', 'landning_cta', 'landning_lank', 'landning_video',
