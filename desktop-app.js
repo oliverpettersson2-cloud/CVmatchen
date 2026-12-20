@@ -790,6 +790,10 @@
       if (wel) wel.textContent = 'Du är inloggad som ' + email;
       const s3 = document.getElementById('authStep3');
       if (s3) s3.classList.add('active');
+      // Befintligt konto utan godkännande i den här webbläsaren: fråga direkt, som i mobilappen
+      if (typeof window.hasAiConsent === 'function' && !window.hasAiConsent() && typeof window.showAiConsentBackfillModal === 'function') {
+        setTimeout(window.showAiConsentBackfillModal, 400);
+      }
     }
   }
 
@@ -911,6 +915,58 @@
         body: JSON.stringify({ action: 'save_ai_consent', userId: a.userId, accessToken: a.accessToken,
           aiConsent: true, aiConsentVersion: version, inviteToken: inviteToken, email: a.email || authCurrentEmail || null })
       }).then(function() { try { localStorage.removeItem('cvm_invite_token'); } catch(_) {} }).catch(function() {});
+    };
+  }
+
+  if (typeof window.hasAiConsent !== 'function') {
+    window.hasAiConsent = function() {
+      try {
+        const v = JSON.parse(localStorage.getItem('pf_ai_consent') || 'null');
+        return !!(v && v.at && !v.withdrawnAt);
+      } catch(e) { return false; }
+    };
+  }
+
+  // Ruta för den som är inloggad men saknar godkännande i den här webbläsaren
+  // (konto skapat på en annan enhet, eller rensad lagring). Samma text och
+  // id som i mobilappen (index.html), så att intervju.js hittar den.
+  if (typeof window.showAiConsentBackfillModal !== 'function') {
+    window.showAiConsentBackfillModal = function() {
+      if (document.getElementById('aiConsentBackfillModal')) return;
+      const wrap = document.createElement('div');
+      wrap.id = 'aiConsentBackfillModal';
+      wrap.setAttribute('role', 'dialog');
+      wrap.setAttribute('aria-modal', 'true');
+      wrap.setAttribute('aria-labelledby', 'aiConsentTitle');
+      wrap.style.cssText = 'position:fixed;inset:0;background:rgba(8,12,24,0.86);z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;';
+      wrap.innerHTML = '<div style="background:#1a2238;border:1px solid rgba(255,255,255,0.12);border-radius:14px;max-width:480px;width:100%;padding:28px;color:#fff;box-shadow:0 12px 48px rgba(0,0,0,0.5);font-family:inherit;">'
+        + '<div style="font-size:36px;margin-bottom:8px;" aria-hidden="true">🛡️</div>'
+        + '<h2 id="aiConsentTitle" style="margin:0 0 10px;font-size:20px;">Godkänn AI-analys</h2>'
+        + '<p style="margin:0 0 16px;font-size:14px;line-height:1.6;color:rgba(255,255,255,0.88);">'
+        + 'För att fortsätta använda CVmatchen behöver du godkänna att ditt CV och dina svar '
+        + 'analyseras av AI (Claude via AWS Bedrock EU). Behandlingen sker inom EU/EES. '
+        + 'Du kan när som helst återkalla samtycket genom att logga ut och radera kontot. '
+        + 'Se <a href="/sakerhet.html" target="_blank" rel="noopener" style="color:#f0c040;font-weight:600;">integritetspolicyn</a>.</p>'
+        + '<label style="display:flex;align-items:flex-start;gap:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);border-radius:10px;padding:12px;margin-bottom:8px;cursor:pointer;font-size:14px;line-height:1.5;">'
+        + '<input type="checkbox" id="aiConsentBackfillCheck" style="margin-top:2px;width:18px;height:18px;cursor:pointer;accent-color:#f0c040;flex-shrink:0;">'
+        + '<span>Jag godkänner AI-analys enligt ovan.</span></label>'
+        + '<p id="aiConsentBackfillErr" role="alert" style="margin:0 0 12px;min-height:20px;font-size:13px;color:#ffb4a8;"></p>'
+        + '<div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;">'
+        + '<button type="button" id="aiConsentBackfillCancel" style="background:transparent;border:1px solid rgba(255,255,255,0.3);color:rgba(255,255,255,0.85);padding:10px 16px;border-radius:8px;cursor:pointer;font:inherit;font-size:14px;">Inte nu</button>'
+        + '<button type="button" id="aiConsentBackfillConfirm" style="background:#f0c040;border:0;color:#1a1a1a;padding:10px 18px;border-radius:8px;cursor:pointer;font:inherit;font-size:14px;font-weight:700;">Godkänn och fortsätt</button>'
+        + '</div></div>';
+      document.body.appendChild(wrap);
+      const ruta = document.getElementById('aiConsentBackfillCheck');
+      const fel = document.getElementById('aiConsentBackfillErr');
+      ruta.addEventListener('change', function() { fel.textContent = ''; });
+      document.getElementById('aiConsentBackfillConfirm').addEventListener('click', function() {
+        if (!ruta.checked) { fel.textContent = 'Kryssa i rutan först.'; ruta.focus(); return; }
+        window.saveAiConsent();
+        wrap.remove();
+      });
+      document.getElementById('aiConsentBackfillCancel').addEventListener('click', function() { wrap.remove(); });
+      wrap.addEventListener('keydown', function(e) { if (e.key === 'Escape') wrap.remove(); });
+      setTimeout(function() { ruta.focus(); }, 50);
     };
   }
 

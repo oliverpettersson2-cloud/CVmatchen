@@ -495,7 +495,7 @@
   // ══════════════════════════════════════════════════════════════
   async function callClaude(messages, systemPrompt, opts) {
     opts = opts || {};
-    requireAiConsent();
+    await ensureAiConsent();
     // Kick-off: om messages är tom är det första intervjufrågan som ska
     // genereras — skicka då ett user-meddelande som triggar intervjuaren.
     // (Anthropic kräver att `messages` har minst ett element och börjar med user.)
@@ -680,8 +680,28 @@
   }
   function requireAiConsent() {
     if (!hasAiConsentLocal()) {
-      throw new Error('AI-samtycke saknas. Logga ut och in igen för att godkänna AI-analys, eller godkänn i onboardingen.');
+      throw new Error('Du behöver godkänna AI-analys först. Logga ut, logga in igen och godkänn i rutan som visas.');
     }
+  }
+  // Saknas godkännandet (ny webbläsare, rensad lagring) visas apparnas ruta
+  // "Godkänn AI-analys" direkt, i stället för ett felmeddelande. Löftet blir
+  // klart när användaren har godkänt, och avbryts om rutan stängs utan godkännande.
+  function ensureAiConsent() {
+    if (hasAiConsentLocal()) return Promise.resolve();
+    return new Promise(function(resolve, reject) {
+      if (typeof window.showAiConsentBackfillModal !== 'function') {
+        try { requireAiConsent(); resolve(); } catch (e) { reject(e); }
+        return;
+      }
+      try { window.showAiConsentBackfillModal(); } catch (e) { reject(e); return; }
+      var t = setInterval(function() {
+        if (hasAiConsentLocal()) { clearInterval(t); resolve(); }
+        else if (!document.getElementById('aiConsentBackfillModal')) {
+          clearInterval(t);
+          reject(new Error('Du behöver godkänna AI-analys för att träna intervju. Försök igen och tryck på Godkänn.'));
+        }
+      }, 250);
+    });
   }
 
   // Dagstak — måste matcha DAILY_INTERVIEW_LIMIT i api/supabase.js.
@@ -1757,6 +1777,10 @@
         throw new Error('Du måste vara inloggad för att starta en intervju.');
       }
       ivDebug.log('  ✓ Inloggad (userId=' + auth.userId.slice(0, 8) + '...)');
+
+      // Godkännande av AI-analys före sessionen skapas, så att ett försök
+      // utan godkännande inte räknas mot dagens intervjuer.
+      await ensureAiConsent();
 
       // Skapa session via /api/supabase
       ivDebug.log('  Skapar session via /api/supabase...');

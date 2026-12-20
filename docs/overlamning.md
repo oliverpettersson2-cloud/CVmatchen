@@ -207,6 +207,16 @@ i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
     omskrivna: korta meningar, vanliga ord, inga procent eller engelska förkortningar.
     Tips 7 förklarar "berätta i fyra steg" i stället för S/T/A/R, tips 8 har tre färdiga
     meningar att säga. Texten är 16 px (var 14). Håll samma nivå om tips läggs till.
+26. **Godkännande av AI-analys på datorn** — *2026-12-20:* Oliver fick "AI-fel:
+    AI-samtycke saknas" i Intervjuträning på datorn. Godkännandet sparas per webbläsare
+    (`localStorage.pf_ai_consent`) och datorappen hade ingen ruta för den som saknar det
+    (konto skapat på mobilen, eller rensad lagring). Nu: `desktop-app.js` har
+    `hasAiConsent` och `showAiConsentBackfillModal` (samma text och id som mobilen;
+    "Inte nu" stänger i stället för att logga ut), rutan visas vid inloggning av
+    befintligt konto, och `intervju.js` (`ensureAiConsent`) öppnar rutan vid
+    intervjustart och väntar på svaret — före `createSession`, så att försöket inte
+    räknas mot dagens tre. Inte gjort: servern läser inte tillbaka godkännandet vid
+    inloggning, och matchning/brev på datorn kontrollerar det inte alls.
 
 ## Arbetsregler
 
