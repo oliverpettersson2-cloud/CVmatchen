@@ -194,6 +194,11 @@ i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
     `sida_framtid`, `framtid_spela`. Siffrorna i avsnitt 3 är från Platsbanken 2026-12-19
     och i avsnitt 1 från WEF Future of Jobs 2025 – Oliver ska läsa igenom före publicering.
 
+24. **Menyn på de öppna sidorna** — *2026-12-20:* Oliver ville ha en ruta runt menyvalen.
+    `meny()` i `api/lar.js` ritar varje val i en egen ruta, och sidan man är på är ifylld
+    (`aria-current`). På mobilen ligger rutorna två och två under loggan. Kartsidan
+    (`arbetsmarknadskarta.html`) har samma rutor i sin egen topp.
+
 ## Arbetsregler
 
 - **Pusha alltid till `main`** ("alltid produktion"). Arbeta på en lokal gren

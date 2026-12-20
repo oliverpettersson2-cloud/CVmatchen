@@ -47,6 +47,15 @@ function kort(i) {
   return { slug: i.slug, titel: i.titel, kategori: i.kategori, kategoriNamn: KATEGORIER[i.kategori] || '', ingress: i.ingress, datum: i.datum, url: `/lar/${i.slug}` };
 }
 
+// Menyn högst upp: varje val i en egen ruta, och sidan man är på är ifylld.
+// Framtidsfokus syns först när det finns ett publicerat avsnitt.
+function meny(url) {
+  const val = [['/jobb', 'Jobb i Skåne'], ['/yrken', 'Yrken & lön'], ['/arbetsmarknadskarta.html', 'Karta'], ['/lar', 'Lär dig']];
+  if (framtidAvsnitt().length) val.push(['/framtid', FRAMTID_NAMN]);
+  const u = String(url || '');
+  return val.map(([h, namn]) => `<a href="${h}"${u === h || u.startsWith(h + '/') ? ' aria-current="page"' : ''}>${esc(namn)}</a>`).join(' ');
+}
+
 export function sida({ titel, beskrivning, url, innehall, noindex, extraHead = '', ogTyp = 'article', extraFot = '' }) {
   return `<!DOCTYPE html>
 <html lang="sv">
@@ -71,7 +80,11 @@ ${extraHead}
   a{color:#7fdcb7}
   .topp{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:720px;margin:0 auto;padding:16px 20px}
   .logga{font-weight:900;font-size:20px;text-decoration:none;color:#fff}.logga b{color:#f0c040}
-  .topp nav a{font-size:15px;font-weight:700;text-decoration:none;margin-left:14px}
+  .topp nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+  .topp nav a{font-size:15px;font-weight:700;line-height:1.2;text-decoration:none;text-align:center;white-space:nowrap;border:1.5px solid rgba(127,220,183,.55);border-radius:10px;padding:8px 12px}
+  .topp nav a:hover{background:rgba(62,180,137,.18);border-color:#7fdcb7}
+  .topp nav a[aria-current]{background:#3eb489;border-color:#3eb489;color:#06261a}
+  @media(max-width:640px){.topp{flex-wrap:wrap;gap:10px;padding:14px 20px 10px}.topp nav{flex:1 1 100%;justify-content:flex-start}.topp nav a{flex:1 1 auto;padding:9px 10px}.topp nav a:first-child:nth-last-child(4),.topp nav a:first-child:nth-last-child(4)~a{flex:1 1 40%}}
   main{max-width:720px;margin:0 auto;padding:8px 20px 48px}
   .kat{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.3px;color:#1b1340;background:#f0c040;border-radius:20px;padding:3px 10px;text-decoration:none}
   h1{font-size:clamp(28px,6vw,38px);line-height:1.2;margin:14px 0 10px}
@@ -95,7 +108,7 @@ ${extraHead}
 </style>
 </head>
 <body>
-<header class="topp"><a class="logga" href="/"><b>CV</b>matchen</a><nav><a href="/jobb">Jobb i Skåne</a> <a href="/yrken">Yrken &amp; lön</a> <a href="/arbetsmarknadskarta.html">Karta</a> <a href="/lar">Lär dig</a>${framtidAvsnitt().length ? ` <a href="/framtid">${esc(FRAMTID_NAMN)}</a>` : ''}</nav></header>
+<header class="topp"><a class="logga" href="/"><b>CV</b>matchen</a><nav aria-label="Meny">${meny(url)}</nav></header>
 ${innehall}
 <footer>CVmatchen hjälper dig att skriva ett CV och matcha det mot jobb i Platsbanken. Gratis att börja.${extraFot}</footer>
 </body>
