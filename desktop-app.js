@@ -2760,6 +2760,8 @@
     sthlm:      'Stockholm',
     gbg:        'Göteborg',
     malmo:      'Malmö',
+    uppsala:    'Uppsala',
+    linkoping:  'Linköping',
     all:        ''
   };
   // Visningsetiketter (vad som visas i resultatlistan)
@@ -2777,6 +2779,8 @@
     sthlm:      'Stockholm',
     gbg:        'Göteborg',
     malmo:      'Malmö',
+    uppsala:    'Uppsala',
+    linkoping:  'Linköping',
     all:        'Hela Sverige'
   };
 

@@ -107,9 +107,9 @@ AI är ett verktyg. Det är du som söker jobbet, och det är din röst som ska 
     ingress: 'Var finns annonserna, och i vilka yrken? Vi har räknat i Platsbanken.',
     datum: '2026-12-19',
     publicerad: true,
-    // Första versionen: bildspel med datorröst, liggande. Byts mot Olivers egen video när den är klar.
+    // Första versionen: bildspel med datorröst, stående som de andra. Byts mot Olivers egen video när den är klar.
     video: '/videos/framtid/avsnitt-3.mp4',
-    staende: false,
+    staende: true,
     bild: '/videos/framtid/avsnitt-3.jpg',
     ljud: '',
     datorrost: true,

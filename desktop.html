@@ -3548,14 +3548,22 @@
 
       <div class="matcha-filters">
         <select class="matcha-filter-select" id="matchaOrt" onchange="matchaSetOrt(this.value)" aria-label="Filtrera jobb på ort">
-          <option value="all">📍 Hela Sverige</option>
-          <option value="skane">Skåne</option>
+          <!-- Första valet är förvalet i desktop-app.js (matchaOrtFilter = 'fam'). Varje värde måste finnas i MATCHA_ORT. -->
+          <option value="fam">📍 Familjen Helsingborg</option>
           <option value="hbg">Helsingborg</option>
+          <option value="landskrona">Landskrona</option>
+          <option value="angeholm">Ängelholm</option>
+          <option value="hoganas">Höganäs</option>
+          <option value="bjuv">Bjuv</option>
+          <option value="astorp">Åstorp</option>
+          <option value="klippan">Klippan</option>
+          <option value="malmo">Malmö</option>
+          <option value="skane">Skåne</option>
           <option value="sthlm">Stockholm</option>
           <option value="gbg">Göteborg</option>
-          <option value="malmo">Malmö</option>
           <option value="uppsala">Uppsala</option>
           <option value="linkoping">Linköping</option>
+          <option value="all">Hela Sverige</option>
         </select>
         <select class="matcha-filter-select" id="matchaTid" onchange="matchaSetTid(this.value)" aria-label="Filtrera jobb på anställningsform">
           <option value="">⏰ Alla anställningar</option>

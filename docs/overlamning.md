@@ -188,7 +188,7 @@ i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
     valfritt `ljud`, `datorrost`; texten är både manus och "Avsnittet i text"). Namnet byts
     på ett ställe (`NAMN`). Oliver bad 2026-12-20 om att få det live för att testa. Tre
     avsnitt är publicerade med en första version av videorna: bildspel med datorröst
-    (`videos/framtid/avsnitt-1..3`, 1 och 2 stående, 3 liggande), och under videon står att
+    (`videos/framtid/avsnitt-1..3`, alla tre stående sedan 2026-12-20), och under videon står att
     rösten är en datorröst. Oliver ska göra egna "highend"-videor som ersätter dem, och har
     inte valt format än. Publicerat ger av sig självt: ruta på startsidan, val i menyn,
     sajtkartan och ett kort på Hej i appen (`lar.js`, via `framtid.senaste` i
@@ -224,9 +224,10 @@ i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
     (högst 3, `api/bevakning.js`) också ska gå att söka på direkt. `bevakning.js` fyller
     varje `[data-bev-snabb]` (finns vid jobbsöket i `index.html` och `desktop.html`) med
     knappar. Ett tryck skriver "sökord + ort" i sökrutan, ställer ortväljaren på hela
-    Sverige och söker. Händelse i tratten: `bevakning_snabbsok`. Obs: datorns ortfilter
-    har förvalet "Familjen Helsingborg" (`matchaOrtFilter = 'fam'`) fast listan visar
-    "Hela Sverige" — gammalt fel, inte rättat.
+    Sverige och söker. Händelse i tratten: `bevakning_snabbsok`. Datorns ortlista
+    visade "Hela Sverige" fast sökningen gick på förvalet "Familjen Helsingborg"
+    (`matchaOrtFilter = 'fam'`), och Uppsala/Linköping saknades i `MATCHA_ORT`. Rättat
+    samma dag: listan i `desktop.html` börjar med förvalet och har samma orter som koden.
 28. **Framtidsfokus spelas inne i appen** — *2026-12-20:* Oliver: en ny flik gör att folk
     "blir vidareskickade snarare än kan följa". Kortet på Hej (`lar.js`) har nu bild och
     spelknapp och öppnar en liten ruta (`#frs`) nere i hörnet som går att förstora till
@@ -236,7 +237,7 @@ i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
     (`sedda`, `sedd`), tabell `framtid_sedda` (`migrations/framtid_sedda.sql`, raderas
     med kontot). Kortet visar det nyaste osedda avsnittet och "Du har sett x av y".
     Integritetstexten nämner inte detta än. Oliver valde stående format som standard;
-    avsnitt 3 är fortfarande liggande.
+    avsnitt 3 gjordes om till stående samma dag (samma ljud, nya bilder).
 29. **Laddtid** — *2026-12-20:* Oliver skickade en mätning av datorsidan (DOMContentLoaded
     2,5 s, "16 blockerande skript"). Två saker ändrade: jsPDF och html2canvas laddas med
     `defer` (de behövs först vid PDF-export och stoppade sidan innan något visades), och
