@@ -34,7 +34,10 @@ const framtidAvsnitt = () => AVSNITT.filter(a => a.publicerad);
 // Till startsidan och kortet på Hej: hur många avsnitt som finns, och det senaste
 function framtidKort() {
   const lista = framtidAvsnitt().sort((a, b) => b.nr - a.nr), a = lista[0];
-  return { namn: FRAMTID_NAMN, antal: lista.length, senaste: a ? { nr: a.nr, titel: a.titel, ingress: a.ingress, minuter: a.minuter || null, url: `/framtid/${a.slug}` } : null };
+  // avsnitt: det spelaren i appen behöver (lar.js). Bara avsnitt med en egen videofil kan spelas där.
+  const avsnitt = lista.filter(x => typeof x.video === 'string' && x.video.startsWith('/')).sort((x, y) => x.nr - y.nr)
+    .map(x => ({ slug: x.slug, nr: x.nr, titel: x.titel, ingress: x.ingress, minuter: x.minuter || null, url: `/framtid/${x.slug}`, video: x.video, staende: !!x.staende, bild: x.bild || null, datorrost: !!x.datorrost }));
+  return { namn: FRAMTID_NAMN, antal: lista.length, senaste: a ? { nr: a.nr, titel: a.titel, ingress: a.ingress, minuter: a.minuter || null, url: `/framtid/${a.slug}` } : null, avsnitt };
 }
 
 export function publicerade() {

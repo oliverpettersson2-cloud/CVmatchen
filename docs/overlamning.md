@@ -215,8 +215,28 @@ i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
     "Inte nu" stänger i stället för att logga ut), rutan visas vid inloggning av
     befintligt konto, och `intervju.js` (`ensureAiConsent`) öppnar rutan vid
     intervjustart och väntar på svaret — före `createSession`, så att försöket inte
-    räknas mot dagens tre. Inte gjort: servern läser inte tillbaka godkännandet vid
-    inloggning, och matchning/brev på datorn kontrollerar det inte alls.
+    räknas mot dagens tre. Samma dag fick även matchning, AI-hjälpen i CV:t
+    (`aiGodkant` i `desktop-app.js`) och brevet (`plus-brev.js`, båda apparna) kontrollen:
+    de anropar `window.ensureAiConsent(vad)` som `intervju.js` delar ut. Rutan läggs
+    överst (z-index över `.plus-ov`). Inte gjort: servern läser inte tillbaka
+    godkännandet vid inloggning och kontrollerar det inte själv i `/api/chat`.
+27. **Bevakningar som snabbsök** — *2026-12-20:* Oliver ville att sparade bevakningar
+    (högst 3, `api/bevakning.js`) också ska gå att söka på direkt. `bevakning.js` fyller
+    varje `[data-bev-snabb]` (finns vid jobbsöket i `index.html` och `desktop.html`) med
+    knappar. Ett tryck skriver "sökord + ort" i sökrutan, ställer ortväljaren på hela
+    Sverige och söker. Händelse i tratten: `bevakning_snabbsok`. Obs: datorns ortfilter
+    har förvalet "Familjen Helsingborg" (`matchaOrtFilter = 'fam'`) fast listan visar
+    "Hela Sverige" — gammalt fel, inte rättat.
+28. **Framtidsfokus spelas inne i appen** — *2026-12-20:* Oliver: en ny flik gör att folk
+    "blir vidareskickade snarare än kan följa". Kortet på Hej (`lar.js`) har nu bild och
+    spelknapp och öppnar en liten ruta (`#frs`) nere i hörnet som går att förstora till
+    stor ruta med alla avsnitt. `/api/lar?format=json` skickar med `framtid.avsnitt`.
+    Sedda avsnitt (minst 90 % spelat) sparas i webbläsaren
+    (`cvm_framtid_sedda_<userId|gast>`) och på kontot: `POST /api/framtid`
+    (`sedda`, `sedd`), tabell `framtid_sedda` (`migrations/framtid_sedda.sql`, raderas
+    med kontot). Kortet visar det nyaste osedda avsnittet och "Du har sett x av y".
+    Integritetstexten nämner inte detta än. Oliver valde stående format som standard;
+    avsnitt 3 är fortfarande liggande.
 
 ## Arbetsregler
 

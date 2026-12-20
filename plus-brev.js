@@ -164,7 +164,15 @@
       '<button type="button" class="plus-nej" data-pb="stang">Avbryt</button>');
   }
 
+  // Godkännande av AI-analys först (rutan visas om det saknas), sedan skrivs brevet
   function skriv() {
+    var gk = typeof window.ensureAiConsent === 'function' ? window.ensureAiConsent('skriva ett brev') : Promise.resolve();
+    gk.then(skrivNu, function (e) {
+      visa('<h3>✍️ Personligt brev</h3><p class="pb-fel">' + esc((e && e.message) || 'Du behöver godkänna AI-analys först.') + '</p>' +
+        '<div class="plus-knappar"><button type="button" class="plus-ja" data-pb="igen">Försök igen</button><button type="button" class="plus-nej" data-pb="stang">Stäng</button></div>');
+    });
+  }
+  function skrivNu() {
     var a = annonsInfo(valdAnnons);
     visa('<h3>✍️ Personligt brev</h3><p class="pb-jobb">' + esc(a.jobbTitel) + (a.foretag ? ' · ' + esc(a.foretag) : '') + '</p>' +
       '<div class="pb-laddar" role="status"><span class="pb-snurr" aria-hidden="true"></span>Skriver ditt brev utifrån CV:t och annonsen…</div>');

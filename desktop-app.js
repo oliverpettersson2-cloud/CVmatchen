@@ -970,6 +970,20 @@
     };
   }
 
+  // Före varje AI-anrop: saknas godkännandet visas rutan, och anropet väntar på svaret.
+  // Ger false (och ett besked) om användaren stänger rutan utan att godkänna.
+  async function aiGodkant(vad) {
+    try {
+      if (typeof window.ensureAiConsent === 'function') await window.ensureAiConsent(vad);
+      else if (!window.hasAiConsent()) throw new Error('Du behöver godkänna AI-analys för att ' + vad + '.');
+      return true;
+    } catch (e) {
+      toast((e && e.message) || 'Du behöver godkänna AI-analys först.', 'error');
+      return false;
+    }
+  }
+  window.aiGodkant = aiGodkant;
+
   window.authCompleteOnboarding = function() {
     const firstName = (document.getElementById('onbFirstName').value || '').trim();
     const lastName  = (document.getElementById('onbLastName').value  || '').trim();
@@ -1709,6 +1723,8 @@
       toast('⚠️ Skriv in en jobbtitel först', 'error');
       return;
     }
+
+    if (!(await aiGodkant('få hjälp av AI'))) return;
 
     // Räkna dubbletter med samma titel → AI ska generera unika meningar
     const existingWithSameTitle = (cvData.jobs || []).filter(j =>
@@ -3651,6 +3667,9 @@
     const genBtn = document.getElementById('matchaGenBtn_' + hit.id);
     if (!loadEl || !bodyEl) return;
 
+    // Godkännande av AI-analys först, så att ett avbrutet försök inte räknas som en matchning
+    if (!(await aiGodkant('matcha ditt CV'))) return;
+
     // Blockera om dagsgränsen redan nådd (och ej VIP)
     if (!matchIsVIP() && matchedToday() >= matchGransIdag()) {
       matchShowBlockModal();
@@ -4089,6 +4108,7 @@
       toast('Fyll i en jobbtitel (Profil) eller lägg till minst ett jobb först', 'error');
       return;
     }
+    if (!(await aiGodkant('få hjälp av AI'))) return;
 
     // Bygg en sammanfattning av CV-kontext för AI:n
     const jobSummary = jobs.slice(0, 5).map(j => {
@@ -4350,6 +4370,7 @@
       toast('Fyll i en jobbtitel (Profil) eller lägg till minst ett jobb först', 'error');
       return;
     }
+    if (!(await aiGodkant('få hjälp av AI'))) return;
 
     // Bygg ett detaljerat kontext av alla jobb
     const jobSummary = jobs.slice(0, 5).map(j => {

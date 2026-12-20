@@ -1,7 +1,9 @@
 /* bevakning.js — bevaka nya jobb (CVmatchen Plus, bara privat)
    window.bevakningOppna() öppnar rutan där man lägger till och tar bort
    bevakningar. Servern (api/bevakning.js) söker en gång per dag och mejlar
-   när det kommit nya annonser. Använder plus.js stilar (.plus-ov, .plus-m). */
+   när det kommit nya annonser. Använder plus.js stilar (.plus-ov, .plus-m).
+   Sparade bevakningar visas också som snabbsök där man söker jobb: varje
+   element med data-bev-snabb fylls när det syns, och ett tryck söker direkt. */
 (function () {
   'use strict';
   var ov = null, data = null;
@@ -48,9 +50,74 @@
   }
 
   function ta(d, fel) {
-    if (d && Array.isArray(d.bevakningar)) data = d;
+    if (d && Array.isArray(d.bevakningar)) { data = d; snabbTa(d.bevakningar); }
     rita(fel);
   }
+
+  // ── Snabbsök: sparade bevakningar som knappar vid jobbsöket ──────────
+  var snabb = { lista: null, token: null, tid: 0, hamtar: false };
+  function snabbPlatser() { return document.querySelectorAll('[data-bev-snabb]'); }
+  function snabbRita() {
+    var l = (window.authAccessToken && snabb.token === window.authAccessToken && snabb.lista) || [];
+    Array.prototype.forEach.call(snabbPlatser(), function (el) {
+      if (!l.length) { el.hidden = true; el.innerHTML = ''; return; }
+      el.hidden = false;
+      el.innerHTML = '<div class="bev-sn-h">📬 Dina bevakningar</div><div class="bev-sn-rad">' +
+        l.map(function (b, i) {
+          return '<button type="button" class="bev-sn" data-bev-sok="' + i + '">🔍 ' + esc(b.sokord) + '<span>' + esc(b.ortNamn) + '</span></button>';
+        }).join('') +
+        '<button type="button" class="bev-sn-andra" data-bev-andra>Ändra</button></div>';
+    });
+  }
+  function snabbTa(lista) {
+    snabb.lista = lista; snabb.token = window.authAccessToken || null; snabb.tid = Date.now();
+    stil(); snabbRita();
+  }
+  function snabbHamta() {
+    var t = window.authAccessToken;
+    if (!t) { snabb.lista = null; return snabbRita(); }
+    if (snabb.hamtar || (snabb.token === t && Date.now() - snabb.tid < 60000)) return;
+    snabb.hamtar = true;
+    post({ action: 'lista' }).then(function (d) {
+      snabb.hamtar = false;
+      if (t !== window.authAccessToken) return;
+      if (d._status === 200 && Array.isArray(d.bevakningar)) snabbTa(d.bevakningar);
+    }).catch(function () { snabb.hamtar = false; });
+  }
+  // Sök direkt på bevakningen. Platsen skrivs ut i sökrutan ("lagerarbetare Landskrona"),
+  // och ortväljaren ställs på hela Sverige så att platsen inte läggs på två gånger.
+  function snabbSok(b) {
+    var falt = document.getElementById('matchaSearch');
+    if (!falt || typeof window.matchaDoSearch !== 'function') return;
+    var plats = b.ort === 'skane' ? 'Skåne' : (b.ort ? b.ortNamn : '');
+    falt.value = b.sokord + (plats ? ' ' + plats : '');
+    var val = document.getElementById('matchaOrt') || document.getElementById('matchaOrtSelect');
+    if (val && val.querySelector('option[value="all"]')) val.value = 'all';
+    // Appens eget ortfilter måste också nollställas (det kan ha ett annat förval än listan visar).
+    // Mobilens funktion söker själv, datorns gör det inte alltid.
+    if (typeof window.matchaSetFilterFromSelect === 'function') window.matchaSetFilterFromSelect('all');
+    else { if (typeof window.matchaSetOrt === 'function') window.matchaSetOrt('all'); window.matchaDoSearch(); }
+    tratt('bevakning_snabbsok');
+  }
+  document.addEventListener('click', function (e) {
+    var k = e.target.closest && e.target.closest('[data-bev-sok],[data-bev-andra]');
+    if (!k) return;
+    if (k.hasAttribute('data-bev-andra')) return window.bevakningOppna();
+    var b = snabb.lista && snabb.lista[Number(k.getAttribute('data-bev-sok'))];
+    if (!b) return;
+    Array.prototype.forEach.call(document.querySelectorAll('.bev-sn'), function (x) { x.classList.toggle('bev-sn-vald', x === k); });
+    snabbSok(b);
+  });
+  function snabbStart() {
+    var platser = snabbPlatser();
+    if (!platser.length || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (poster) {
+      if (poster.some(function (x) { return x.isIntersecting; })) snabbHamta();
+    });
+    // Platsen är dold tills den har något att visa, så det är föräldern som bevakas
+    Array.prototype.forEach.call(platser, function (el) { io.observe(el.parentNode); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', snabbStart); else snabbStart();
 
   window.bevakningOppna = function () {
     if (!window.authAccessToken) return;
@@ -112,7 +179,14 @@
       '.bev-rad b{display:block;font-size:15px}.bev-rad span{font-size:13px;color:rgba(255,255,255,.7)}',
       '.bev-bort{background:none;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:10px;padding:8px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;flex-shrink:0}',
       '.bev-info{font-size:13px!important;color:#f0c040!important}',
-      '#bevOv select.plus-in{appearance:auto;color-scheme:dark}'
+      '#bevOv select.plus-in{appearance:auto;color-scheme:dark}',
+      '[data-bev-snabb]{margin:0 0 16px}',
+      '.bev-sn-h{font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#f0c040;margin-bottom:8px}',
+      '.bev-sn-rad{display:flex;flex-wrap:wrap;gap:8px;align-items:center}',
+      '.bev-sn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:20px;background:rgba(240,192,64,.12);border:1.5px solid rgba(240,192,64,.6);color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer;text-align:left}',
+      '.bev-sn span{font-weight:600;font-size:12px;color:rgba(255,255,255,.75)}',
+      '.bev-sn:hover,.bev-sn-vald{background:#f0c040;color:#1b1340}.bev-sn:hover span,.bev-sn-vald span{color:#1b1340}',
+      '.bev-sn-andra{min-height:40px;background:none;border:0;color:#f0c040;font:inherit;font-size:13px;font-weight:700;text-decoration:underline;cursor:pointer;padding:8px 6px}'
     ].join('\n');
     document.head.appendChild(s);
   }

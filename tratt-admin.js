@@ -62,6 +62,7 @@
       ['plus_match_slut', 'Gratis matchningar slut'],
       ['plus_brev_pdf', 'Laddade ner brev som PDF'],
       ['bevakning_skapad', 'Skapade bevakning'],
+      ['bevakning_snabbsok', 'Sökte jobb via en bevakning'],
       ['plus_kopt', 'Köpte Plus (betalt) 💰']
     ]]
   ];

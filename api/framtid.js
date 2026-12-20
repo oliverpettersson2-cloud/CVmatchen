@@ -154,9 +154,49 @@ ${utkast || !lista.length ? '' : raknare('sida_framtid', 'alla')}`
   });
 }
 
-export default function handler(req, res) {
+// ── Sedda avsnitt, sparade på kontot ────────────────────────────────
+// POST { action: 'sedda', accessToken }        → { sedda: [slug, …] }
+// POST { action: 'sedd', accessToken, slug }   → sparar och svarar med hela listan
+// Tabellen framtid_sedda (migrations/framtid_sedda.sql) skrivs bara härifrån.
+function originAllowed(origin) {
+  if (!origin) return true;
+  try {
+    const host = new URL(origin).hostname;
+    return host === 'cvmatchen.com' || host.endsWith('.cvmatchen.com') || host.endsWith('.vercel.app') || host === 'localhost' || host === '127.0.0.1';
+  } catch (_) { return false; }
+}
+export async function seddaSvar(body, env = process.env, hamta = fetch) {
+  const b = body && typeof body === 'object' ? body : {};
+  if (b.action !== 'sedda' && b.action !== 'sedd') return { kod: 400, svar: { error: 'Okänd åtgärd' } };
+  if (!b.accessToken || typeof b.accessToken !== 'string' || !env.SUPABASE_URL || !env.SUPABASE_SERVICE_KEY) return { kod: 401, svar: { error: 'Logga in först' } };
+  const ur = await hamta(env.SUPABASE_URL + '/auth/v1/user', { headers: { apikey: env.SUPABASE_ANON_KEY, Authorization: 'Bearer ' + b.accessToken } });
+  const u = ur.ok ? await ur.json().catch(() => null) : null;
+  if (!u || !u.id) return { kod: 401, svar: { error: 'Logga in först' } };
+  const huvud = { 'Content-Type': 'application/json', apikey: env.SUPABASE_SERVICE_KEY, Authorization: 'Bearer ' + env.SUPABASE_SERVICE_KEY };
+  const bas = env.SUPABASE_URL + '/rest/v1/framtid_sedda';
+  if (b.action === 'sedd') {
+    const a = hittaAvsnitt(b.slug);
+    if (!a || !a.publicerad) return { kod: 400, svar: { error: 'Okänt avsnitt' } };
+    const r = await hamta(bas + '?on_conflict=user_id,slug', { method: 'POST', headers: { ...huvud, Prefer: 'resolution=ignore-duplicates,return=minimal' }, body: JSON.stringify({ user_id: u.id, slug: a.slug }) });
+    if (r.status >= 400) return { kod: 500, svar: { error: 'Kunde inte spara' } };
+  }
+  const r = await hamta(bas + '?user_id=eq.' + encodeURIComponent(u.id) + '&select=slug&limit=500', { headers: huvud });
+  const rader = r.ok ? await r.json().catch(() => []) : [];
+  const finns = new Set(publiceradeAvsnitt().map(x => x.slug));
+  return { kod: 200, svar: { sedda: (Array.isArray(rader) ? rader : []).map(x => x.slug).filter(x => finns.has(x)) } };
+}
+
+export default async function handler(req, res) {
   const q = req.query || {};
   if (process.env.PRODUKT === 'kommun') return res.status(404).send('Finns inte');
+  if (req.method === 'POST') {
+    res.setHeader('Cache-Control', 'no-store');
+    if (!originAllowed(req.headers.origin)) return res.status(403).json({ error: 'Otillåten origin' });
+    const body = typeof req.body === 'string' ? (() => { try { return JSON.parse(req.body); } catch (_) { return null; } })() : req.body;
+    if (JSON.stringify(body || {}).length > 6000) return res.status(413).json({ error: 'För stor förfrågan' });
+    try { const ut = await seddaSvar(body); return res.status(ut.kod).json(ut.svar); }
+    catch (_) { return res.status(500).json({ error: 'Något gick fel' }); }
+  }
   if (req.method !== 'GET' && req.method !== 'HEAD') return res.status(405).send('Endast GET');
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   const visaUtkast = q.utkast === '1';

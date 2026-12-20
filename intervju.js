@@ -686,7 +686,8 @@
   // Saknas godkännandet (ny webbläsare, rensad lagring) visas apparnas ruta
   // "Godkänn AI-analys" direkt, i stället för ett felmeddelande. Löftet blir
   // klart när användaren har godkänt, och avbryts om rutan stängs utan godkännande.
-  function ensureAiConsent() {
+  // vad = det användaren försökte göra ("träna intervju", "matcha"), till beskedet.
+  function ensureAiConsent(vad) {
     if (hasAiConsentLocal()) return Promise.resolve();
     return new Promise(function(resolve, reject) {
       if (typeof window.showAiConsentBackfillModal !== 'function') {
@@ -694,11 +695,14 @@
         return;
       }
       try { window.showAiConsentBackfillModal(); } catch (e) { reject(e); return; }
+      // Rutan ska ligga överst, även ovanpå brevrutan och andra rutor (z-index 1000000)
+      var ruta = document.getElementById('aiConsentBackfillModal');
+      if (ruta) ruta.style.zIndex = '2147483000';
       var t = setInterval(function() {
         if (hasAiConsentLocal()) { clearInterval(t); resolve(); }
         else if (!document.getElementById('aiConsentBackfillModal')) {
           clearInterval(t);
-          reject(new Error('Du behöver godkänna AI-analys för att träna intervju. Försök igen och tryck på Godkänn.'));
+          reject(new Error('Du behöver godkänna AI-analys för att ' + (vad || 'träna intervju') + '. Försök igen och tryck på Godkänn.'));
         }
       }, 250);
     });
@@ -2546,6 +2550,9 @@
   // ══════════════════════════════════════════════════════════════
   // PUBLIK API
   // ══════════════════════════════════════════════════════════════
+  // Delas med matchning, brev och AI-hjälpen i CV:t (desktop-app.js, plus-brev.js)
+  if (typeof window.ensureAiConsent !== 'function') window.ensureAiConsent = ensureAiConsent;
+
   window.ivInit = function(opts) {
     opts = opts || {};
 
