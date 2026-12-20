@@ -202,6 +202,12 @@ i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
     (`aria-current`). På mobilen ligger rutorna två och två under loggan. Kartsidan
     (`arbetsmarknadskarta.html`) har samma rutor i sin egen topp.
 
+25. **Intervjutipsen på enkel svenska** — *2026-12-20:* Oliver: tipsen "säger inte en
+    språksvag invånare något". Alla tio i `intervju.js` (`TIPS`, båda produkterna) är
+    omskrivna: korta meningar, vanliga ord, inga procent eller engelska förkortningar.
+    Tips 7 förklarar "berätta i fyra steg" i stället för S/T/A/R, tips 8 har tre färdiga
+    meningar att säga. Texten är 16 px (var 14). Håll samma nivå om tips läggs till.
+
 ## Arbetsregler
 
 - **Pusha alltid till `main`** ("alltid produktion"). Arbeta på en lokal gren

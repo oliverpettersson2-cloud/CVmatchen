@@ -37,35 +37,44 @@
   // ══════════════════════════════════════════════════════════════
   // DATA: 10 TIPSEN
   // ══════════════════════════════════════════════════════════════
+  // Enkel svenska: korta meningar, vanliga ord, inga förkortningar eller procent.
+  // Texten ska gå att förstå för den som är ny i svenska språket.
   var TIPS = [
     { n: 1, e: '🧥', t: 'Ta av dig jackan när du kommer in',
-      d: 'Visar att du tänker stanna och är närvarande. Jackan på = "jag vill härifrån".' },
-    { n: 2, e: '☕', t: 'Tacka ja till kaffe eller vatten',
-      d: 'Även om du inte är törstig — att ta en klunk ger dig sekunder att tänka på svåra frågor.' },
-    { n: 3, e: '📱', t: 'Stäng av mobilen synligt',
-      d: 'Plocka upp den, ljud av, lägg ner den nedåt. Visar respekt utan ord.' },
-    { n: 4, e: '🤝', t: 'Hälsa med ögonkontakt och ett tydligt namn',
-      d: 'Första 7 sekunderna formar intrycket. Svettiga händer? Torka diskret mot byxan innan.' },
-    { n: 5, e: '🪑', t: 'Sitt framåtlutad, inte tillbakalutad',
-      d: 'Framåtlutad signalerar engagemang. Fötterna platt i golvet, händerna synliga.' },
-    { n: 6, e: '❓', t: 'Ställ egna frågor — förbered minst tre',
-      d: 'Att inte ha frågor är en röd flagga. Fråga om teamet, utmaningar, hur framgång mäts.' },
-    { n: 7, e: '🎯', t: 'Ha två-tre STAR-exempel redo',
-      d: 'STAR-metoden hjälper dig strukturera berättelser om din erfarenhet:\n\n' +
-         '• S (Situation) — beskriv kort sammanhanget, var var du och när.\n' +
-         '• T (Task) — vad var din uppgift eller utmaning.\n' +
-         '• A (Action) — vad DU gjorde konkret (inte teamet, utan du).\n' +
-         '• R (Result) — vad ledde det till, helst med siffror.\n\n' +
-         'Exempel: "På mitt jobb som lagerarbetare (S) blev det plötsligt akut med en stor order (T). Jag organiserade om arbetslaget och tog ansvar för plockningen (A). Vi levererade i tid och fick beröm från kunden (R)."\n\n' +
-         'Passar ~80% av frågorna som börjar med "Berätta om en gång då..."' },
+      d: 'Då visar du att du vill stanna. Med jackan på ser det ut som att du vill gå.' },
+    { n: 2, e: '☕', t: 'Säg ja till kaffe eller vatten',
+      d: 'Säg ja, även om du inte är törstig. När du dricker får du några sekunder att tänka.' },
+    { n: 3, e: '📱', t: 'Stäng av ljudet på mobilen',
+      d: 'Gör det så att de ser det. Lägg sedan undan mobilen. Det visar respekt.' },
+    { n: 4, e: '🤝', t: 'Hälsa, titta i ögonen och säg ditt namn',
+      d: 'De första sekunderna är viktiga. Säg ditt namn tydligt. Är dina händer svettiga? Torka dem mot byxorna innan.' },
+    { n: 5, e: '🪑', t: 'Sitt lite framåt på stolen',
+      d: 'Luta dig lite framåt. Då ser du intresserad ut. Ha fötterna på golvet och händerna så att de syns.' },
+    { n: 6, e: '❓', t: 'Ha tre egna frågor med dig',
+      d: 'Arbetsgivaren vill att du frågar något. Du kan fråga:\n\n' +
+         '• Hur ser en vanlig dag ut?\n' +
+         '• Vilka ska jag jobba med?\n' +
+         '• Vad är viktigast att kunna?' },
+    { n: 7, e: '🎯', t: 'Ha två exempel på vad du har gjort',
+      d: 'Arbetsgivaren frågar ofta: "Berätta om en gång då…" Då vill de höra ett exempel från ditt liv.\n\n' +
+         'Berätta i fyra steg:\n\n' +
+         '1. Var var du? På ett jobb, i skolan eller på praktik.\n' +
+         '2. Vad hände? Ett problem eller en uppgift.\n' +
+         '3. Vad gjorde du?\n' +
+         '4. Hur gick det?\n\n' +
+         'Exempel: "Jag jobbade på ett lager. En dag kom en stor order som var bråttom. Jag hjälpte till att dela upp arbetet och plockade varor själv. Vi blev klara i tid och kunden blev nöjd."\n\n' +
+         'Tänk ut två eller tre exempel före intervjun. Sättet att berätta kallas STAR.' },
     { n: 8, e: '🤔', t: 'Det är okej att tänka innan du svarar',
-      d: '"Ska jag fundera en sekund..." är bättre än att rabbla dåligt genomtänkt.' },
-    { n: 9, e: '😊', t: 'Var dig själv — men din bästa version',
-      d: 'Du ska inte spela en roll, utan visa vem du faktiskt är — bara lite mer förberedd och fokuserad. ' +
-         'Var ärlig om dina styrkor OCH om det du vill utvecklas inom. Arbetsgivare anställer människor, inte perfekta robotar. ' +
-         'Äkthet bygger förtroende snabbare än ett polerat skal.' },
-    { n: 10, e: '👋', t: 'Avsluta starkt — fråga om nästa steg',
-      d: '"När kan jag förvänta mig att höra något?" visar intresse och ger konkret tidslinje.' }
+      d: 'Du behöver inte svara direkt. Du kan säga:\n\n' +
+         '• "Låt mig fundera en stund."\n' +
+         '• "Jag förstår inte frågan. Kan du förklara med ett exempel?"\n' +
+         '• "Kan du säga frågan en gång till?"\n\n' +
+         'Det är bättre än att svara för snabbt.' },
+    { n: 9, e: '😊', t: 'Var dig själv',
+      d: 'Du behöver inte spela en roll. Var ärlig. Berätta vad du är bra på, och vad du vill lära dig mer om. ' +
+         'Arbetsgivaren vill anställa en människa, inte en robot.' },
+    { n: 10, e: '👋', t: 'Fråga vad som händer sedan',
+      d: 'Fråga innan du går: "När får jag veta hur det gick?" Då visar du att du vill ha jobbet.' }
   ];
 
   // ══════════════════════════════════════════════════════════════
@@ -1277,7 +1286,7 @@
     // som STAR-metoden blir läsbara. Långa tips vänsterjusteras för bättre
     // läsbarhet; korta är kvar centrerade.
     var descHtml = escapeHtml(t.d).replace(/\n/g, '<br>');
-    var isLongTip = (t.d || '').length > 200;
+    var isLongTip = (t.d || '').indexOf('\n') !== -1 || (t.d || '').length > 200;
     var descAlign = isLongTip ? 'left' : 'center';
 
     stepper.innerHTML = [
@@ -1286,7 +1295,7 @@
       '  <div class="iv-tip-body">',
       '    <div class="iv-tip-num" style="font-size:11px;font-weight:800;color:rgba(62,180,137,0.7);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;text-align:center;">Tips ' + t.n + ' av ' + TIPS.length + '</div>',
       '    <div class="iv-tip-title" style="font-size:20px;font-weight:900;color:#fff;margin-bottom:14px;line-height:1.3;text-align:center;">' + escapeHtml(t.t) + '</div>',
-      '    <div class="iv-tip-desc" style="font-size:14px;color:rgba(255,255,255,0.7);line-height:1.8;text-align:' + descAlign + ';">' + descHtml + '</div>',
+      '    <div class="iv-tip-desc" style="font-size:16px;color:rgba(255,255,255,0.88);line-height:1.7;text-align:' + descAlign + ';">' + descHtml + '</div>',
       '  </div>',
       '</div>'
     ].join('');
