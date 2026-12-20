@@ -31,6 +31,12 @@ export function renderaText(text) {
 // Publicerade avsnitt i Framtidsfokus (api/framtid.js). Länken i menyn syns först när det finns något att se.
 const framtidAvsnitt = () => AVSNITT.filter(a => a.publicerad);
 
+// Till startsidan och kortet på Hej: hur många avsnitt som finns, och det senaste
+function framtidKort() {
+  const lista = framtidAvsnitt().sort((a, b) => b.nr - a.nr), a = lista[0];
+  return { namn: FRAMTID_NAMN, antal: lista.length, senaste: a ? { nr: a.nr, titel: a.titel, ingress: a.ingress, minuter: a.minuter || null, url: `/framtid/${a.slug}` } : null };
+}
+
 export function publicerade() {
   return INLAGG.filter(i => i.publicerad).sort((a, b) => String(b.datum).localeCompare(String(a.datum)));
 }
@@ -216,7 +222,7 @@ export default function handler(req, res) {
   if (q.format === 'json') {
     const t = veckansTips();
     res.setHeader('Cache-Control', 'public, s-maxage=600, stale-while-revalidate=86400');
-    return res.status(200).json({ inlagg: publicerade().map(kort), veckansTips: t ? kort(t) : null, framtid: { namn: FRAMTID_NAMN, antal: framtidAvsnitt().length } });
+    return res.status(200).json({ inlagg: publicerade().map(kort), veckansTips: t ? kort(t) : null, framtid: framtidKort() });
   }
 
   res.setHeader('Content-Type', 'text/html; charset=utf-8');

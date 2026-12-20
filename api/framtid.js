@@ -52,6 +52,7 @@ const STIL = `<style>
   .fr-video.fr-bild:not(.fr-staende) button span{width:44px;height:44px;font-size:18px}
   .fr-video button span{width:64px;height:64px;border-radius:50%;background:#f0c040;color:#1b1340;font-size:26px;display:flex;align-items:center;justify-content:center;padding-left:4px}
   .fr-video iframe,.fr-video video{width:100%;height:100%;border:0;display:block;background:#000}
+  .fr-not{margin:-8px 0 14px;font-size:14px;color:#9aa6c4;text-align:center}
   .fr-ljud{margin:0 0 18px;font-size:15px;color:#c9d1e6}.fr-ljud audio{display:block;width:100%;margin-top:6px}
   .fr-tom{border:2px dashed rgba(240,192,64,.7);border-radius:14px;padding:22px 18px;margin:18px 0;text-align:center;color:#f0c040;font-weight:700;font-size:16px}
   .fr-text-h{font-size:14px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:#9aa6c4;margin:26px 0 0}
@@ -117,6 +118,7 @@ export function avsnittSida(a, utkast) {
 <p class="ingress">${esc(a.ingress)}</p>
 <div class="meta">${esc([datumText(a.datum), langd(a)].filter(Boolean).join(' · '))}</div>
 ${video ? spelare(a) : (utkast ? '<div class="fr-tom">Här hamnar videon till avsnittet</div>' : '')}
+${video && a.datorrost ? '<p class="fr-not">Rösten i videon är en datorröst.</p>' : ''}
 ${ljudspelare(a)}
 ${video ? '<p class="fr-text-h">Avsnittet i text</p>' : ''}
 <div id="text">

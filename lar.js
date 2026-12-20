@@ -1,5 +1,5 @@
 /* ============================================================
-   "Lär dig" — Veckans tips på startsidan (bara CVmatchen privat)
+   "Lär dig" — Veckans tips och senaste avsnittet i Framtidsfokus på Hej (bara CVmatchen privat)
    ------------------------------------------------------------
    larKort(id) ritar ett kort med veckans tips från /api/lar och
    länkar till den öppna sidan på cvmatchen.com/lar. Inga
@@ -24,10 +24,18 @@
     return hamtar;
   }
   function rita(el, d) {
-    var t = d && d.veckansTips;
-    if (!t) { el.hidden = true; el.innerHTML = ''; return; }
+    var t = d && d.veckansTips, f = d && d.framtid && d.framtid.senaste;
+    if (!t && !f) { el.hidden = true; el.innerHTML = ''; return; }
     el.hidden = false;
-    el.innerHTML = '<div class="lar-kort">' +
+    // Framtidsfokus: senaste avsnittet, när det finns något publicerat
+    var fr = !f ? '' : '<div class="lar-kort lar-fr">' +
+      '<div class="lar-h"><span>▶ ' + esc(d.framtid.namn) + '</span><span class="lar-kat">Avsnitt ' + esc(f.nr) + (f.minuter ? ' · ' + esc(String(f.minuter).replace('.', ',')) + ' min' : '') + '</span></div>' +
+      '<div class="lar-titel">' + esc(f.titel) + '</div>' +
+      '<p class="lar-ingress">' + esc(f.ingress) + '</p>' +
+      '<div class="lar-lankar"><a class="lar-las" href="' + esc(f.url) + '" target="_blank" rel="noopener">Se avsnittet</a>' +
+      '<a class="lar-alla" href="/framtid" target="_blank" rel="noopener">Alla avsnitt</a></div></div>';
+    if (!t) { el.innerHTML = fr; return; }
+    el.innerHTML = fr + '<div class="lar-kort">' +
       '<div class="lar-h"><span>📚 Veckans tips</span><span class="lar-kat">' + esc(t.kategoriNamn) + '</span></div>' +
       '<div class="lar-titel">' + esc(t.titel) + '</div>' +
       '<p class="lar-ingress">' + esc(t.ingress) + '</p>' +
@@ -51,7 +59,8 @@
       '.lar-ingress{font-size:14px;line-height:1.5;color:rgba(255,255,255,.85);margin:0 0 12px}',
       '.lar-lankar{display:flex;gap:10px;align-items:center}',
       '.lar-las{flex:1;text-align:center;background:#3eb489;color:#06261a;font-weight:800;font-size:15px;text-decoration:none;border-radius:12px;padding:11px}',
-      '.lar-alla{color:#7fdcb7;font-weight:700;font-size:14px;padding:11px 6px}'
+      '.lar-alla{color:#7fdcb7;font-weight:700;font-size:14px;padding:11px 6px}',
+      '.lar-fr{background:rgba(240,192,64,.1);border-color:rgba(240,192,64,.55)}.lar-fr .lar-h{color:#f0c040}'
     ].join('\n');
     document.head.appendChild(s);
   }

@@ -12,6 +12,7 @@
 // bild:   (valfritt) egen stillbild till videon, '/videos/framtid/1.jpg'.
 // ljud:   (valfritt) ljudfil, '/videos/framtid/1.mp3', för den som bara vill lyssna.
 // minuter: hur långt avsnittet är, t.ex. 2.
+// datorrost: true om rösten i videon är en datorröst (då står det under videon).
 // text:   avsnittet i text (och manus till videon). Stycken skiljs
 //         med tom rad. "## " = mellanrubrik, "- " = punktlista, **fet**.
 // kallor: var siffrorna kommer ifrån.
@@ -29,12 +30,13 @@ export const AVSNITT = [
     titel: 'Tar AI mitt jobb?',
     ingress: 'Ingen vet säkert. Men vi vet en del, och det finns saker du kan göra redan nu.',
     datum: '2026-12-19',
-    publicerad: false,
-    // Testvideo med datorröst, för att visa hur ett avsnitt ser ut. Byts mot den riktiga videon.
-    video: '/videos/framtid/test-avsnitt-1.mp4',
+    publicerad: true,
+    // Första versionen: bildspel med datorröst. Byts mot Olivers egen video när den är klar.
+    video: '/videos/framtid/avsnitt-1.mp4',
     staende: true,
-    bild: '/videos/framtid/test-avsnitt-1.jpg',
+    bild: '/videos/framtid/avsnitt-1.jpg',
     ljud: '',
+    datorrost: true,
     minuter: 1.5,
     text: `Tar AI mitt jobb? Det är en av de vanligaste frågorna just nu. Det ärliga svaret är att ingen vet säkert. Men vi vet en del.
 
@@ -65,12 +67,14 @@ Arbetsgivarna tror också att ungefär fyra av tio saker vi kan i dag behöver f
     titel: 'Så använder du AI när du söker jobb',
     ingress: 'Tre saker som funkar, och en fälla du ska akta dig för.',
     datum: '2026-12-19',
-    publicerad: false,
-    video: '',
-    staende: false,
-    bild: '',
+    publicerad: true,
+    // Första versionen: bildspel med datorröst. Byts mot Olivers egen video när den är klar.
+    video: '/videos/framtid/avsnitt-2.mp4',
+    staende: true,
+    bild: '/videos/framtid/avsnitt-2.jpg',
     ljud: '',
-    minuter: 2,
+    datorrost: true,
+    minuter: 1,
     text: `AI kan spara tid när du söker jobb. Men det kan också ställa till det, om du använder det fel. Här är tre saker som funkar och en fälla.
 
 ## 1. Förstå annonsen
@@ -102,12 +106,13 @@ AI är ett verktyg. Det är du som söker jobbet, och det är din röst som ska 
     titel: 'Jobben i Skåne just nu',
     ingress: 'Var finns annonserna, och i vilka yrken? Vi har räknat i Platsbanken.',
     datum: '2026-12-19',
-    publicerad: false,
-    // Testvideo med datorröst, liggande, för att jämföra med den stående i avsnitt 1. Byts mot den riktiga videon.
-    video: '/videos/framtid/test-avsnitt-3.mp4',
+    publicerad: true,
+    // Första versionen: bildspel med datorröst, liggande. Byts mot Olivers egen video när den är klar.
+    video: '/videos/framtid/avsnitt-3.mp4',
     staende: false,
-    bild: '/videos/framtid/test-avsnitt-3.jpg',
+    bild: '/videos/framtid/avsnitt-3.jpg',
     ljud: '',
+    datorrost: true,
     minuter: 1.5,
     text: `Hur ser det ut med jobb i Skåne just nu? Vi har räknat annonserna i Platsbanken den 19 december 2026.
 

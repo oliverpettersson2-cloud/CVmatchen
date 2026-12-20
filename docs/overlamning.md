@@ -182,17 +182,20 @@ i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
     guiden (`guideOppna('start', true)`). På mobilen ligger stegen och filmen kvar under
     rutan. Filmens startbild är nu filmens titelbild.
 
-23. **Framtidsfokus** — *2026-12-19:* Olivers idé: korta, poddlika avsnitt om AI och
-    arbetsmarknaden. `/framtid` och `/framtid/<slug>` (`api/framtid.js`), avsnitten i
-    `api/_framtid/avsnitt.js` (video = YouTube-id eller egen fil, `staende`, `bild`,
-    valfritt `ljud`, texten är både manus och "Avsnittet i text"). Namnet byts på ett
-    ställe (`NAMN`). Tre utkast finns, **inget publicerat**: se dem på `/framtid?utkast=1`.
-    Oliver gör videorna själv ("highend"); `videos/framtid/test-avsnitt-1.mp4` (stående) och
-    `test-avsnitt-3.mp4` (liggande) är bara testvideor med datorröst, så att han kan välja
-    format. De ska bytas ut. Rutan på startsidan, länken i menyn och
-    sajtkartan kommer av sig själva när ett avsnitt får `publicerad: true`. Räknare:
-    `sida_framtid`, `framtid_spela`. Siffrorna i avsnitt 3 är från Platsbanken 2026-12-19
-    och i avsnitt 1 från WEF Future of Jobs 2025 – Oliver ska läsa igenom före publicering.
+23. **Framtidsfokus** — *2026-12-19, live 2026-12-20:* Olivers idé: korta, poddlika avsnitt
+    om AI och arbetsmarknaden. `/framtid` och `/framtid/<slug>` (`api/framtid.js`), avsnitten
+    i `api/_framtid/avsnitt.js` (video = YouTube-id eller egen fil, `staende`, `bild`,
+    valfritt `ljud`, `datorrost`; texten är både manus och "Avsnittet i text"). Namnet byts
+    på ett ställe (`NAMN`). Oliver bad 2026-12-20 om att få det live för att testa. Tre
+    avsnitt är publicerade med en första version av videorna: bildspel med datorröst
+    (`videos/framtid/avsnitt-1..3`, 1 och 2 stående, 3 liggande), och under videon står att
+    rösten är en datorröst. Oliver ska göra egna "highend"-videor som ersätter dem, och har
+    inte valt format än. Publicerat ger av sig självt: ruta på startsidan, val i menyn,
+    sajtkartan och ett kort på Hej i appen (`lar.js`, via `framtid.senaste` i
+    `/api/lar?format=json`). Utkast (`publicerad: false`) syns bara med `?utkast=1`.
+    Räknare: `sida_framtid`, `framtid_spela`. Siffrorna i avsnitt 3 är från Platsbanken
+    2026-12-19 och blir gamla; avsnitt 1 bygger på WEF Future of Jobs 2025 (hämtat via
+    webbsökning på pressmeddelandet, rapporten är inte läst).
 
 24. **Menyn på de öppna sidorna** — *2026-12-20:* Oliver ville ha en ruta runt menyvalen.
     `meny()` i `api/lar.js` ritar varje val i en egen ruta, och sidan man är på är ifylld
