@@ -237,6 +237,14 @@ i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
     med kontot). Kortet visar det nyaste osedda avsnittet och "Du har sett x av y".
     Integritetstexten nämner inte detta än. Oliver valde stående format som standard;
     avsnitt 3 är fortfarande liggande.
+29. **Laddtid** — *2026-12-20:* Oliver skickade en mätning av datorsidan (DOMContentLoaded
+    2,5 s, "16 blockerande skript"). Två saker ändrade: jsPDF och html2canvas laddas med
+    `defer` (de behövs först vid PDF-export och stoppade sidan innan något visades), och
+    `vercel.json` skickar `Cache-Control: no-cache` i stället för `no-store` för sidorna
+    och skripten. Webbläsaren frågar fortfarande servern varje gång (alltid senaste
+    versionen) men slipper ladda ner filer som inte ändrats. Modulerna som `produkt.js`
+    lägger in blockerar inte, även om mätverktyget räknar dem. Inte gjort, med flit:
+    flytta ut inline-CSS och style-attribut (stor ombyggnad utan märkbar vinst nu).
 
 ## Arbetsregler
 
