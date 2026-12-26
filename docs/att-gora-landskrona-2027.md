@@ -20,7 +20,7 @@ gäller svarade Oliver samma dag: **"Novemberbesluten gäller"**.
 | F9 orsaken "sjukdom" | **Nej.** *Personliga skäl* täcker det |
 | F7.1 nivå enligt GERS | **Nej.** Egen skala i fyra steg (finns i `sprak.js`) |
 | Rollerna KBT-terapeut och fysioterapeut, bokningstypen enskild KBT | **Nej.** Strukna 2026-11-17 |
-| 16 platser | **Inte avgjort.** Novemberbeslutet säger 20; frågan ställdes inte 2026-12-26 |
+| 16 platser | **20 platser i piloten, sedan 30** (Oliver 2026-12-26). Kravet är upp till 40 h, men vissa har beslut om t.ex. 20 h |
 
 **Nytt i specen jämfört med listan nedan** (inget av det är byggt):
 
@@ -58,6 +58,38 @@ som byggs från `migrations/` (se `overlamning.md`).
 10 personer har inte startat, 24 konton. Claudes råd samma dag: bygg inget nytt i privatspåret,
 gå live tyst i mars som förtest av deltagarappen, lägg byggtiden på piloten. Oliver har inte
 svarat på det rådet, och spåret är fortfarande pausat tills han säger till.
+
+## Landskrona och Helsingborg: vad som är känt om köpta insatser (2026-12-26)
+
+Sökt på webben 2026-12-26. **Läst** = sidan är läst i sin helhet. **Sökträff** = bara
+sökmotorns sammanfattning; Landskronas egna PDF:er (`cms.landskrona.se`) gick inte att
+öppna från molnmiljön.
+
+- **Landskrona verkar driva arbetsmarknadsinsatserna i egen regi.** Årsredovisning 2024
+  ska enligt en sökträff säga att individ- och familjenämndens enda verksamhet med privat
+  utförare är familjerådgivningen. En annan sökträff sa motsatsen. Inte bekräftat.
+- **Resultat 2024:** 29 % av deltagarna fick arbete efter insats, målet var 38 % (sökträff).
+- **Organisation:** Arbetsmarknad Landskrona under kommunstyrelsen (PwC-granskning 2022,
+  sökträff). Arbetsmarknadschefen är också vd för Tillväxt Landskrona AB (läst).
+- **Eget kontor sedan april 2025** (Borgmästargatan 20) för nyligen arbetslösa, med en
+  digital plattform för CV och matchning, även mot danska jobb (läst). Namnet på
+  plattformen är inte hittat.
+- **Jäv har granskats förr:** 2019 skrev HD och Upphandling24 om stadens köp av
+  specialiserade arbetsmarknadstjänster med ett enda anbud från ett bolag ägt av
+  arbetsmarknadschefens barn (läst).
+- **Ingen annonserad upphandling och inget lokalt beslut om aktivitetskravet hittat.**
+- **Helsingborg köper "per start":** Folkuniversitetet, 13 veckor, 20 deltagare per
+  omgång, 8 omgångar på två år (160 personer), lett av en studie- och yrkesvägledare och
+  en sfi-lärare (läst). Priset 400 000 kr per start står i `lagesrapport-2026-11.md`.
+- **Familjen Helsingborg** (elva kommuner, Landskrona ingår) gjorde 2025–juni 2026 en
+  förstudie om gemensamma aktiviteter över kommungränserna under aktivitetskravet.
+  Slutrapporten skulle vara klar maj–juni 2026 (projektplanen läst, rapporten inte hittad).
+- **Nästa steg:** begär ut avtal, nämndbeslut och förstudiens slutrapport som allmänna
+  handlingar via registrator — som privatperson, inte via Olivers tjänst.
+
+Olivers kalkyl (artefakten "Aktivitetskalkyl", läst 2026-12-26) räknar med 6 500 kr per
+deltagare och månad, lokal 0 kr och KBT-timmar. KBT är struket enligt novemberbesluten,
+och lokalen var 15 000 kr i novemberkalkylen.
 
 ## Beslut 2026-11-17
 
