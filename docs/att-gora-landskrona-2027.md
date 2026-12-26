@@ -87,6 +87,14 @@ sökmotorns sammanfattning; Landskronas egna PDF:er (`cms.landskrona.se`) gick i
 - **Nästa steg:** begär ut avtal, nämndbeslut och förstudiens slutrapport som allmänna
   handlingar via registrator — som privatperson, inte via Olivers tjänst.
 
+**Ny kalkyl 2026-12-26** (artefakten "Pilotkalkyl 20 platser"): utan KBT, lokal 15 000 kr,
+aktiviteter 500 kr per deltagare och månad, böcker 200 kr per ny deltagare, drift 5 000 kr,
+vikarie 4 000 kr, startkostnad 30 000 kr, program på 3 månader. Allt utom lön, pris och lokal
+är mina antaganden. Resultat per månad med Olivers lön 35 000 kr och coach på 50 %:
+20 platser med 85 % beläggning ≈ +1 600 kr, 20 fulla ≈ +19 400 kr, 30 platser med 85 % och
+coach på 75 % ≈ +39 000 kr, 16 fulla ≈ −4 300 kr. Går runt vid 17 fyllda platser.
+Utan lokalkostnad: +15 000 kr till. Buffert före första betalningen ≈ 250 000 kr.
+
 Olivers kalkyl (artefakten "Aktivitetskalkyl", läst 2026-12-26) räknar med 6 500 kr per
 deltagare och månad, lokal 0 kr och KBT-timmar. KBT är struket enligt novemberbesluten,
 och lokalen var 15 000 kr i novemberkalkylen.

@@ -1,0 +1,5 @@
+# Det här ska inte följa med ut på sajten.
+# Anteckningar, avtalsutkast och planer är till för oss, inte för besökare.
+/docs
+/migrations
+/tests

@@ -306,3 +306,5 @@ i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
 - Adress för Pathfinder (kommunversionen)
 - Enskild firma, moms, anmäld bisyssla, betalleverantör (se go-live-listan i planen)
 - Veckorapporten till kommunen (pausad): mottagare och innehåll
+- **Påminn Oliver:** skicka begäran om allmänna handlingar till Landskrona. Texten finns i
+  `docs/begaran-landskrona.md` (skriven 2026-12-26, inte skickad). Fråga om den är skickad och om svar har kommit.
