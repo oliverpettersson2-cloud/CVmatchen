@@ -8,6 +8,57 @@ Upprättad 2026-11-13 · Pilot: **20 platser** (ändrat 2026-11-17), testkörnin
 > matcha, rehabspåret och "nära arbete" tas upp igen därefter. Allt nedan är
 > byggt och ligger kvar.
 
+## Ny kravspec 2026-12-26 — novemberbesluten gäller
+
+Oliver skickade 2026-12-26 en ny kravspecifikation för piloten (F1–F10) och kallade den
+sin långsiktiga plan. Den gick emot besluten nedan på tre punkter. På frågan vilket som
+gäller svarade Oliver samma dag: **"Novemberbesluten gäller"**.
+
+| Specen 2026-12-26 | Gäller i pilot 1 |
+|---|---|
+| F7.2 hälsoskattning, F7.3 hälsa i handläggarvyn | **Nej.** Ingen hälsodata. Hälsa följs via närvaro på träningspassen |
+| F9 orsaken "sjukdom" | **Nej.** *Personliga skäl* täcker det |
+| F7.1 nivå enligt GERS | **Nej.** Egen skala i fyra steg (finns i `sprak.js`) |
+| Rollerna KBT-terapeut och fysioterapeut, bokningstypen enskild KBT | **Nej.** Strukna 2026-11-17 |
+| 16 platser | **Inte avgjort.** Novemberbeslutet säger 20; frågan ställdes inte 2026-12-26 |
+
+**Nytt i specen jämfört med listan nedan** (inget av det är byggt):
+
+- **F1 QR-närvaro** — stod under "Avstå i pilot 1", är nu huvudsättet att ta närvaro.
+  Personal startar passet, en kod gäller bara under passet och byts med jämna mellanrum,
+  skanning ger närvaro och öppnar passets uppgift. Handbockningen som finns blir reserv (F1.5).
+- **F1.6 Presentationsmallar** per pass i temacykeln, med plats för QR-bilden.
+- **F2 Färger** (grön, gul, röd, grå) per deltagare och pass, räknas fram ur närvaro och inlämning.
+- **F3 Uppgiftsbank och inlämning** med text, ljud eller foto av bokuppslag, kopplad till pass.
+- **F10 QR-koder i böckerna** (Scribooks) vars mål kan bytas utan omtryck.
+- F5 bokning och sms, F8 handläggarvy och rapporter, B2 och B3 stod redan på listan.
+
+**Specens datamodell mot det som finns** (bygg på det som finns, skapa inte dubbletter):
+
+| Specen | Finns som | Saknas |
+|---|---|---|
+| deltagare | `auth.users` + `user_assignments` (namn, telefon, spår, fas, start/slut, programstatus, `admin_id`) | — |
+| pass_mall, vecka_tema | `pass_mall` (serier), `tema_cykel`, `vecka_tema` | fältet ledare |
+| pass_instans | `pass_instans` (inställt, kommentar, grupper) | status planerat / pågår / avslutat |
+| pass_qr | — | ny tabell |
+| uppgift, pass_uppgift, inlamning | `tasks` är uppgifter per deltagare med deadline, inte en bank | tre nya tabeller + lagring av ljud och foto |
+| narvaro | `narvaro` (status, kommentar, registrerad_av) | källa (QR / personal / inlämning). Färgen räknas fram, lagras inte |
+| digital_aktivitet | `task_sessions`, `ovning_progress`, `sprak_progress` | — |
+| bokning | — | ny tabell |
+| avstamning | `avstamning` (en per deltagare och vecka) | koppling till bokning |
+| test | språk: `sprak_progress`. Hälsa: byggs inte | — |
+| plan | `avstamning.nasta_vecka` visas som veckans plan | mål och delmål |
+| avbrott | `user_assignments.avslut_orsak` + `program_logg` | — |
+| bok_qr | — | ny tabell |
+
+Databasen `knvqgczdvbzbtxtcpchy` är CVmatchens privata. Piloten ska ha en egen databas
+som byggs från `migrations/` (se `overlamning.md`).
+
+**Privatspåret** (läget 2026-12-26): köpet är inte öppet (Stripe-nyckeln saknas), testet med
+10 personer har inte startat, 24 konton. Claudes råd samma dag: bygg inget nytt i privatspåret,
+gå live tyst i mars som förtest av deltagarappen, lägg byggtiden på piloten. Oliver har inte
+svarat på det rådet, och spåret är fortfarande pausat tills han säger till.
+
 ## Beslut 2026-11-17
 
 - **KBT tas bort ur pilot 1.** Ingen KBT-baserad stresshantering och ingen fysioterapeut på timmar.

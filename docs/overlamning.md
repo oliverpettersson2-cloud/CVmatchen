@@ -247,6 +247,14 @@ i repot. Läs den, och sedan `docs/plan-privatsparet.md`, innan du gör något.
     lägger in blockerar inte, även om mätverktyget räknar dem. Inte gjort, med flit:
     flytta ut inline-CSS och style-attribut (stor ombyggnad utan märkbar vinst nu).
 
+30. **Ny kravspec för piloten** — *2026-12-26:* Oliver skickade en ny kravspec (F1–F10,
+    QR-närvaro, färger, inlämning, bokning, rapporter, QR i böckerna) och kallade den sin
+    långsiktiga plan. Där den går emot novemberbesluten (hälsodata, GERS, KBT) gäller
+    novemberbesluten — Olivers svar samma dag. Jämförelsen mot det som redan är byggt står
+    överst i `docs/att-gora-landskrona-2027.md`. Inget är byggt av det nya, och kommunspåret
+    är pausat tills Oliver säger till. Antal platser (16 eller 20) och HR-frågan om anbud
+    är öppna.
+
 ## Arbetsregler
 
 - **Pusha alltid till `main`** ("alltid produktion"). Arbeta på en lokal gren
